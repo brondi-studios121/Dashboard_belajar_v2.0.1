@@ -36,7 +36,7 @@
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
                 <h2 class="setup-title">Simulasi Kuis: PAI (SAS Ganjil)</h2>
-                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi SAS Ganjil: Bab I s.d. Bab V (Berpikir Kritis, Perilaku Terpuji, Menghindari Khamar, Dakwah, Khutbah, Tabligh, hingga Ulama Indonesia Mendunia).</p>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi SAS Ganjil: Bab I s.d. Bab V dengan tingkat kesulitan dan opsi yang setara.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
@@ -114,307 +114,297 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA 50 SOAL PAI SAS GANJIL -->
+    <!-- BANK DATA 50 SOAL PAI (Opsi Setara Panjangnya) -->
     <script>
         const bankSoal = [
-            // ==========================================
-            // BAB I: BERPIKIR KRITIS & QS ALI-IMRAN 190-191 (Soal 1 - 10)
-            // ==========================================
+            // Bab I: Berpikir Kritis
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Secara istilah, berpikir kritis (critical thinking) dalam pandangan Islam adalah...",
-                o: ["A. Memanfaatkan akal pikiran untuk merenungkan ciptaan Allah serta mengambil hikmah dan hukum dari suatu fenomena", "B. Menolak segala bentuk informasi yang datang dari luar negeri", "C. Memperdebatkan takdir Allah yang sudah ditetapkan", "D. Mencari-cari kesalahan hukum dalam Al-Qur'an", "E. Berfikir pesimis terhadap masa depan dunia"],
+                q: "Secara istilah, berpikir kritis dalam pandangan Islam diartikan sebagai proses...",
+                o: ["A. Merenungkan ciptaan Allah", "B. Menolak informasi asing", "C. Memperdebatkan takdir", "D. Mencari celah hukum", "E. Bersikap pesimis dunia"],
                 a: 0,
-                p: "Berpikir kritis adalah menggunakan potensi akal untuk mengkaji tanda-tanda kebesaran Allah di alam semesta secara mendalam."
+                p: "Berpikir kritis adalah menggunakan akal untuk mengkaji tanda kekuasaan Allah secara mendalam."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Di dalam QS. Ali-Imran ayat 190, penciptaan langit dan bumi serta pergantian malam dan siang merupakan tanda-tanda kebesaran Allah bagi orang yang...",
-                o: ["A. Ulul albab (orang-orang yang berakal)", "B. Orang-orang yang sombong", "C. Musyrikin yang ingkar", "D. Orang yang suka tidur", "E. Pedagang yang curang"],
+                q: "Dalam QS. Ali-Imran ayat 190, penciptaan alam semesta merupakan tanda kekuasaan bagi...",
+                o: ["A. Ulul albab", "B. Kaum sombong", "C. Orang musyrik", "D. Orang pemalas", "E. Para pedagang"],
                 a: 0,
-                p: "QS. Ali-Imran ayat 190 menegaskan bahwa fenomena alam tersebut merupakan tanda bagi Ulul Albab (orang berakal sehat)."
+                p: "Ayat tersebut menegaskan tanda kebesaran bagi orang yang berakal sehat (Ulul Albab)."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Sifat utama dari 'Ulul Albab' sebagaimana disebutkan dalam QS. Ali-Imran ayat 191 adalah...",
-                o: ["A. Selalu mengingat Allah dalam keadaan berdiri, duduk, atau berbaring dan memikirkan penciptaan alam", "B. Hanya beribadah ketika berada di masjid raya saja", "C. Mengabaikan ilmu sains dan teknologi modern", "D. Mengurung diri di rumah untuk menghindari dunia", "E. Mencari kekayaan dunia tanpa batas"],
+                q: "Sifat utama dari Ulul Albab sebagaimana disebutkan dalam QS. Ali-Imran ayat 191 adalah...",
+                o: ["A. Dzikir dan tafakur", "B. Beribadah di masjid", "C. Menolak ilmu sains", "D. Mengurung diri", "E. Mencari harta dunia"],
                 a: 0,
-                p: "Ulul albab senantiasa dzikir kepada Allah dalam setiap kondisi sekaligus tafakur memikirkan penciptaan langit dan bumi."
+                p: "Ulul albab senantiasa mengingat Allah dan memikirkan penciptaan langit serta bumi."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Doa yang diucapkan oleh Ulul Albab setelah merenungkan ciptaan langit dan bumi dalam QS. Ali-Imran ayat 191 adalah...",
-                o: ["A. Ya Tuhan kami, tidaklah Engkau menciptakan ini dengan sia-sia, Maha Suci Engkau, peliharalah kami dari siksa neraka", "B. Ya Tuhan kami, berikanlah kami harta yang berlimpah di dunia", "C. Ya Tuhan kami, jadikanlah kami penguasa di bumi ini", "D. Ya Tuhan kami, ampunilah dosa orang kafir", "E. Ya Tuhan kami, percepatlah hari kiamat bagi kami"],
+                q: "Doa yang diucapkan oleh Ulul Albab dalam QS. Ali-Imran ayat 191 berisi permohonan agar...",
+                o: ["A. Dipelihara dari siksa neraka", "B. Diberi harta kekayaan", "C. Dijadikan penguasa bumi", "D. Diampuni dosa musuh", "E. Dipercepat kiamat"],
                 a: 0,
-                p: "Penggalan ayat 'Rabbana ma khalaqta hadza batila subhanaka faqina adzaban nar' adalah doa pengakuan kebesaran Allah."
+                p: "Doa mereka memohon perlindungan dari siksa neraka atas ciptaan yang tidak sia-sia."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Dampak positif bagi seorang pelajar yang memiliki pola pikir kritis (critical thinking) berlandaskan iman adalah...",
-                o: ["A. Semakin taat beribadah, rajin belajar sains, dan tidak mudah percaya berita hoaks", "B. Menjadi sombong karena merasa paling pintar di kelas", "C. Suka membantah guru dan orang tua tanpa alasan", "D. Acuh tak acuh terhadap masalah sosial di lingkungan", "E. Menjauhi pergaulan masyarakat secara total"],
+                q: "Dampak positif bagi pelajar yang memiliki pola pikir kritis berlandaskan iman adalah...",
+                o: ["A. Rajin sains dan anti hoaks", "B. Sombong atas kepintaran", "C. Membantah guru di kelas", "D. Acuh pada sosial", "E. Menjauhi pergaulan"],
                 a: 0,
-                p: "Berpikir kritis menuntun seseorang pada keimanan yang kokoh dan semangat literasi ilmiah yang benar."
+                p: "Berpikir kritis menuntun pada keimanan kokoh dan literasi ilmiah yang benar."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Bagian ayat QS. Ali-Imran ayat 190 yang bermakna 'sesungguhnya dalam penciptaan langit dan bumi' diawali dengan lafaz...",
-                o: ["A. Inna fi khalqi samawati wal ardi", "B. Rabbana ma khalaqta", "C. Faqina adzaban nar", "D. Alladzina yadzkuruna", "E. Wa ikhtilafil laili wan nahaar"],
+                q: "Bagian ayat QS. Ali-Imran ayat 190 yang bermakna penciptaan langit dan bumi diawali dengan lafaz...",
+                o: ["A. Inna fi khalqi", "B. Rabbana ma khalaqta", "C. Faqina adzaban nar", "D. Alladzina yadzkuruna", "E. Wa ikhtilafil laili"],
                 a: 0,
-                p: "Lafaz 'Inna fi khalqi samawati wal ardi' merupakan awal pembuka ayat ke-190 Surat Ali-Imran."
+                p: "Lafaz 'Inna fi khalqi samawati wal ardi' adalah pembuka ayat 190."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Orang yang berakal (Ulul Albab) menggunakan akal dan hatinya secara sinergis, artinya...",
-                o: ["A. Menggabungkan dalil naqli (agama) dengan dalil aqli (ilmu pengetahuan/fenomena alam)", "B. Mengandalkan logika semata tanpa peduli aturan agama", "C. Mengikuti hawa nafsu dalam setiap keputusan", "D. Menolak kemajuan teknologi digital", "E. Belajar hanya demi mendapatkan nilai rapor"],
+                q: "Orang yang berakal menggunakan akal dan hatinya secara sinergis, maksudnya adalah...",
+                o: ["A. Memadukan dalil naqli dan aqli", "B. Mengandalkan logika semata", "C. Mengikuti hawa nafsu", "D. Menolak teknologi modern", "E. Belajar demi nilai rapor"],
                 a: 0,
-                p: "Sinergi akal dan hati melahirkan ilmuwan yang bertakwa dan berakhlak mulia."
+                p: "Sinergi akal dan hati melahirkan ilmuwan yang bertakwa."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Mengapa Allah mencela orang-orang yang tidak mau menggunakan akalnya untuk merenungkan alam semesta?",
-                o: ["A. Karena mereka tergolong lalai dan tertutup hatinya dari kebenaran", "B. Karena mereka tidak memiliki modal uang", "C. Karena mereka tinggal di desa terpencil", "D. Karena mereka rajin berpuasa sunnah", "E. Karena mereka menguasai bahasa asing"],
+                q: "Alasan Allah mencela orang yang tidak mau menggunakan akalnya untuk merenungkan alam adalah...",
+                o: ["A. Karena mereka tergolong lalai", "B. Karena kekurangan uang", "C. Karena tinggal di desa", "D. Karena rajin berpuasa", "E. Karena menguasai bahasa"],
                 a: 0,
-                p: "Al-Qur'an sering mencela kaum yang tidak mau menggunakan akal untuk memikirkan tanda-tanda kekuasaan Allah."
+                p: "Al-Qur'an mencela kaum yang tidak mau menggunakan akal untuk merenung."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Sikap berpikir kritis melarang seseorang untuk bersikap taqlid, yaitu...",
-                o: ["A. Menerima pendapat atau ajaran orang lain tanpa mengetahui alasannya yang jelas", "B. Belajar giat sampai larut malam", "C. Menghormati pendapat orang tua", "D. Berpikir analitis sebelum bertindak", "E. Menggunakan kalkulator dalam matematika"],
+                q: "Sikap berpikir kritis melarang seseorang untuk bersikap taqlid, yang berarti...",
+                o: ["A. Menerima pendapat tanpa alas", "B. Belajar giat malam hari", "C. Menghormati orang tua", "D. Berpikir analitis logis", "E. Memakai alat hitung"],
                 a: 0,
-                p: "Taqlid buta sangat dilarang karena Islam menganjurkan umatnya untuk meneliti dan mengetahui dasar kebenaran."
+                p: "Taqlid buta dilarang karena Islam menganjurkan penelitian kebenaran."
             },
             {
                 kategori: "Bab I: Berpikir Kritis",
-                q: "Hubungan antara iman, ilmu pengetahuan, dan amal shaleh berdasarkan konsep berpikir kritis adalah...",
-                o: ["A. Iman melahirkan semangat mencari ilmu, dan ilmu melahirkan amal shaleh yang bermanfaat", "B. Ilmu pengetahuan bisa berdiri sendiri tanpa butuh iman", "C. Amal shaleh tidak ada hubungannya dengan kecerdasan akal", "D. Iman membuat seseorang malas bekerja", "E. Ilmu pengetahuan dapat merusak keimanan seseorang"],
+                q: "Hubungan antara iman, ilmu, dan amal shaleh berdasarkan konsep berpikir kritis adalah...",
+                o: ["A. Saling menopang satu kesatuan", "B. Ilmu bisa berdiri sendiri", "C. Amal tak butuh kecerdasan", "D. Iman membuat malas kerja", "E. Ilmu merusak keimanan"],
                 a: 0,
-                p: "Ketiganya merupakan satu kesatuan utuh; iman memandu arah ilmu, dan ilmu membuahkan amal nyata."
+                p: "Iman memandu arah ilmu, dan ilmu membuahkan amal nyata."
             },
 
-            // ==========================================
-            // BAB II: PERILAKU TERPUJI, MENJAGA LISAN, AIB (Soal 11 - 20)
-            // ==========================================
+            // Bab II: Perilaku Terpuji & Lisan
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Arti kata 'Aib' secara bahasa dalam konteks pergaulan sosial adalah...",
-                o: ["A. Cela, cacat, kekurangan, atau sesuatu yang memalukan jika diketahui orang lain", "B. Kelebihan harta benda yang dimiliki", "C. Prestasi akademik yang luar biasa", "D. Pakaian mewah yang dikenakan", "E. Gelar kehormatan keluarga"],
+                q: "Arti kata 'Aib' secara bahasa dalam pergaulan sosial adalah...",
+                o: ["A. Cela atau cacat diri", "B. Kelebihan harta", "C. Prestasi akademik", "D. Pakaian mewah", "E. Gelar kehormatan"],
                 a: 0,
-                p: "Aib adalah cacat atau hal buruk yang melekat pada diri seseorang dan umumnya ditutupi agar tidak menjadi malu."
+                p: "Aib adalah cacat atau hal buruk yang melekat pada diri seseorang."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Dampak buruk (mudharat) dari membuka atau menyebarkan aib orang lain kepada publik adalah...",
-                o: ["A. Menimbulkan permusuhan, merusak nama baik, dan memicu hilangnya kepercayaan sosial", "B. Mendapatkan pahala tambahan dari Allah", "C. Membuat pelaku semakin dicintai masyarakat", "D. Menyelesaikan masalah dengan cepat", "E. Mempererat ukhuwah Islamiyah"],
+                q: "Dampak buruk dari membuka atau menyebarkan aib orang lain kepada publik adalah...",
+                o: ["A. Merusak nama baik sosial", "B. Mendapatkan pahala", "C. Dicintai masyarakat", "D. Menyelesaikan masalah", "E. Mempererat ukhuwah"],
                 a: 0,
-                p: "Menyebar aib merusak kehormatan sesama manusia dan mendatangkan dosa besar."
+                p: "Menyebar aib merusak kehormatan sesama manusia dan mendatangkan dosa."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Perintah agama untuk 'menjaga lisan' sangat ditekankan karena lidah tidak bertulang dan dampaknya sangat tajam. Peribahasa Arab menyatakan bahwa 'luka karena senjata tajam bisa sembuh, tetapi luka karena...' ",
-                o: ["A. Lidah (kata-kata) amat susah disembuhkan", "B. Harta benda lebih mudah dicari", "C. Janji palsu mendatangkan rezeki", "D. Fitnah membuat kita kaya", "E. Gosip memperpanjang umur"],
+                q: "Peribahasa Arab menyatakan bahwa luka karena senjata tajam bisa sembuh, tetapi luka karena...",
+                o: ["A. Lidah amat susah sembuh", "B. Harta mudah dicari", "C. Janji bawa rezeki", "D. Fitnah buat kaya", "E. Gosip panjang umur"],
                 a: 0,
-                p: "Bahaya lisan jauh lebih berbahaya karena sayatan kata-kata dapat membekas seumur hidup di hati korban."
+                p: "Sayatan kata-kata dari lisan dapat membekas seumur hidup di hati."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Bentuk penjagaan lisan dalam Islam yang paling utama agar terhindar dari dosa ghibah dan fitnah adalah...",
-                o: ["A. Berbicara yang baik atau memilih diam jika tidak ada hal bermanfaat yang dikatakan", "B. Mengobrol sepanjang hari tanpa henti", "C. Berbicara keras agar didengar banyak orang", "D. Menyebarkan berita yang belum tentu kebenarannya", "E. Berkata bohong demi menghibur teman"],
+                q: "Bentuk penjagaan lisan dalam Islam agar terhindar dari dosa ghibah adalah...",
+                o: ["A. Berkata baik atau diam", "B. Mengobrol tanpa henti", "C. Berbicara suara keras", "D. Menyebar berita simpang", "E. Berbohong menghibur"],
                 a: 0,
-                p: "Rasulullah SAW bersabda: 'Barangsiapa beriman kepada Allah dan hari akhir, maka hendaklah ia berkata baik atau diam'."
+                p: "Rasulullah menganjurkan berkata baik atau memilih diam."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Hakikat bersyukur atas nikmat Allah SWT mencakup tiga unsur utama, yaitu bersyukur dengan...",
-                o: ["A. Hati (meyakini dari Allah), lisan (mengucapkan tahmid), dan perbuatan (menggunakan nikmat di jalan ketaatan)", "B. Harta benda yang melimpah ruah", "C. Pamer kepada tetangga sekitar", "D. Menyimpan uang di bank swasta", "E. Tidur sepanjang hari sebagai tanda istirahat"],
+                q: "Hakikat bersyukur atas nikmat Allah SWT mencakup tiga unsur utama, yaitu...",
+                o: ["A. Hati, lisan, dan perbuatan", "B. Harta benda melimpah", "C. Pamer pada tetangga", "D. Simpan uang di bank", "E. Tidur sebagai istirahat"],
                 a: 0,
-                p: "Syukur yang sempurna diwujudkan melalui keyakinan hati, pujian lisan, dan ketaatan amal perbuatan."
+                p: "Syukur sempurna diwujudkan lewat hati, lisan, dan amal perbuatan."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Akibat dari seseorang yang gemar membicarakan aib saudaranya sendiri (ghibah) diibaratkan dalam Al-Qur'an seperti...",
-                o: ["A. Memakan daging saudaranya yang sudah mati", "B. Minum air laut yang sangat asin", "C. Membakar rumah sendiri", "D. Berjalan di atas bara api", "E. Mencuri harta anak yatim"],
+                q: "Akibat orang yang gemar membicarakan aib saudaranya (ghibah) diibaratkan seperti...",
+                o: ["A. Memakan daging saudaranya", "B. Minum air laut asin", "C. Membakar rumah sendiri", "D. Berjalan di atas bara", "E. Mencuri harta yatim"],
                 a: 0,
-                p: "QS. Al-Hujurat ayat 12 mengibaratkan ghibah seperti memakan daging saudara sendiri yang sudah mati (sangat menjijikkan)."
+                p: "QS. Al-Hujurat ayat 12 mengibaratkan ghibah seperti memakan daging saudara sendiri."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Sikap seorang muslim apabila tidak sengaja mengetahui atau melihat aib saudaranya sesama muslim adalah...",
-                o: ["A. Menutupinya rapat-rapat dan mendoakan kebaikan baginya", "B. Segera memotret dan mengunggahnya ke media sosial", "C. Menceritakannya kepada sahabat terdekat", "D. Menjadikannya bahan candaan di kantin", "E. Memeras orang tersebut"],
+                q: "Sikap seorang muslim apabila tidak sengaja mengetahui aib saudaranya adalah...",
+                o: ["A. Menutupinya rapat-rapat", "B. Unggah ke medsos", "C. Cerita ke sahabat", "D. Buat bahan candaan", "E. Memeras orangnya"],
                 a: 0,
-                p: "Rasulullah bersabda: 'Barangsiapa menutupi aib seorang muslim, Allah akan menutupi aibnya di dunia dan akhirat'."
+                p: "Barangsiapa menutupi aib muslim, Allah akan menutupi aibnya."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Janji Allah SWT bagi hamba-hamba-Nya yang senantiasa bersyukur atas nikmat yang diberikan adalah...",
-                o: ["A. Pasti akan menambah nikmat tersebut", "B. Akan menguji dengan kesengsaraan berat", "C. Menjadikannya orang yang sombong", "D. Mengurangi harta kekayaannya", "E. Menunda rezekinya"],
+                q: "Janji Allah SWT bagi hamba-hamba-Nya yang senantiasa bersyukur atas nikmat adalah...",
+                o: ["A. Pasti menambah nikmat", "B. Diuji kesengsaraan", "C. Menjadi sombong", "D. Mengurangi harta", "E. Menunda rezeki"],
                 a: 0,
-                p: "Lain syakartum la azidannakum (QS. Ibrahim: 7) menegaskan bahwa syukur mengundang tambahan nikmat."
+                p: "Lain syakartum la azidannakum menegaskan bahwa syukur mengundang tambahan nikmat."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Sikap kufur nikmat adalah kebalikan dari bersyukur. Dampak negatif kufur nikmat bagi kehidupan seseorang adalah...",
-                o: ["A. Hidupnya selalu diliputi kecemasan, tidak tenang, dan mendatangkan azab yang pedih", "B. Mendapatkan kehormatan dari orang sekitar", "C. Menjadi pengusaha sukses yang dermawan", "D. Memiliki banyak relasi bisnis", "E. Selalu merasa tercukupi"],
+                q: "Dampak negatif dari sikap kufur nikmat bagi kehidupan seseorang adalah...",
+                o: ["A. Hidup diliputi kecemasan", "B. Dihormati orang sekitar", "C. Menjadi pengusaha sukses", "D. Memiliki banyak relasi", "E. Merasa selalu cukup"],
                 a: 0,
-                p: "Kufur nikmat mendatangkan ketidaktenangan jiwa dan ancaman siksa di akhirat."
+                p: "Kufur nikmat mendatangkan ketidaktenangan jiwa dan siksa."
             },
             {
                 kategori: "Bab II: Perilaku Terpuji & Lisan",
-                q: "Manakah perilaku terpuji yang mencerminkan cerminan lisan yang terjaga?",
-                o: ["A. Bertutur kata lembut, jujur, santun, dan menghindari perkataan kotor atau menyakitkan", "B. Berbicara ceplas-ceplos tanpa menyaring perasaan orang lain", "C. Berbohong demi menyelamatkan diri dari hukuman", "D. Suka memuji orang lain di depan tapi menghina di belakang", "E. Berbicara dengan nada tinggi dan membentak"],
+                q: "Perilaku terpuji yang mencerminkan cerminan lisan terjaga adalah...",
+                o: ["A. Bertutur kata santun", "B. Berbicara ceplas-ceplos", "C. Berbohong demi diri", "D. Memuji depan menghina", "E. Membentak orang lain"],
                 a: 0,
-                p: "Lisan yang terjaga memancarkan keindahan akhlak dan kedamaian dalam interaksi sosial."
+                p: "Lisan yang terjaga memancarkan keindahan akhlak mulia."
             },
 
-            // ==========================================
-            // BAB III: MENHINDARI PERKELAHIAN PELAJAR, KHAMAR, NARKOBA & QS AL-MAIDAH (Soal 21 - 33)
-            // ==========================================
+            // Bab III: Khamar & Tawuran
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Di dalam QS. Al-Maidah ayat 90, minuman keras (khamar), berjudi, berhala, dan mengundi nasib disebut sebagai perbuatan keji yang termasuk perbuatan...",
-                o: ["A. Perbuatan setan (rijsun min 'amalisy syaithan)", "B. Sunnah Rasul", "C. Kebiasaan para nabi", "D. Perbuatan terpuji yang dianjurkan", "E. Ibadah sosial masyarakat"],
+                q: "Dalam QS. Al-Maidah ayat 90, khamar dan judi disebut sebagai perbuatan keji termasuk...",
+                o: ["A. Perbuatan setan", "B. Sunnah Rasul", "C. Tradisi nabi", "D. Ibadah sosial", "E. Amalan saleh"],
                 a: 0,
-                p: "Al-Qur'an secara tegas melarang khamar dan judi karena merupakan kotoran perbuatan setan."
+                p: "Al-Qur'an secara tegas melarang khamar karena kotoran perbuatan setan."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Perintah lanjutan dalam QS. Al-Maidah ayat 90 setelah larangan khamar dan judi adalah...",
-                o: ["A. Maka jauhilah perbuatan-perbuatan itu agar kamu mendapat keberuntungan", "B. Maka lakukanlah sesekali saja", "C. Bagikanlah kepada fakir miskin", "D. Jualah kepada orang lain", "E. Halalkan jika kadarnya sedikit"],
+                q: "Perintah lanjutan dalam QS. Al-Maidah ayat 90 setelah larangan khamar adalah...",
+                o: ["A. Maka jauhilah perbuatan itu", "B. Lakukanlah sesekali saja", "C. Bagikan ke fakir miskin", "D. Jual kepada orang lain", "E. Halalkan jika sedikit"],
                 a: 0,
-                p: "Perintah 'fastajibu' atau 'fajtanibuhu' (maka jauhilah) ditekankan agar selamat."
+                p: "Perintah 'fajtanibuhu' menekankan agar menjauhi perbuatan tersebut."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Dampak negatif utama dari mengonsumsi minuman keras (khamar) dan narkoba bagi akal pikiran adalah...",
-                o: ["A. Menghilangkan kesadaran, merusak sel otak permanen, dan memicu kegilaan", "B. Membuat ingatan menjadi sangat tajam", "C. Meningkatkan konsentrasi belajar", "D. Mempercepat proses hafalan Al-Qur'an", "E. Menjaga kesehatan fisik secara optimal"],
+                q: "Dampak negatif utama mengonsumsi khamar dan narkoba bagi akal pikiran adalah...",
+                o: ["A. Merusak sel otak permanen", "B. Menajamkan ingatan", "C. Meningkatkan belajar", "D. Mempercepat hafalan", "E. Menjaga kesehatan fisik"],
                 a: 0,
-                p: "Khamar dinamakan demikian karena menutupi (mengaburkan) akal sehat manusia."
+                p: "Khamar menutupi dan merusak akal sehat manusia."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Di dalam QS. Al-Maidah ayat 91, setan bermaksud menimbulkan permusuhan dan kebencian di antara manusia melalui perantara...",
-                o: ["A. Khamar (minuman keras) dan judi", "B. Sedekah dan zakat", "C. Shalat berjamaah di masjid", "D. Silaturahmi antar keluarga", "E. Menuntut ilmu pengetahuan"],
+                q: "Dalam QS. Al-Maidah ayat 91, setan bermaksud menimbulkan permusuhan melalui...",
+                o: ["A. Khamar dan judi", "B. Sedekah dan zakat", "C. Shalat berjamaah", "D. Silaturahmi keluarga", "E. Menuntut ilmu"],
                 a: 0,
-                p: "Khamar dan judi memicu dendam dan permusuhan serta melalaikan dari dzikrullah dan shalat."
+                p: "Khamar dan judi memicu dendam dan permusuhan antarmanusia."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Kandungan QS. An-Nahl ayat 67 menjelaskan tentang salah satu nikmat Allah berupa buah kurma dan anggur yang dapat diolah menjadi...",
-                o: ["A. Minuman yang memabukkan (sebelum diharamkan) dan rezeki yang baik (sakar wa rizqan hasana)", "B. Racun mematikan bagi musuh", "C. Pakaian mewah kebesaran", "D. Bahan bangunan rumah", "E. Obat segala macam penyakit berat"],
+                q: "Kandungan QS. An-Nahl ayat 67 menjelaskan nikmat buah kurma dan anggur yang diolah menjadi...",
+                o: ["A. Minuman memabukkan & rezeki", "B. Racun bagi musuh", "C. Pakaian kebesaran", "D. Bahan bangunan", "E. Obat segala penyakit"],
                 a: 0,
-                p: "QS. An-Nahl 67 menyebutkan karunia buah kurma dan anggur yang darinya manusia membuat minuman memabukkan (sakar) serta rezeki yang baik."
+                p: "Ayat ini menyebut karunia buah yang diolah menjadi sakar serta rezeki baik."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Faktor utama penyebab terjadinya perkelahian antar pelajar (tawuran) di kalangan remaja adalah...",
-                o: ["A. Lemahnya kontrol diri, pengaruh lingkungan/geng yang salah, dan mudah terpancing emosi", "B. Terlalu rajin belajar kelompok", "C. Mengikuti kegiatan ekstrakurikuler positif", "D. Tingginya prestasi akademik di sekolah", "E. Kedisiplinan guru yang tinggi"],
+                q: "Faktor utama penyebab terjadinya perkelahian antar pelajar (tawuran) adalah...",
+                o: ["A. Lemahnya kontrol diri", "B. Rajin belajar kelompok", "C. Kegiatan ekstrakurikuler", "D. Prestasi sekolah tinggi", "E. Kedisiplinan guru"],
                 a: 0,
-                p: "Tawuran pelajar dipicu oleh egoisme kelompok, solidaritas sempit, dan ketidakmampuan mengelola emosi."
+                p: "Tawuran dipicu egoisme kelompok dan ketidakmampuan kelola emosi."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Solusi preventif Islami dalam mengatasi perkelahian antar pelajar dan penyalahgunaan narkoba adalah...",
-                o: ["A. Memperkuat pendidikan karakter, memilih teman bergaul yang shalih, dan aktif kegiatan positif", "B. Membiarkan remaja mencari jalan hidup sendiri", "C. Mengizinkan membawa senjata tajam ke sekolah", "D. Menutup seluruh fasilitas olahraga sekolah", "E. Menghindari interaksi sosial secara mutlak"],
+                q: "Solusi preventif Islami dalam mengatasi perkelahian pelajar dan narkoba adalah...",
+                o: ["A. Memperkuat iman & takwa", "B. Membiarkan anak bebas", "C. Membawa senjata tajam", "D. Menutup fasilitas olah raga", "E. Menghindari sosial"],
                 a: 0,
-                p: "Pembinaan iman, takwa, serta penyaluran energi positif melalui hobi dan organisasi sangat efektif mencegah kenakalan remaja."
+                p: "Pembinaan iman dan penyaluran energi positif mencegah kenakalan."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Sikap seorang pelajar muslim apabila diajak oleh temannya untuk ikut tawuran atau mencoba narkoba adalah...",
-                o: ["A. Menolak dengan tegas dan berani mengatakan 'tidak'", "B. Menerima ajakan demi menjaga solidaritas teman", "C. Ikut serta diam-diam agar tidak diejek", "D. Diam saja tanpa memberikan keputusan", "E. Melaporkan kepada musuh sekolah"],
+                q: "Sikap pelajar muslim apabila diajak ikut tawuran atau narkoba adalah...",
+                o: ["A. Menolak dengan tegas", "B. Menerima demi teman", "C. Ikut serta diam-diam", "D. Diam tanpa keputusan", "E. Melapor ke musuh"],
                 a: 0,
-                p: "Prinsip amar ma'ruf nahi munkar menuntut pelajar muslim menolak segala bentuk kemaksiatan."
+                p: "Prinsip amar ma'ruf menuntut pelajar menolak kemaksiatan."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Sanksi sosial maupun hukum bagi pelaku penyalahgunaan narkoba dan tawuran sangat merugikan masa depan, di antaranya...",
-                o: ["A. Dikeluarkan dari sekolah, berurusan dengan pihak kepolisian, dan menghancurkan masa depan", "B. Mendapatkan beasiswa ke luar negeri", "C. Diangkat menjadi ketua OSIS", "D. Dipuji oleh masyarakat sekitar", "E. Memperoleh pekerjaan impian"],
+                q: "Sanksi hukum bagi pelaku narkoba dan tawuran sangat merugikan, di antaranya...",
+                o: ["A. Menghancurkan masa depan", "B. Dapat beasiswa luar", "C. Jadi ketua organisasi", "D. Dipuji masyarakat", "E. Dapat pekerjaan impian"],
                 a: 0,
-                p: "Catatan kriminal akibat narkoba dan tawuran menutup banyak peluang sukses di masa depan."
+                p: "Catatan kriminal akibat tawuran menutup peluang sukses."
             },
             {
                 kategori: "Bab III: Menghindari Khamar & Tawuran",
-                q: "Dua hal pokok yang sering dilalaikan seseorang ketika terjerumus dalam kecanduan khamar dan judi menurut ayat Al-Qur'an adalah...",
-                o: ["A. Lalai mengingat Allah (dzikrullah) dan melalaikan shalat", "B. Lalai tidur siang dan makan", "C. Lalai merawat hewan peliharaan", "D. Lalai membayar pajak kendaraan", "E. Lalai menonton televisi"],
+                q: "Dua hal pokok yang dilalaikan saat terjerumus khamar dan judi menurut Al-Qur'an adalah...",
+                o: ["A. Dzikir dan shalat", "B. Tidur dan makan", "C. Merawat hewan", "D. Membayar pajak", "E. Menonton televisi"],
                 a: 0,
-                p: "Penggalan ayat 'an zikrillahi wa anis shalah' menunjukkan dampak buruk khamar yang membuat orang lupa shalat dan dzikir."
+                p: "Khamar membuat orang lalai mengingat Allah dan melalaikan shalat."
             },
 
-            // ==========================================
-            // BAB IV: DAKWAH, KHUTBAH, DAN TABLIGH (Soal 41 - 47)
-            // ==========================================
+            // Bab IV: Dakwah, Khutbah & Tabligh
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
-                q: "Secara bahasa, kata 'Dakwah' berasal dari bahasa Arab (da'a - yad'u) yang memiliki arti...",
-                o: ["A. Menyeru, memanggil, mengajak, atau mengundang orang lain ke jalan kebaikan", "B. Memerintah dengan kekerasan", "C. Menghukum orang yang bersalah", "D. Berdagang mencari keuntungan", "E. Berdiam diri di rumah ibadah"],
+                q: "Secara bahasa, kata 'Dakwah' berasal dari bahasa Arab yang memiliki arti...",
+                o: ["A. Menyeru dan mengajak", "B. Memerintah kekerasan", "C. Menghukum bersalah", "D. Berdagang untung", "E. Berdiam di ibadah"],
                 a: 0,
-                p: "Dakwah berarti seruan atau ajakan kepada umat manusia untuk kembali ke jalan Allah yang benar."
+                p: "Dakwah berarti seruan atau ajakan kepada jalan kebaikan."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
-                q: "Kegiatan menyampaikan pesan-pesan keagamaan Islam secara lisan di depan umum yang terikat dengan syarat dan rukun tertentu (misalnya pada shalat Jumat) disebut...",
+                q: "Pesan keagamaan lisan di depan umum yang terikat syarat rukun tertentu disebut...",
                 o: ["A. Khutbah", "B. Tabligh", "C. Diskusi", "D. Seminar", "E. Ceramah umum"],
                 a: 0,
-                p: "Khutbah memiliki rukun dan syarat sah yang ketat, seperti pada khutbah Jumat, Idul Fitri, atau Nikah."
+                p: "Khutbah memiliki rukun dan syarat sah yang ketat seperti shalat Jumat."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
-                q: "Pengertian dari 'Tabligh' secara istilah dalam penyebaran ajaran Islam adalah...",
-                o: ["A. Menyampaikan risalah atau ajaran Allah kepada orang lain walau hanya satu ayat", "B. Memimpin jalannya peperangan", "C. Memungut zakat dari warga", "D. Membangun gedung sekolah islam", "E. Menulis buku sejarah nabi"],
+                q: "Pengertian 'Tabligh' secara istilah dalam penyebaran ajaran Islam adalah...",
+                o: ["A. Menyampaikan risalah Allah", "B. Memimpin peperangan", "C. Memungut zakat warga", "D. Membangun sekolah", "E. Menulis sejarah nabi"],
                 a: 0,
-                p: "Tabligh berarti menyampaikan (to convey) wahyu atau ajaran Islam kepada umat."
+                p: "Tabligh berarti menyampaikan wahyu atau ajaran Islam kepada umat."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
                 q: "Persamaan mendasar antara dakwah, khutbah, dan tabligh adalah...",
-                o: ["A. Sama-sama bertujuan menyebarkan kebaikan, menegakkan ajaran Islam, dan mengajak kepada ketaatan", "B. Sama-sama harus dilaksanakan di atas mimbar kayu", "C. Sama-sama memerlukan persiapan naskah tertulis", "D. Sama-sama wajib hukumnya bagi setiap bayi yang lahir", "E. Sama-sama dipimpin oleh seorang kepala desa"],
+                o: ["A. Bertujuan menyebarkan kebaikan", "B. Harus di mimbar kayu", "C. Perlu naskah tertulis", "D. Wajib bagi bayi lahir", "E. Dipimpin kepala desa"],
                 a: 0,
-                p: "Ketiganya merupakan metode komunikasi penyiaran ajaran Islam untuk membimbing umat."
+                p: "Ketiganya merupakan metode penyiaran ajaran Islam membimbing umat."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
-                q: "Perbedaan utama antara khutbah jumat dengan tabligh bebas adalah...",
-                o: ["A. Khutbah terikat rukun (seperti membaca hamdalah, syahadat, shalawat) dan syarat sah, sedangkan tabligh lebih fleksibel", "B. Tabligh wajib menggunakan bahasa Arab baku", "C. Khutbah boleh dilakukan oleh siapa saja tanpa syarat", "D. Tabligh hanya boleh hari Jumat saja", "E. Tidak ada perbedaan sama sekali"],
+                q: "Perbedaan utama antara khutbah Jumat dengan tabligh bebas adalah...",
+                o: ["A. Khutbah terikat rukun sah", "B. Tabligh wajib bahasa Arab", "C. Khutbah tanpa syarat", "D. Tabligh khusus hari Jumat", "E. Tidak ada perbedaan"],
                 a: 0,
-                p: "Khutbah Jumat tidak sah jika rukunnya ditinggalkan, sementara tabligh adalah penyampaian pesan umum yang lebih bebas."
+                p: "Khutbah Jumat tidak sah jika rukunnya ditinggalkan."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
-                q: "Rukun khutbah Jumat yang wajib dikerjakan agar khutbah tersebut sah di antaranya adalah...",
-                o: ["A. Memuji Allah (hamdalah), membaca shalawat atas Nabi, berwasiat takwa, dan membaca ayat Al-Qur'an", "B. Menceritakan kisah lucu kepada jamaah", "C. Meminta sumbangan dana pembangunan", "D. Mengumumkan jadwal ronda malam", "E. Memperkenalkan tamu undangan"],
+                q: "Rukun khutbah Jumat yang wajib dikerjakan agar sah di antaranya adalah...",
+                o: ["A. Membaca hamdalah & shalawat", "B. Cerita lucu jamaah", "C. Minta sumbangan dana", "D. Umumkan ronda malam", "E. Kenalkan tamu undangan"],
                 a: 0,
-                p: "Rukun khutbah wajib mencakup hamdalah, shalawat, wasiat takwa, pembacaan ayat, dan doa untuk mukminin."
+                p: "Rukun khutbah wajib mencakup hamdalah, shalawat, wasiat takwa, dan doa."
             },
             {
                 kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
                 q: "Syarat bagi seorang khatib yang akan menyampaikan khutbah Jumat adalah...",
-                o: ["A. Muslim yang baligh, berakal sehat, memahami rukun dan syarat khutbah, serta menutup aurat", "B. Harus bergelar profesor agama", "C. Berusia minimal 60 tahun", "D. Memiliki suara yang sangat keras", "E. Berasal dari keturunan bangsawan"],
+                o: ["A. Muslim baligh & paham rukun", "B. Harus profesor agama", "C. Berusia minimal 60 tahun", "D. Suara sangat keras", "E. Keturunan bangsawan"],
                 a: 0,
-                p: "Khatib disyaratkan memenuhi kriteria syar'i seperti mukallaf, paham ilmu agama, dan fasih berbicara."
+                p: "Khatib disyaratkan mukallaf, paham ilmu agama, dan fasih."
             },
 
-            // ==========================================
-            // BAB V: ULAMA INDONESIA MENDUNIA & HIKMAH (Soal 48 - 50)
-            // ==========================================
+            // Bab V: Ulama Dunia & Hikmah
             {
                 kategori: "Bab V: Ulama Indonesia & Hikmah",
-                q: "Tokoh ulama besar asal Nusantara yang pernah menjadi Imam Besar Masjidil Haram di Mekkah serta pakar hadis terkemuka adalah...",
+                q: "Tokoh ulama besar Nusantara yang pernah jadi Imam Besar Masjidil Haram adalah...",
                 o: ["A. Syekh Nawawi al-Bantani", "B. Ki Hajar Dewantara", "C. Pangeran Diponegoro", "D. Cut Nyak Dien", "E. Sultan Hasanuddin"],
                 a: 0,
-                p: "Syekh Nawawi al-Bantani (Banten) adalah ulama kelas dunia yang karya-karyanya dipelajari di berbagai belahan dunia Islam."
+                p: "Syekh Nawawi al-Bantani adalah ulama dunia pakar hadis asal Banten."
             },
             {
                 kategori: "Bab V: Ulama Indonesia & Hikmah",
-                q: "Peran strategis para ulama Nusantara dalam sejarah penyebaran Islam di Indonesia dan kancah internasional adalah...",
-                o: ["A. Menjadi pelopor pendidikan pesantren, penulis kitab kuning berstandar global, dan pejuang kemerdekaan", "B. Memonopoli perdagangan rempah-rempah", "C. Membentuk kerajaan militer kolonial", "D. Mengisolasi masyarakat dari dunia luar", "E. Menolak perkembangan ilmu pengetahuan modern"],
+                q: "Peran strategis para ulama Nusantara dalam sejarah penyebaran Islam adalah...",
+                    o: ["A. Pelopor pesantren & pahlawan", "B. Monopoli rempah-rempah", "C. Bentuk kerajaan militer", "D. Isolasi masyarakat", "E. Tolak sains modern"],
                 a: 0,
-                p: "Ulama Nusantara gigih menyebarkan Islam melalui jalur damai, pendidikan pesantren, dan kontribusi keilmuan yang diakui dunia."
+                p: "Ulama Nusantara gigih menyebar Islam lewat pendidikan dan karya."
             },
             {
                 kategori: "Bab V: Ulama Indonesia & Hikmah",
-                q: "Hikmah besar yang dapat dipelajari oleh generasi muda Islam dari perjuangan dakwah para ulama terdahulu adalah...",
-                o: ["A. Semangat pantang menyerah, ikhlas berbuat untuk umat, dan menjaga persatuan bangsa", "B. Mengutamakan kepentingan pribadi di atas segalanya", "C. Menghindari pendidikan formal di sekolah", "D. Bersikap eksklusif terhadap kelompok lain", "E. Mengabaikan nilai-nilai budaya lokal"],
+                q: "Hikmah besar yang dipelajari generasi muda dari perjuangan ulama adalah...",
+                o: ["A. Semangat pantang menyerah", "B. Utamakan diri sendiri", "C. Hindari sekolah formal", "D. Eksklusif pada kelompok", "E. Abaikan budaya lokal"],
                 a: 0,
-                p: "Keteladanan ulama membimbing generasi muda untuk terus berprestasi, berakhlak mulia, dan berkontribusi bagi kemaslahatan."
+                p: "Keteladanan ulama membimbing generasi muda berprestasi dan berakhlak."
             }
         ];
 
@@ -485,11 +475,9 @@
             if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
-            // 1. Acak urutan soal
             const shuffledSoal = shuffleArray([...bankSoal]);
             const selectedSoal = shuffledSoal.slice(0, maxCount);
             
-            // 2. Acak urutan opsi A-E untuk tiap soal
             quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
             
             currentIdx = 0;
