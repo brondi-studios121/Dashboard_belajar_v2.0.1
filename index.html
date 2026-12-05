@@ -439,7 +439,7 @@
             applyTheme(nextTheme);
         });
 
-        // 2. LOGIKA COUNTDOWN MENUJU MINGGU, 6 DESEMBER 2026
+        // 2. LOGIKA COUNTDOWN MENUJU MINGGU, 6 DESEMBER 2026 & AUTO REDIRECT
         const targetDate = new Date("December 6, 2026 00:00:00").getTime();
 
         const timer = setInterval(() => {
@@ -452,10 +452,9 @@
                 document.getElementById("hours").textContent = "00";
                 document.getElementById("minutes").textContent = "00";
                 document.getElementById("seconds").textContent = "00";
-                document.getElementById("releaseDateBox").innerHTML = `
-                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                    <span><strong>Portal Telah Dibuka! Silakan Refresh Halaman.</strong></span>
-                `;
+                
+                // Otomatis pindah ke dashboard utama saat waktu habis
+                window.location.href = 'dashboard.html';
                 return;
             }
 
