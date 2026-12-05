@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pendidikan Agama Islam (PAI) - EDUPINTAR</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Portal -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-section">
+                <div class="logo-box">E</div>
+                <div class="logo-title">
+                    <h1>EDUPINTAR</h1>
+                    <p>Dashboard Tryout Mandiri</p>
+                </div>
+            </a>
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <span id="themeToggleIcon">🌙</span>
+                <span id="themeToggleText">Mode Malam</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Inti Aplikasi Kuis -->
+    <main>
+        <div class="quiz-card">
+            
+            <!-- SECTION 1: SETUP KELOLA SOAL -->
+            <div id="setup-section">
+                <h2 class="setup-title">Simulasi Kuis: PAI (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi SAS Ganjil: Bab I s.d. Bab V (Berpikir Kritis, Perilaku Terpuji, Menghindari Khamar, Dakwah, Khutbah, Tabligh, hingga Ulama Indonesia Mendunia).</p>
+                
+                <div class="input-soal-wrapper">
+                    <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
+                    <div class="input-soal-flex">
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
+                    </div>
+                    <div class="info-materi-list">
+                        <div>✓ Bab I: Berpikir Kritis & QS Ali-Imran 190-191</div>
+                        <div>✓ Bab II: Perilaku Terpuji & Menjaga Lisan</div>
+                        <div>✓ Bab III: Menghindari Khamar & QS Al-Maidah</div>
+                        <div>✓ Bab IV & V: Dakwah/Khutbah & Ulama Dunia</div>
+                    </div>
+                </div>
+                <div class="button-group" style="border:none; padding-top:0;">
+                    <a href="index.html" class="btn-secondary" style="text-decoration:none">← Kembali</a>
+                    <button class="btn-primary" onclick="initiateQuiz()">Mulai Kuis</button>
+                </div>
+            </div>
+
+            <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
+            <div id="quiz-section" style="display: none;">
+                <div class="progress-container">
+                    <span id="currentSubjectTag">Mata Pelajaran: PAI (SAS Ganjil)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
+                </div>
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="progressBar"></div>
+                </div>
+                <div class="question-meta" id="questionMeta">Kategori Soal</div>
+                <div class="question-text" id="questionText">Memuat narasi pertanyaan kuis di sini...</div>
+                <ul class="options-list" id="optionsContainer"></ul>
+                
+                <!-- Box Hasil & Pembahasan Kuis -->
+                <div id="feedbackBox" class="explanation-box" style="display: none;"></div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" id="backBtn" onclick="navigatePrev()">Kembali</button>
+                    <button class="btn-primary" id="actionBtn" onclick="handlePrimaryAction()" disabled>Cek Jawaban</button>
+                </div>
+            </div>
+
+            <!-- SECTION 3: REKAPITULASI HASIL EVALUASI -->
+            <div id="result-section" class="result-container" style="display: none;">
+                <div class="trophy-icon">🏆</div>
+                <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Pendidikan Agama Islam.</p>
+                <div class="score-num" id="scoreValue">0</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-title">Skor Kuis</div>
+                        <div class="stat-box-num" id="statScore">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Benar</div>
+                        <div class="stat-box-num" id="statCorrect" style="color:var(--success-color)">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Salah</div>
+                        <div class="stat-box-num" id="statWrong" style="color:var(--danger-color)">0</div>
+                    </div>
+                </div>
+                <div class="button-group" style="justify-content: center; gap: 1rem;">
+                    <button class="btn-secondary" onclick="location.reload()">Ulangi Kuis</button>
+                    <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-block">Dashboard Utama</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Hak Cipta -->
+    <footer>
+        <p class="company-brand">SUPPORT BY GGPP STUDIO</p>
+        <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- BANK DATA 50 SOAL PAI SAS GANJIL -->
+    <script>
+        const bankSoal = [
+            // ==========================================
+            // BAB I: BERPIKIR KRITIS & QS ALI-IMRAN 190-191 (Soal 1 - 10)
+            // ==========================================
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Secara istilah, berpikir kritis (critical thinking) dalam pandangan Islam adalah...",
+                o: ["A. Memanfaatkan akal pikiran untuk merenungkan ciptaan Allah serta mengambil hikmah dan hukum dari suatu fenomena", "B. Menolak segala bentuk informasi yang datang dari luar negeri", "C. Memperdebatkan takdir Allah yang sudah ditetapkan", "D. Mencari-cari kesalahan hukum dalam Al-Qur'an", "E. Berfikir pesimis terhadap masa depan dunia"],
+                a: 0,
+                p: "Berpikir kritis adalah menggunakan potensi akal untuk mengkaji tanda-tanda kebesaran Allah di alam semesta secara mendalam."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Di dalam QS. Ali-Imran ayat 190, penciptaan langit dan bumi serta pergantian malam dan siang merupakan tanda-tanda kebesaran Allah bagi orang yang...",
+                o: ["A. Ulul albab (orang-orang yang berakal)", "B. Orang-orang yang sombong", "C. Musyrikin yang ingkar", "D. Orang yang suka tidur", "E. Pedagang yang curang"],
+                a: 0,
+                p: "QS. Ali-Imran ayat 190 menegaskan bahwa fenomena alam tersebut merupakan tanda bagi Ulul Albab (orang berakal sehat)."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Sifat utama dari 'Ulul Albab' sebagaimana disebutkan dalam QS. Ali-Imran ayat 191 adalah...",
+                o: ["A. Selalu mengingat Allah dalam keadaan berdiri, duduk, atau berbaring dan memikirkan penciptaan alam", "B. Hanya beribadah ketika berada di masjid raya saja", "C. Mengabaikan ilmu sains dan teknologi modern", "D. Mengurung diri di rumah untuk menghindari dunia", "E. Mencari kekayaan dunia tanpa batas"],
+                a: 0,
+                p: "Ulul albab senantiasa dzikir kepada Allah dalam setiap kondisi sekaligus tafakur memikirkan penciptaan langit dan bumi."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Doa yang diucapkan oleh Ulul Albab setelah merenungkan ciptaan langit dan bumi dalam QS. Ali-Imran ayat 191 adalah...",
+                o: ["A. Ya Tuhan kami, tidaklah Engkau menciptakan ini dengan sia-sia, Maha Suci Engkau, peliharalah kami dari siksa neraka", "B. Ya Tuhan kami, berikanlah kami harta yang berlimpah di dunia", "C. Ya Tuhan kami, jadikanlah kami penguasa di bumi ini", "D. Ya Tuhan kami, ampunilah dosa orang kafir", "E. Ya Tuhan kami, percepatlah hari kiamat bagi kami"],
+                a: 0,
+                p: "Penggalan ayat 'Rabbana ma khalaqta hadza batila subhanaka faqina adzaban nar' adalah doa pengakuan kebesaran Allah."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Dampak positif bagi seorang pelajar yang memiliki pola pikir kritis (critical thinking) berlandaskan iman adalah...",
+                o: ["A. Semakin taat beribadah, rajin belajar sains, dan tidak mudah percaya berita hoaks", "B. Menjadi sombong karena merasa paling pintar di kelas", "C. Suka membantah guru dan orang tua tanpa alasan", "D. Acuh tak acuh terhadap masalah sosial di lingkungan", "E. Menjauhi pergaulan masyarakat secara total"],
+                a: 0,
+                p: "Berpikir kritis menuntun seseorang pada keimanan yang kokoh dan semangat literasi ilmiah yang benar."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Bagian ayat QS. Ali-Imran ayat 190 yang bermakna 'sesungguhnya dalam penciptaan langit dan bumi' diawali dengan lafaz...",
+                o: ["A. Inna fi khalqi samawati wal ardi", "B. Rabbana ma khalaqta", "C. Faqina adzaban nar", "D. Alladzina yadzkuruna", "E. Wa ikhtilafil laili wan nahaar"],
+                a: 0,
+                p: "Lafaz 'Inna fi khalqi samawati wal ardi' merupakan awal pembuka ayat ke-190 Surat Ali-Imran."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Orang yang berakal (Ulul Albab) menggunakan akal dan hatinya secara sinergis, artinya...",
+                o: ["A. Menggabungkan dalil naqli (agama) dengan dalil aqli (ilmu pengetahuan/fenomena alam)", "B. Mengandalkan logika semata tanpa peduli aturan agama", "C. Mengikuti hawa nafsu dalam setiap keputusan", "D. Menolak kemajuan teknologi digital", "E. Belajar hanya demi mendapatkan nilai rapor"],
+                a: 0,
+                p: "Sinergi akal dan hati melahirkan ilmuwan yang bertakwa dan berakhlak mulia."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Mengapa Allah mencela orang-orang yang tidak mau menggunakan akalnya untuk merenungkan alam semesta?",
+                o: ["A. Karena mereka tergolong lalai dan tertutup hatinya dari kebenaran", "B. Karena mereka tidak memiliki modal uang", "C. Karena mereka tinggal di desa terpencil", "D. Karena mereka rajin berpuasa sunnah", "E. Karena mereka menguasai bahasa asing"],
+                a: 0,
+                p: "Al-Qur'an sering mencela kaum yang tidak mau menggunakan akal untuk memikirkan tanda-tanda kekuasaan Allah."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Sikap berpikir kritis melarang seseorang untuk bersikap taqlid, yaitu...",
+                o: ["A. Menerima pendapat atau ajaran orang lain tanpa mengetahui alasannya yang jelas", "B. Belajar giat sampai larut malam", "C. Menghormati pendapat orang tua", "D. Berpikir analitis sebelum bertindak", "E. Menggunakan kalkulator dalam matematika"],
+                a: 0,
+                p: "Taqlid buta sangat dilarang karena Islam menganjurkan umatnya untuk meneliti dan mengetahui dasar kebenaran."
+            },
+            {
+                kategori: "Bab I: Berpikir Kritis",
+                q: "Hubungan antara iman, ilmu pengetahuan, dan amal shaleh berdasarkan konsep berpikir kritis adalah...",
+                o: ["A. Iman melahirkan semangat mencari ilmu, dan ilmu melahirkan amal shaleh yang bermanfaat", "B. Ilmu pengetahuan bisa berdiri sendiri tanpa butuh iman", "C. Amal shaleh tidak ada hubungannya dengan kecerdasan akal", "D. Iman membuat seseorang malas bekerja", "E. Ilmu pengetahuan dapat merusak keimanan seseorang"],
+                a: 0,
+                p: "Ketiganya merupakan satu kesatuan utuh; iman memandu arah ilmu, dan ilmu membuahkan amal nyata."
+            },
+
+            // ==========================================
+            // BAB II: PERILAKU TERPUJI, MENJAGA LISAN, AIB (Soal 11 - 20)
+            // ==========================================
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Arti kata 'Aib' secara bahasa dalam konteks pergaulan sosial adalah...",
+                o: ["A. Cela, cacat, kekurangan, atau sesuatu yang memalukan jika diketahui orang lain", "B. Kelebihan harta benda yang dimiliki", "C. Prestasi akademik yang luar biasa", "D. Pakaian mewah yang dikenakan", "E. Gelar kehormatan keluarga"],
+                a: 0,
+                p: "Aib adalah cacat atau hal buruk yang melekat pada diri seseorang dan umumnya ditutupi agar tidak menjadi malu."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Dampak buruk (mudharat) dari membuka atau menyebarkan aib orang lain kepada publik adalah...",
+                o: ["A. Menimbulkan permusuhan, merusak nama baik, dan memicu hilangnya kepercayaan sosial", "B. Mendapatkan pahala tambahan dari Allah", "C. Membuat pelaku semakin dicintai masyarakat", "D. Menyelesaikan masalah dengan cepat", "E. Mempererat ukhuwah Islamiyah"],
+                a: 0,
+                p: "Menyebar aib merusak kehormatan sesama manusia dan mendatangkan dosa besar."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Perintah agama untuk 'menjaga lisan' sangat ditekankan karena lidah tidak bertulang dan dampaknya sangat tajam. Peribahasa Arab menyatakan bahwa 'luka karena senjata tajam bisa sembuh, tetapi luka karena...' ",
+                o: ["A. Lidah (kata-kata) amat susah disembuhkan", "B. Harta benda lebih mudah dicari", "C. Janji palsu mendatangkan rezeki", "D. Fitnah membuat kita kaya", "E. Gosip memperpanjang umur"],
+                a: 0,
+                p: "Bahaya lisan jauh lebih berbahaya karena sayatan kata-kata dapat membekas seumur hidup di hati korban."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Bentuk penjagaan lisan dalam Islam yang paling utama agar terhindar dari dosa ghibah dan fitnah adalah...",
+                o: ["A. Berbicara yang baik atau memilih diam jika tidak ada hal bermanfaat yang dikatakan", "B. Mengobrol sepanjang hari tanpa henti", "C. Berbicara keras agar didengar banyak orang", "D. Menyebarkan berita yang belum tentu kebenarannya", "E. Berkata bohong demi menghibur teman"],
+                a: 0,
+                p: "Rasulullah SAW bersabda: 'Barangsiapa beriman kepada Allah dan hari akhir, maka hendaklah ia berkata baik atau diam'."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Hakikat bersyukur atas nikmat Allah SWT mencakup tiga unsur utama, yaitu bersyukur dengan...",
+                o: ["A. Hati (meyakini dari Allah), lisan (mengucapkan tahmid), dan perbuatan (menggunakan nikmat di jalan ketaatan)", "B. Harta benda yang melimpah ruah", "C. Pamer kepada tetangga sekitar", "D. Menyimpan uang di bank swasta", "E. Tidur sepanjang hari sebagai tanda istirahat"],
+                a: 0,
+                p: "Syukur yang sempurna diwujudkan melalui keyakinan hati, pujian lisan, dan ketaatan amal perbuatan."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Akibat dari seseorang yang gemar membicarakan aib saudaranya sendiri (ghibah) diibaratkan dalam Al-Qur'an seperti...",
+                o: ["A. Memakan daging saudaranya yang sudah mati", "B. Minum air laut yang sangat asin", "C. Membakar rumah sendiri", "D. Berjalan di atas bara api", "E. Mencuri harta anak yatim"],
+                a: 0,
+                p: "QS. Al-Hujurat ayat 12 mengibaratkan ghibah seperti memakan daging saudara sendiri yang sudah mati (sangat menjijikkan)."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Sikap seorang muslim apabila tidak sengaja mengetahui atau melihat aib saudaranya sesama muslim adalah...",
+                o: ["A. Menutupinya rapat-rapat dan mendoakan kebaikan baginya", "B. Segera memotret dan mengunggahnya ke media sosial", "C. Menceritakannya kepada sahabat terdekat", "D. Menjadikannya bahan candaan di kantin", "E. Memeras orang tersebut"],
+                a: 0,
+                p: "Rasulullah bersabda: 'Barangsiapa menutupi aib seorang muslim, Allah akan menutupi aibnya di dunia dan akhirat'."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Janji Allah SWT bagi hamba-hamba-Nya yang senantiasa bersyukur atas nikmat yang diberikan adalah...",
+                o: ["A. Pasti akan menambah nikmat tersebut", "B. Akan menguji dengan kesengsaraan berat", "C. Menjadikannya orang yang sombong", "D. Mengurangi harta kekayaannya", "E. Menunda rezekinya"],
+                a: 0,
+                p: "Lain syakartum la azidannakum (QS. Ibrahim: 7) menegaskan bahwa syukur mengundang tambahan nikmat."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Sikap kufur nikmat adalah kebalikan dari bersyukur. Dampak negatif kufur nikmat bagi kehidupan seseorang adalah...",
+                o: ["A. Hidupnya selalu diliputi kecemasan, tidak tenang, dan mendatangkan azab yang pedih", "B. Mendapatkan kehormatan dari orang sekitar", "C. Menjadi pengusaha sukses yang dermawan", "D. Memiliki banyak relasi bisnis", "E. Selalu merasa tercukupi"],
+                a: 0,
+                p: "Kufur nikmat mendatangkan ketidaktenangan jiwa dan ancaman siksa di akhirat."
+            },
+            {
+                kategori: "Bab II: Perilaku Terpuji & Lisan",
+                q: "Manakah perilaku terpuji yang mencerminkan cerminan lisan yang terjaga?",
+                o: ["A. Bertutur kata lembut, jujur, santun, dan menghindari perkataan kotor atau menyakitkan", "B. Berbicara ceplas-ceplos tanpa menyaring perasaan orang lain", "C. Berbohong demi menyelamatkan diri dari hukuman", "D. Suka memuji orang lain di depan tapi menghina di belakang", "E. Berbicara dengan nada tinggi dan membentak"],
+                a: 0,
+                p: "Lisan yang terjaga memancarkan keindahan akhlak dan kedamaian dalam interaksi sosial."
+            },
+
+            // ==========================================
+            // BAB III: MENHINDARI PERKELAHIAN PELAJAR, KHAMAR, NARKOBA & QS AL-MAIDAH (Soal 21 - 33)
+            // ==========================================
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Di dalam QS. Al-Maidah ayat 90, minuman keras (khamar), berjudi, berhala, dan mengundi nasib disebut sebagai perbuatan keji yang termasuk perbuatan...",
+                o: ["A. Perbuatan setan (rijsun min 'amalisy syaithan)", "B. Sunnah Rasul", "C. Kebiasaan para nabi", "D. Perbuatan terpuji yang dianjurkan", "E. Ibadah sosial masyarakat"],
+                a: 0,
+                p: "Al-Qur'an secara tegas melarang khamar dan judi karena merupakan kotoran perbuatan setan."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Perintah lanjutan dalam QS. Al-Maidah ayat 90 setelah larangan khamar dan judi adalah...",
+                o: ["A. Maka jauhilah perbuatan-perbuatan itu agar kamu mendapat keberuntungan", "B. Maka lakukanlah sesekali saja", "C. Bagikanlah kepada fakir miskin", "D. Jualah kepada orang lain", "E. Halalkan jika kadarnya sedikit"],
+                a: 0,
+                p: "Perintah 'fastajibu' atau 'fajtanibuhu' (maka jauhilah) ditekankan agar selamat."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Dampak negatif utama dari mengonsumsi minuman keras (khamar) dan narkoba bagi akal pikiran adalah...",
+                o: ["A. Menghilangkan kesadaran, merusak sel otak permanen, dan memicu kegilaan", "B. Membuat ingatan menjadi sangat tajam", "C. Meningkatkan konsentrasi belajar", "D. Mempercepat proses hafalan Al-Qur'an", "E. Menjaga kesehatan fisik secara optimal"],
+                a: 0,
+                p: "Khamar dinamakan demikian karena menutupi (mengaburkan) akal sehat manusia."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Di dalam QS. Al-Maidah ayat 91, setan bermaksud menimbulkan permusuhan dan kebencian di antara manusia melalui perantara...",
+                o: ["A. Khamar (minuman keras) dan judi", "B. Sedekah dan zakat", "C. Shalat berjamaah di masjid", "D. Silaturahmi antar keluarga", "E. Menuntut ilmu pengetahuan"],
+                a: 0,
+                p: "Khamar dan judi memicu dendam dan permusuhan serta melalaikan dari dzikrullah dan shalat."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Kandungan QS. An-Nahl ayat 67 menjelaskan tentang salah satu nikmat Allah berupa buah kurma dan anggur yang dapat diolah menjadi...",
+                o: ["A. Minuman yang memabukkan (sebelum diharamkan) dan rezeki yang baik (sakar wa rizqan hasana)", "B. Racun mematikan bagi musuh", "C. Pakaian mewah kebesaran", "D. Bahan bangunan rumah", "E. Obat segala macam penyakit berat"],
+                a: 0,
+                p: "QS. An-Nahl 67 menyebutkan karunia buah kurma dan anggur yang darinya manusia membuat minuman memabukkan (sakar) serta rezeki yang baik."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Faktor utama penyebab terjadinya perkelahian antar pelajar (tawuran) di kalangan remaja adalah...",
+                o: ["A. Lemahnya kontrol diri, pengaruh lingkungan/geng yang salah, dan mudah terpancing emosi", "B. Terlalu rajin belajar kelompok", "C. Mengikuti kegiatan ekstrakurikuler positif", "D. Tingginya prestasi akademik di sekolah", "E. Kedisiplinan guru yang tinggi"],
+                a: 0,
+                p: "Tawuran pelajar dipicu oleh egoisme kelompok, solidaritas sempit, dan ketidakmampuan mengelola emosi."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Solusi preventif Islami dalam mengatasi perkelahian antar pelajar dan penyalahgunaan narkoba adalah...",
+                o: ["A. Memperkuat pendidikan karakter, memilih teman bergaul yang shalih, dan aktif kegiatan positif", "B. Membiarkan remaja mencari jalan hidup sendiri", "C. Mengizinkan membawa senjata tajam ke sekolah", "D. Menutup seluruh fasilitas olahraga sekolah", "E. Menghindari interaksi sosial secara mutlak"],
+                a: 0,
+                p: "Pembinaan iman, takwa, serta penyaluran energi positif melalui hobi dan organisasi sangat efektif mencegah kenakalan remaja."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Sikap seorang pelajar muslim apabila diajak oleh temannya untuk ikut tawuran atau mencoba narkoba adalah...",
+                o: ["A. Menolak dengan tegas dan berani mengatakan 'tidak'", "B. Menerima ajakan demi menjaga solidaritas teman", "C. Ikut serta diam-diam agar tidak diejek", "D. Diam saja tanpa memberikan keputusan", "E. Melaporkan kepada musuh sekolah"],
+                a: 0,
+                p: "Prinsip amar ma'ruf nahi munkar menuntut pelajar muslim menolak segala bentuk kemaksiatan."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Sanksi sosial maupun hukum bagi pelaku penyalahgunaan narkoba dan tawuran sangat merugikan masa depan, di antaranya...",
+                o: ["A. Dikeluarkan dari sekolah, berurusan dengan pihak kepolisian, dan menghancurkan masa depan", "B. Mendapatkan beasiswa ke luar negeri", "C. Diangkat menjadi ketua OSIS", "D. Dipuji oleh masyarakat sekitar", "E. Memperoleh pekerjaan impian"],
+                a: 0,
+                p: "Catatan kriminal akibat narkoba dan tawuran menutup banyak peluang sukses di masa depan."
+            },
+            {
+                kategori: "Bab III: Menghindari Khamar & Tawuran",
+                q: "Dua hal pokok yang sering dilalaikan seseorang ketika terjerumus dalam kecanduan khamar dan judi menurut ayat Al-Qur'an adalah...",
+                o: ["A. Lalai mengingat Allah (dzikrullah) dan melalaikan shalat", "B. Lalai tidur siang dan makan", "C. Lalai merawat hewan peliharaan", "D. Lalai membayar pajak kendaraan", "E. Lalai menonton televisi"],
+                a: 0,
+                p: "Penggalan ayat 'an zikrillahi wa anis shalah' menunjukkan dampak buruk khamar yang membuat orang lupa shalat dan dzikir."
+            },
+
+            // ==========================================
+            // BAB IV: DAKWAH, KHUTBAH, DAN TABLIGH (Soal 41 - 47)
+            // ==========================================
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Secara bahasa, kata 'Dakwah' berasal dari bahasa Arab (da'a - yad'u) yang memiliki arti...",
+                o: ["A. Menyeru, memanggil, mengajak, atau mengundang orang lain ke jalan kebaikan", "B. Memerintah dengan kekerasan", "C. Menghukum orang yang bersalah", "D. Berdagang mencari keuntungan", "E. Berdiam diri di rumah ibadah"],
+                a: 0,
+                p: "Dakwah berarti seruan atau ajakan kepada umat manusia untuk kembali ke jalan Allah yang benar."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Kegiatan menyampaikan pesan-pesan keagamaan Islam secara lisan di depan umum yang terikat dengan syarat dan rukun tertentu (misalnya pada shalat Jumat) disebut...",
+                o: ["A. Khutbah", "B. Tabligh", "C. Diskusi", "D. Seminar", "E. Ceramah umum"],
+                a: 0,
+                p: "Khutbah memiliki rukun dan syarat sah yang ketat, seperti pada khutbah Jumat, Idul Fitri, atau Nikah."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Pengertian dari 'Tabligh' secara istilah dalam penyebaran ajaran Islam adalah...",
+                o: ["A. Menyampaikan risalah atau ajaran Allah kepada orang lain walau hanya satu ayat", "B. Memimpin jalannya peperangan", "C. Memungut zakat dari warga", "D. Membangun gedung sekolah islam", "E. Menulis buku sejarah nabi"],
+                a: 0,
+                p: "Tabligh berarti menyampaikan (to convey) wahyu atau ajaran Islam kepada umat."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Persamaan mendasar antara dakwah, khutbah, dan tabligh adalah...",
+                o: ["A. Sama-sama bertujuan menyebarkan kebaikan, menegakkan ajaran Islam, dan mengajak kepada ketaatan", "B. Sama-sama harus dilaksanakan di atas mimbar kayu", "C. Sama-sama memerlukan persiapan naskah tertulis", "D. Sama-sama wajib hukumnya bagi setiap bayi yang lahir", "E. Sama-sama dipimpin oleh seorang kepala desa"],
+                a: 0,
+                p: "Ketiganya merupakan metode komunikasi penyiaran ajaran Islam untuk membimbing umat."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Perbedaan utama antara khutbah jumat dengan tabligh bebas adalah...",
+                o: ["A. Khutbah terikat rukun (seperti membaca hamdalah, syahadat, shalawat) dan syarat sah, sedangkan tabligh lebih fleksibel", "B. Tabligh wajib menggunakan bahasa Arab baku", "C. Khutbah boleh dilakukan oleh siapa saja tanpa syarat", "D. Tabligh hanya boleh hari Jumat saja", "E. Tidak ada perbedaan sama sekali"],
+                a: 0,
+                p: "Khutbah Jumat tidak sah jika rukunnya ditinggalkan, sementara tabligh adalah penyampaian pesan umum yang lebih bebas."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Rukun khutbah Jumat yang wajib dikerjakan agar khutbah tersebut sah di antaranya adalah...",
+                o: ["A. Memuji Allah (hamdalah), membaca shalawat atas Nabi, berwasiat takwa, dan membaca ayat Al-Qur'an", "B. Menceritakan kisah lucu kepada jamaah", "C. Meminta sumbangan dana pembangunan", "D. Mengumumkan jadwal ronda malam", "E. Memperkenalkan tamu undangan"],
+                a: 0,
+                p: "Rukun khutbah wajib mencakup hamdalah, shalawat, wasiat takwa, pembacaan ayat, dan doa untuk mukminin."
+            },
+            {
+                kategori: "Bab IV: Dakwah, Khutbah & Tabligh",
+                q: "Syarat bagi seorang khatib yang akan menyampaikan khutbah Jumat adalah...",
+                o: ["A. Muslim yang baligh, berakal sehat, memahami rukun dan syarat khutbah, serta menutup aurat", "B. Harus bergelar profesor agama", "C. Berusia minimal 60 tahun", "D. Memiliki suara yang sangat keras", "E. Berasal dari keturunan bangsawan"],
+                a: 0,
+                p: "Khatib disyaratkan memenuhi kriteria syar'i seperti mukallaf, paham ilmu agama, dan fasih berbicara."
+            },
+
+            // ==========================================
+            // BAB V: ULAMA INDONESIA MENDUNIA & HIKMAH (Soal 48 - 50)
+            // ==========================================
+            {
+                kategori: "Bab V: Ulama Indonesia & Hikmah",
+                q: "Tokoh ulama besar asal Nusantara yang pernah menjadi Imam Besar Masjidil Haram di Mekkah serta pakar hadis terkemuka adalah...",
+                o: ["A. Syekh Nawawi al-Bantani", "B. Ki Hajar Dewantara", "C. Pangeran Diponegoro", "D. Cut Nyak Dien", "E. Sultan Hasanuddin"],
+                a: 0,
+                p: "Syekh Nawawi al-Bantani (Banten) adalah ulama kelas dunia yang karya-karyanya dipelajari di berbagai belahan dunia Islam."
+            },
+            {
+                kategori: "Bab V: Ulama Indonesia & Hikmah",
+                q: "Peran strategis para ulama Nusantara dalam sejarah penyebaran Islam di Indonesia dan kancah internasional adalah...",
+                o: ["A. Menjadi pelopor pendidikan pesantren, penulis kitab kuning berstandar global, dan pejuang kemerdekaan", "B. Memonopoli perdagangan rempah-rempah", "C. Membentuk kerajaan militer kolonial", "D. Mengisolasi masyarakat dari dunia luar", "E. Menolak perkembangan ilmu pengetahuan modern"],
+                a: 0,
+                p: "Ulama Nusantara gigih menyebarkan Islam melalui jalur damai, pendidikan pesantren, dan kontribusi keilmuan yang diakui dunia."
+            },
+            {
+                kategori: "Bab V: Ulama Indonesia & Hikmah",
+                q: "Hikmah besar yang dapat dipelajari oleh generasi muda Islam dari perjuangan dakwah para ulama terdahulu adalah...",
+                o: ["A. Semangat pantang menyerah, ikhlas berbuat untuk umat, dan menjaga persatuan bangsa", "B. Mengutamakan kepentingan pribadi di atas segalanya", "C. Menghindari pendidikan formal di sekolah", "D. Bersikap eksklusif terhadap kelompok lain", "E. Mengabaikan nilai-nilai budaya lokal"],
+                a: 0,
+                p: "Keteladanan ulama membimbing generasi muda untuk terus berprestasi, berakhlak mulia, dan berkontribusi bagi kemaslahatan."
+            }
+        ];
+
+        let quizQuestions = [];
+        let currentIdx = 0;
+        let answersState = [];
+        let tempSelectedIdx = null;
+
+        // MANAJEMEN TEMA (DARK / LIGHT)
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+        }
+
+        function setTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (themeToggleIcon && themeToggleText) {
+                if (theme === 'dark') {
+                    themeToggleIcon.textContent = '☀️';
+                    themeToggleText.textContent = 'Mode Siang';
+                } else {
+                    themeToggleIcon.textContent = '🌙';
+                    themeToggleText.textContent = 'Mode Malam';
+                }
+            }
+        }
+
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
+        function randomizeQuestionOptions(question) {
+            const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
+            const correctText = rawOptions[question.a];
+
+            const shuffledRaw = shuffleArray([...rawOptions]);
+            const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
+            const newCorrectIndex = shuffledRaw.indexOf(correctText);
+
+            return {
+                ...question,
+                o: newOptions,
+                a: newCorrectIndex
+            };
+        }
+
+        function initiateQuiz() {
+            const countInput = document.getElementById('questionCountInput');
+            let maxCount = parseInt(countInput.value);
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
+            if(maxCount > bankSoal.length) maxCount = bankSoal.length;
+
+            // 1. Acak urutan soal
+            const shuffledSoal = shuffleArray([...bankSoal]);
+            const selectedSoal = shuffledSoal.slice(0, maxCount);
+            
+            // 2. Acak urutan opsi A-E untuk tiap soal
+            quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
+            
+            currentIdx = 0;
+            answersState = new Array(maxCount).fill(null);
+            tempSelectedIdx = null;
+
+            document.getElementById('setup-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const activeQuestion = quizQuestions[currentIdx];
+            const totalQuestions = quizQuestions.length;
+
+            document.getElementById('progressText').textContent = `Soal ${currentIdx + 1} dari ${totalQuestions}`;
+            const percent = ((currentIdx + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "PAI SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const confirmedAnswer = answersState[currentIdx];
+
+            activeQuestion.o.forEach((optStr, optIdx) => {
+                const li = document.createElement('li');
+                const btn = document.createElement('button');
+                btn.className = 'option-button';
+                
+                if (confirmedAnswer !== null) {
+                    btn.disabled = true;
+                    
+                    if (optIdx === activeQuestion.a) {
+                        btn.style.borderColor = 'var(--success-color)';
+                        btn.style.backgroundColor = 'var(--success-bg)';
+                        btn.style.color = 'var(--success-color)';
+                    } else if (optIdx === confirmedAnswer) {
+                        btn.style.borderColor = 'var(--danger-color)';
+                        btn.style.backgroundColor = 'var(--danger-bg)';
+                        btn.style.color = 'var(--danger-color)';
+                    } else {
+                        btn.style.opacity = '0.5';
+                    }
+                } else {
+                    if (tempSelectedIdx === optIdx) {
+                        btn.classList.add('selected');
+                    }
+                    btn.onclick = () => handleTempSelection(optIdx);
+                }
+
+                const badge = document.createElement('span');
+                badge.className = 'option-badge';
+                badge.textContent = String.fromCharCode(65 + optIdx);
+
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = optStr.substring(3);
+
+                btn.appendChild(badge);
+                btn.appendChild(textSpan);
+                li.appendChild(btn);
+                container.appendChild(li);
+            });
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const actionBtn = document.getElementById('actionBtn');
+
+            if (confirmedAnswer !== null) {
+                feedbackBox.style.display = 'block';
+                if (confirmedAnswer === activeQuestion.a) {
+                    feedbackBox.className = 'explanation-box correct';
+                    feedbackBox.innerHTML = `<strong>✓ BENAR!</strong> ${activeQuestion.p}`;
+                } else {
+                    feedbackBox.className = 'explanation-box wrong';
+                    feedbackBox.innerHTML = `<strong>✕ SALAH!</strong> Jawaban: <strong>${activeQuestion.o[activeQuestion.a]}</strong>. (${activeQuestion.p})`;
+                }
+                
+                actionBtn.disabled = false;
+                if (currentIdx === totalQuestions - 1) {
+                    actionBtn.textContent = 'Selesai & Lihat Skor';
+                } else {
+                    actionBtn.textContent = 'Lanjut';
+                }
+            } else {
+                feedbackBox.style.display = 'none';
+                actionBtn.textContent = 'Cek Jawaban';
+                actionBtn.disabled = (tempSelectedIdx === null);
+            }
+
+            document.getElementById('backBtn').disabled = (currentIdx === 0);
+        }
+
+        function handleTempSelection(optIdx) {
+            tempSelectedIdx = optIdx;
+            renderQuestion();
+        }
+
+        function handlePrimaryAction() {
+            const confirmedAnswer = answersState[currentIdx];
+
+            if (confirmedAnswer === null) {
+                if (tempSelectedIdx !== null) {
+                    answersState[currentIdx] = tempSelectedIdx;
+                    renderQuestion();
+                }
+            } else {
+                if (currentIdx < quizQuestions.length - 1) {
+                    currentIdx++;
+                    tempSelectedIdx = (answersState[currentIdx] !== null) ? answersState[currentIdx] : null;
+                    renderQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }
+        }
+
+        function navigatePrev() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                tempSelectedIdx = answersState[currentIdx];
+                renderQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (answersState[idx] === q.a) correctCount++;
+            });
+
+            const total = quizQuestions.length;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('scoreValue').textContent = finalScore;
+            document.getElementById('statScore').textContent = `${finalScore}/100`;
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = total - correctCount;
+        }
+    </script>
+</body>
+</html>

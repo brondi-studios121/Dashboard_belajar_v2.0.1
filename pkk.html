@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Produk Kreatif & Kewirausahaan (PKK) - EDUPINTAR</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Portal -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-section">
+                <div class="logo-box">E</div>
+                <div class="logo-title">
+                    <h1>EDUPINTAR</h1>
+                    <p>Dashboard Tryout Mandiri</p>
+                </div>
+            </a>
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <span id="themeToggleIcon">🌙</span>
+                <span id="themeToggleText">Mode Malam</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Inti Aplikasi Kuis -->
+    <main>
+        <div class="quiz-card">
+            
+            <!-- SECTION 1: SETUP KELOLA SOAL -->
+            <div id="setup-section">
+                <h2 class="setup-title">Simulasi Kuis: PKK (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda dengan opsi jawaban yang telah disetarakan panjangnya untuk melatih ketepatan analisis.</p>
+                
+                <div class="input-soal-wrapper">
+                    <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
+                    <div class="input-soal-flex">
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
+                    </div>
+                    <div class="info-materi-list">
+                        <div>✓ 1. Analisis SWOT (Internal & Eksternal)</div>
+                        <div>✓ 2. Peluang Usaha & Strategi</div>
+                        <div>✓ 3. Studi Kelayakan Usaha</div>
+                        <div>✓ 4. Inovasi Usaha & Produk Barang/Jasa</div>
+                    </div>
+                </div>
+                <div class="button-group" style="border:none; padding-top:0;">
+                    <a href="index.html" class="btn-secondary" style="text-decoration:none">← Kembali</a>
+                    <button class="btn-primary" onclick="initiateQuiz()">Mulai Kuis</button>
+                </div>
+            </div>
+
+            <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
+            <div id="quiz-section" style="display: none;">
+                <div class="progress-container">
+                    <span id="currentSubjectTag">Mata Pelajaran: PKK (SAS Ganjil)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
+                </div>
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="progressBar"></div>
+                </div>
+                <div class="question-meta" id="questionMeta">Kategori Soal</div>
+                <div class="question-text" id="questionText">Memuat narasi pertanyaan kuis di sini...</div>
+                <ul class="options-list" id="optionsContainer"></ul>
+                
+                <!-- Box Hasil & Pembahasan Kuis -->
+                <div id="feedbackBox" class="explanation-box" style="display: none;"></div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" id="backBtn" onclick="navigatePrev()">Kembali</button>
+                    <button class="btn-primary" id="actionBtn" onclick="handlePrimaryAction()" disabled>Cek Jawaban</button>
+                </div>
+            </div>
+
+            <!-- SECTION 3: REKAPITULASI HASIL EVALUASI -->
+            <div id="result-section" class="result-container" style="display: none;">
+                <div class="trophy-icon">🏆</div>
+                <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Produk Kreatif & Kewirausahaan.</p>
+                <div class="score-num" id="scoreValue">0</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-title">Skor Kuis</div>
+                        <div class="stat-box-num" id="statScore">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Benar</div>
+                        <div class="stat-box-num" id="statCorrect" style="color:var(--success-color)">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Salah</div>
+                        <div class="stat-box-num" id="statWrong" style="color:var(--danger-color)">0</div>
+                    </div>
+                </div>
+                <div class="button-group" style="justify-content: center; gap: 1rem;">
+                    <button class="btn-secondary" onclick="location.reload()">Ulangi Kuis</button>
+                    <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-block">Dashboard Utama</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Hak Cipta -->
+    <footer>
+        <p class="company-brand">SUPPORT BY GGPP STUDIO</p>
+        <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- BANK DATA 50 SOAL PKK (Opsi Disetarakan Panjangnya) -->
+    <script>
+        const bankSoal = [
+            // 1. Analisis SWOT
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Metode perencanaan strategis yang digunakan untuk mengevaluasi kekuatan, kelemahan, peluang, dan ancaman dalam bisnis disebut...",
+                o: ["A. Analisis SWOT", "B. Analisis BEP", "C. Studi Kelayakan", "D. Riset Pemasaran", "E. Segmentasi Pasar"],
+                a: 0,
+                p: "Analisis SWOT adalah kerangka evaluasi faktor internal dan eksternal perusahaan."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Huruf 'W' dalam akronim analisis SWOT merupakan singkatan dari...",
+                o: ["A. Weaknesses", "B. Wealthy", "C. Workers", "D. Wonders", "E. Worthy"],
+                a: 0,
+                p: "W adalah Weaknesses (Kelemahan), yaitu keterbatasan atau kekurangan internal perusahaan."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Manakah di bawah ini yang termasuk ke dalam faktor INTERNAL dalam analisis SWOT?",
+                o: ["A. Strengths & Weaknesses", "B. Opportunities & Threats", "C. Strengths & Opportunities", "D. Weaknesses & Threats", "E. Opportunities & Weaknesses"],
+                a: 0,
+                p: "Faktor internal berasal dari dalam kendali perusahaan, yakni Kekuatan dan Kelemahan."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Faktor-faktor di luar kendali perusahaan yang dapat mempengaruhi jalannya bisnis dalam analisis SWOT adalah...",
+                o: ["A. Peluang dan Ancaman", "B. Modal dan Tenaga Kerja", "C. Kualitas dan Lokasi", "D. Manajemen dan Sistem", "E. Keuangan dan Produksi"],
+                a: 0,
+                p: "Peluang (Opportunities) dan Ancaman (Threats) merupakan faktor eksternal perusahaan."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Sebuah usaha kuliner memiliki resep rahasia yang sangat disukai pelanggan, namun modal usahanya masih terbatas. Resep rahasia tersebut masuk kategori...",
+                o: ["A. Kekuatan bisnis", "B. Kelemahan bisnis", "C. Peluang pasar", "D. Ancaman eksternal", "E. Risiko finansial"],
+                a: 0,
+                p: "Keunggulan internal yang menjadi nilai tambah dibanding pesaing adalah kekuatan (Strength)."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Munculnya pesaing baru dengan harga jauh lebih murah serta kenaikan harga bahan baku impor merupakan contoh unsur SWOT bagian...",
+                o: ["A. Ancaman bisnis", "B. Kelemahan internal", "C. Peluang usaha", "D. Kekuatan produk", "E. Strategi defensif"],
+                a: 0,
+                p: "Faktor eksternal yang berpotensi merugikan perkembangan bisnis dikelompokkan sebagai ancaman (Threats)."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Strategi dalam matriks SWOT yang menggabungkan kekuatan internal untuk menangkap peluang eksternal disebut strategi...",
+                o: ["A. Strategi SO", "B. Strategi WO", "C. Strategi ST", "D. Strategi WT", "E. Strategi Defensif"],
+                a: 0,
+                p: "Strategi SO memanfaatkan kekuatan internal untuk merebut peluang pasar yang ada."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Tujuan utama seorang wirausahawan melakukan analisis SWOT sebelum menjalankan usaha adalah...",
+                o: ["A. Merumuskan strategi bisnis yang tepat", "B. Menghitung total pajak perusahaan", "C. Menentukan gaji karyawan secara pasti", "D. Menghindari kewajiban izin usaha", "E. Meniru seluruh produk milik pesaing"],
+                a: 0,
+                p: "Analisis SWOT membantu memaksimalkan kekuatan serta meminimalkan risiko bisnis."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Kurangnya tenaga ahli pemasaran serta mesin produksi yang sering rusak merupakan contoh faktor...",
+                o: ["A. Kelemahan internal", "B. Ancaman eksternal", "C. Peluang pasar", "D. Kekuatan utama", "E. Faktor eksternal"],
+                a: 0,
+                p: "Masalah SDM dan peralatan yang berasal dari dalam perusahaan merupakan kelemahan (Weakness)."
+            },
+            {
+                kategori: "1. Analisis SWOT",
+                q: "Tren gaya hidup sehat yang meningkat di masyarakat menjadi celah bagus bagi usaha katering diet. Tren tersebut dalam SWOT adalah...",
+                o: ["A. Peluang usaha", "B. Kekuatan internal", "C. Kelemahan produk", "D. Ancaman pasar", "E. Faktor internal"],
+                a: 0,
+                p: "Perubahan tren sosial atau pasar di luar perusahaan yang menguntungkan adalah peluang (Opportunity)."
+            },
+
+            // 2. Peluang Usaha
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Kesempatan yang muncul pada waktu tertentu dan dapat dimanfaatkan untuk memperoleh keuntungan bisnis disebut...",
+                o: ["A. Peluang usaha", "B. Risiko usaha", "C. Modal usaha", "D. Kegagalan bisnis", "E. Monopoli pasar"],
+                a: 0,
+                p: "Peluang usaha adalah kesempatan yang dapat dimanfaatkan untuk mendapatkan keuntungan."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Manakah yang termasuk sumber peluang usaha yang berasal dari DIRI SENDIRI (internal)?",
+                o: ["A. Hobi dan keahlian pribadi", "B. Keluhan konsumen", "C. Perubahan musim", "D. Kebijakan pemerintah", "E. Kegagalan pesaing"],
+                a: 0,
+                p: "Hobi dan keterampilan khusus merupakan sumber ide usaha dari dalam diri sendiri."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Seorang siswa membuat aplikasi kasir karena melihat banyak UMKM sekitar kesulitan mencatat stok. Sumber peluang usaha tersebut berasal dari...",
+                o: ["A. Kebutuhan lingkungan sekitar", "B. Warisan keluarga besar", "C. Paksaan pihak sekolah", "D. Tren mode luar negeri", "E. Kelebihan modal usaha"],
+                a: 0,
+                p: "Masalah dan kesulitan yang dialami masyarakat sekitar merupakan sumber peluang usaha."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Cara menggali peluang usaha dengan mengamati kebutuhan pelanggan yang belum terpenuhi di pasar dinamakan...",
+                o: ["A. Riset dan observasi pasar", "B. Spekulasi tanpa data", "C. Penjiplakan merek dagang", "D. Likuidasi aset bisnis", "E. Distribusi tertutup"],
+                a: 0,
+                p: "Observasi pasar dilakukan untuk menggali celah kebutuhan konsumen yang belum terlayani."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Berikut ini yang merupakan ciri-ciri peluang usaha yang baik dan potensial adalah...",
+                o: ["A. Orisinal dan layak dijalankan", "B. Meniru produk viral sesaat", "C. Berisiko kerugian mutlak", "D. Tanpa target konsumen jelas", "E. Bertentangan dengan hukum"],
+                a: 0,
+                p: "Peluang usaha yang baik memiliki nilai jual nyata, orisinal, serta layak dijalankan."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Strategi memanfaatkan peluang usaha dengan menciptakan produk yang berbeda dari yang sudah ada di pasar disebut...",
+                o: ["A. Diferensiasi produk", "B. Banting harga ekstrem", "C. Penutupan cabang", "D. Pengurangan bahan", "E. Monopoli bahan baku"],
+                a: 0,
+                p: "Diferensiasi memberikan keunikan spesifik sehingga produk unggul dibanding pesaing."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Faktor utama penyebab kegagalan seorang wirausaha dalam memanfaatkan peluang usaha adalah...",
+                o: ["A. Perencanaan yang buruk", "B. Evaluasi keuangan berkala", "C. Mendengarkan kritik pelanggan", "D. Menguasai pengetahuan produk", "E. Memakai media sosial promosi"],
+                a: 0,
+                p: "Perencanaan buruk dan minim riset sering membuat peluang usaha terbuang sia-sia."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Keluhan konsumen terhadap lamanya proses pengiriman barang dapat dijawab dengan membuka bisnis...",
+                o: ["A. Jasa kurir lokal cepat", "B. Pabrik pembuatan kertas", "C. Studio foto pernikahan", "D. Bengkel las teralis", "E. Toko alat pancing"],
+                a: 0,
+                p: "Masalah keterlambatan pengiriman dapat diatasi dengan menghadirkan layanan kurir cepat."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Analisis 5W + 1H dalam menggali peluang usaha digunakan untuk...",
+                o: ["A. Memetakan konsep usaha sistematis", "B. Menghitung bunga pinjaman", "C. Mendesain logo perusahaan", "D. Mengurus sertifikat tanah", "E. Menentukan ukuran kemasan"],
+                a: 0,
+                p: "Pertanyaan 5W + 1H membantu wirausaha merancang konsep peluang usaha secara matang."
+            },
+            {
+                kategori: "2. Peluang Usaha",
+                q: "Memanfaatkan momentum hari raya atau tahun ajaran baru untuk berjualan merupakan pemanfaatan peluang usaha berdasarkan...",
+                o: ["A. Faktor musiman waktu", "B. Keahlian teknis mesin", "C. Hobi olahraga berat", "D. Kebijakan ekspor impor", "E. Ketersediaan limbah"],
+                a: 0,
+                p: "Kebutuhan masyarakat melonjak pada momen tertentu (musiman) sehingga menciptakan peluang penjualan."
+            },
+
+            // 3. Studi Kelayakan Usaha
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Kegiatan penelitian mendalam untuk menentukan layak atau tidaknya suatu rencana bisnis dijalankan disebut...",
+                o: ["A. Studi kelayakan usaha", "B. Laporan tutup buku", "C. Audit pajak tahunan", "D. Promosi penjualan", "E. Rekrutmen pegawai"],
+                a: 0,
+                p: "Studi kelayakan usaha menguji berbagai aspek bisnis sebelum investasi dikeluarkan."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Kapan waktu yang paling tepat untuk melaksanakan studi kelayakan usaha?",
+                o: ["A. Sebelum usaha dijalankan", "B. Setelah perusahaan bangkrut", "C. Saat barang menumpuk", "D. Saat menutup cabang", "E. Setelah 10 tahun operasional"],
+                a: 0,
+                p: "Studi kelayakan dilakukan pada tahap perencanaan sebelum usaha dimulai."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Aspek dalam studi kelayakan yang menganalisis kebutuhan dana, modal, serta perkiraan keuntungan (BEP) adalah...",
+                o: ["A. Aspek keuangan", "B. Aspek hukum", "C. Aspek sosial budaya", "D. Aspek amdal", "E. Aspek manajemen SDM"],
+                a: 0,
+                p: "Aspek keuangan menilai kelayakan investasi dari sisi biaya, arus kas, dan tingkat pengembalian modal."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Pengecekan kelengkapan izin usaha seperti NIB, NPWP, dan sertifikasi halal termasuk dalam penilaian...",
+                o: ["A. Aspek hukum legalitas", "B. Aspek teknis produksi", "C. Aspek pemasaran", "D. Aspek psikologi pasar", "E. Aspek distribusi"],
+                a: 0,
+                p: "Aspek hukum memastikan bisnis sah secara regulasi perundang-undangan."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Tujuan utama dilakukannya studi kelayakan usaha bagi seorang wirausahawan adalah...",
+                o: ["A. Menghindari risiko kerugian", "B. Menjamin usaha bebas pesaing", "C. Menghapus biaya produksi", "D. Mempercepat pembubaran", "E. Mengurangi jumlah pembeli"],
+                a: 0,
+                p: "Studi kelayakan meminimalkan risiko kegagalan dengan menguji kesiapan sejak awal."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Aspek yang mengkaji pemilihan lokasi strategis dan kapasitas mesin produksi dalam studi kelayakan adalah...",
+                o: ["A. Aspek teknis operasional", "B. Aspek hukum legalitas", "C. Aspek budaya sosial", "D. Aspek perbankan kredit", "E. Aspek sejarah berdirinya"],
+                a: 0,
+                p: "Aspek teknis menilai kesiapan operasional fisik mulai dari lokasi hingga alur produksi."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Analisis mengenai potensi permintaan konsumen, segmentasi, dan penetapan harga termasuk dalam...",
+                o: ["A. Aspek pasar pemasaran", "B. Aspek hukum legalitas", "C. Aspek dampak lingkungan", "D. Aspek struktur organisasi", "E. Aspek keamanan gedung"],
+                a: 0,
+                p: "Aspek pasar mengukur seberapa besar daya serap pasar terhadap produk."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Pihak eksternal yang sangat membutuhkan laporan studi kelayakan sebelum memberikan pinjaman modal adalah...",
+                o: ["A. Bank dan investor", "B. Pesaing bisnis sejenis", "C. Kurir pengiriman barang", "D. Petugas kebersihan", "E. Pemasok alat kantor"],
+                a: 0,
+                p: "Bank dan investor menilai laporan kelayakan untuk memastikan usaha mampu mengembalikan pinjaman."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Penilaian mengenai apakah limbah produksi mencemari lingkungan warga sekitar termasuk dalam kajian...",
+                o: ["A. Aspek lingkungan AMDAL", "B. Aspek keuangan modal", "C. Aspek promosi produk", "D. Aspek desain kemasan", "E. Aspek administrasi kantor"],
+                a: 0,
+                p: "Aspek lingkungan hidup memastikan operasional usaha tidak merusak ekosistem."
+            },
+            {
+                kategori: "3. Studi Kelayakan Usaha",
+                q: "Jika hasil studi kelayakan menunjukkan biaya produksi jauh lebih besar daripada daya beli pasar, keputusan yang tepat adalah...",
+                o: ["A. Membatalkan rencana usaha", "B. Memaksakan produksi utang", "C. Beroperasi secara ilegal", "D. Menjual rugi terus menerus", "E. Mengabaikan laporan studi"],
+                a: 0,
+                p: "Jika dinyatakan tidak layak, wirausaha wajib beralih ke ide lain agar tidak bangkrut."
+            },
+
+            // 4. Inovasi Usaha
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Proses mengembangkan ide baru menjadi produk atau layanan yang memiliki nilai jual tinggi disebut...",
+                o: ["A. Inovasi usaha", "B. Imitasi produk", "C. Likuidasi bisnis", "D. Deflasi pasar", "E. Stagnasi total"],
+                a: 0,
+                p: "Inovasi adalah penerapan ide kreatif menjadi solusi nyata bernilai ekonomis."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Perbedaan mendasar antara 'Kreativitas' dan 'Inovasi' dalam kewirausahaan adalah...",
+                o: ["A. Kreativitas memikirkan ide, inovasi mewujudkannya", "B. Kreativitas butuh modal, inovasi gratis", "C. Kreativitas oleh pimpinan, inovasi bawahan", "D. Kreativitas ilegal, inovasi resmi", "E. Tidak ada perbedaan sama sekali"],
+                a: 0,
+                p: "Kreativitas berfokus penciptaan gagasan, sedangkan inovasi pada eksekusi nyata."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Pedagang keripik menambahkan varian rasa kekinian serta kemasan modern kedap udara. Hal ini merupakan bentuk...",
+                o: ["A. Inovasi produk kemasan", "B. Penurunan standar mutu", "C. Penghentian produksi", "D. Monopoli distribusi", "E. Diversifikasi bangunan"],
+                a: 0,
+                p: "Pembaruan rasa dan kemasan meningkatkan daya tarik dan nilai jual produk."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Manfaat utama dari penerapan inovasi usaha secara berkelanjutan bagi perusahaan adalah...",
+                o: ["A. Menjaga daya saing pasar", "B. Membengkakkan biaya", "C. Mengurangi kepercayaan", "D. Menghilangkan identitas", "E. Membatasi pemasaran"],
+                a: 0,
+                p: "Inovasi membuat bisnis tetap relevan dengan selera konsumen modern."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Mengubah cara penjualan dari toko fisik menjadi sistem aplikasi dan live streaming disebut...",
+                o: ["A. Inovasi model bisnis", "B. Inovasi bahan kimia", "C. Inovasi bangunan", "D. Inovasi mesin berat", "E. Inovasi pembukuan"],
+                a: 0,
+                p: "Perubahan saluran distribusi menuju digital termasuk inovasi model bisnis."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Prinsip ATM dalam pengembangan ide dan inovasi usaha merupakan singkatan dari...",
+                o: ["A. Amati, Tiru, Modifikasi", "B. Ambil, Tukar, Musnahkan", "C. Atur, Tata, Manipulasi", "D. Ajak, Tawar, Miliki", "E. Analisa, Tutup, Mundur"],
+                a: 0,
+                p: "Prinsip Amati, Tiru, dan Modifikasi melatih wirausaha memberi pembaruan unik."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Hambatan internal yang sering membuat pelaku usaha gagal berinovasi adalah...",
+                o: ["A. Takut mengambil risiko", "B. Terbuka pada teknologi", "C. Aktif mengikuti pelatihan", "D. Sering survei kepuasan", "E. Punya tim riset kompak"],
+                a: 0,
+                p: "Rasa takut gagal dan enggan keluar dari kebiasaan lama menghambat inovasi."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Mengolah limbah kulit jeruk menjadi lilin aromaterapi bernilai tinggi merupakan contoh inovasi dari...",
+                o: ["A. Pemanfaatan daur ulang", "B. Peniruan merek luar", "C. Pengurangan tenaga kerja", "D. Kenaikan tarif listrik", "E. Penjualan aset pabrik"],
+                a: 0,
+                p: "Mengubah limbah menjadi produk fungsional menciptakan nilai jual baru."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Metode curah pendapat dalam kelompok untuk mengumpulkan ide inovasi tanpa kritik disebut...",
+                o: ["A. Brainstorming", "B. Bookkeeping", "C. Downsizing", "D. Outsourcing", "E. Auditing"],
+                a: 0,
+                p: "Brainstorming adalah teknik diskusi bebas memancing gagasan kreatif tim."
+            },
+            {
+                kategori: "4. Inovasi Usaha",
+                q: "Inovasi radikal yang menciptakan pasar baru dan menggeser teknologi lama disebut...",
+                o: ["A. Inovasi disruptif", "B. Routine maintenance", "C. Traditional marketing", "D. Static production", "E. Manual distribution"],
+                a: 0,
+                p: "Inovasi disruptif mengubah tatanan pasar lama dengan solusi praktis."
+            },
+
+            // 5. Produk Barang dan Jasa
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Segala sesuatu yang ditawarkan ke pasar untuk memuaskan kebutuhan dan keinginan konsumen disebut...",
+                o: ["A. Produk usaha", "B. Proses produksi", "C. Pihak produsen", "D. Media promosi", "E. Saluran distribusi"],
+                a: 0,
+                p: "Produk mencakup objek fisik, layanan, maupun ide yang ditawarkan ke pasar."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Perbedaan utama antara produk BARANG dan produk JASA terletak pada sifat fisiknya, yaitu...",
+                o: ["A. Barang berwujud, jasa tak berwujud", "B. Barang tak dijual, jasa disimpan", "C. Barang oleh negara, jasa swasta", "D. Barang murah, jasa selalu mahal", "E. Barang tak butuh bahan baku"],
+                a: 0,
+                p: "Barang bersifat tangible, sedangkan jasa bersifat intangible (berupa layanan)."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Manakah di bawah ini yang termasuk contoh usaha di bidang PRODUK JASA?",
+                o: ["A. Bengkel servis motor", "B. Pabrik sepatu kulit", "C. Peternakan ayam potong", "D. Konveksi seragam baju", "E. Pabrik kertas cetak"],
+                a: 0,
+                p: "Servis kendaraan menawarkan keahlian layanan tanpa menghasilkan produk fisik."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Sifat jasa di mana kualitas layanan sangat bergantung pada siapa dan kapan pemberi jasa melayani disebut...",
+                o: ["A. Variability layanan", "B. Tangibility fisik", "C. Durability simpanan", "D. Homogeneity mutlak", "E. Storability gudang"],
+                a: 0,
+                p: "Variability menunjukkan standar hasil jasa bervariasi tergantung penyedianya."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Sifat jasa yang tidak dapat disimpan untuk dijual kembali pada hari berikutnya dinamakan...",
+                o: ["A. Perishability jasa", "B. Tangibility produk", "C. Inseparability sistem", "D. Reliability kinerja", "E. Flexibility sistem"],
+                a: 0,
+                p: "Perishability berarti kapasitas layanan yang tidak terpakai akan langsung hilang."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Barang konsumsi yang dibeli rutin sehari-hari dengan perbandingan minimal seperti sabun dan gula adalah...",
+                o: ["A. Convenience goods", "B. Specialty goods", "C. Unsought goods", "D. Raw materials", "E. Capital goods"],
+                a: 0,
+                p: "Convenience goods adalah barang kebutuhan sehari-hari yang mudah dijangkau."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Jenis usaha yang mengolah bahan mentah menjadi barang jadi yang siap pakai disebut usaha...",
+                o: ["A. Manufaktur industri", "B. Ekstraktif alam", "C. Agraris pertanian", "D. Perdagangan murni", "E. Ekspedisi kurir"],
+                a: 0,
+                p: "Usaha manufaktur memproses bahan baku melalui mesin menjadi barang jadi."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Usaha yang membeli barang dari produsen untuk dijual kembali tanpa mengubah bentuknya disebut...",
+                o: ["A. Usaha perdagangan", "B. Usaha manufaktur", "C. Usaha konsultasi", "D. Usaha ekstraktif", "E. Usaha pertambangan"],
+                a: 0,
+                p: "Usaha dagang memperoleh keuntungan dari selisih harga beli dan jual."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Usaha yang mengambil langsung kekayaan alam seperti pertambangan batu bara dan penangkapan ikan adalah...",
+                o: ["A. Usaha ekstraktif", "B. Usaha keuangan", "C. Usaha perakitan", "D. Usaha ritel", "E. Usaha waralaba"],
+                a: 0,
+                p: "Usaha ekstraktif mengambil langsung sumber daya alam tanpa membudidayakannya."
+            },
+            {
+                kategori: "5. Produk Barang dan Jasa",
+                q: "Faktor utama tolok ukur keberhasilan sebuah produk jasa di mata pelanggan adalah...",
+                o: ["A. Kepuasan pelayanan", "B. Berat fisik kemasan", "C. Masa kedaluwarsa", "D. Jumlah stok etalase", "E. Warna cat dinding"],
+                a: 0,
+                p: "Karena jasa tidak berwujud, kualitas dinilai dari pengalaman langsung pelanggan."
+            }
+        ];
+
+        let quizQuestions = [];
+        let currentIdx = 0;
+        let answersState = [];
+        let tempSelectedIdx = null;
+
+        // MANAJEMEN TEMA (DARK / LIGHT)
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+        }
+
+        function setTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (themeToggleIcon && themeToggleText) {
+                if (theme === 'dark') {
+                    themeToggleIcon.textContent = '☀️';
+                    themeToggleText.textContent = 'Mode Siang';
+                } else {
+                    themeToggleIcon.textContent = '🌙';
+                    themeToggleText.textContent = 'Mode Malam';
+                }
+            }
+        }
+
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
+        function randomizeQuestionOptions(question) {
+            const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
+            const correctText = rawOptions[question.a];
+
+            const shuffledRaw = shuffleArray([...rawOptions]);
+            const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
+            const newCorrectIndex = shuffledRaw.indexOf(correctText);
+
+            return {
+                ...question,
+                o: newOptions,
+                a: newCorrectIndex
+            };
+        }
+
+        function initiateQuiz() {
+            const countInput = document.getElementById('questionCountInput');
+            let maxCount = parseInt(countInput.value);
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
+            if(maxCount > bankSoal.length) maxCount = bankSoal.length;
+
+            const shuffledSoal = shuffleArray([...bankSoal]);
+            const selectedSoal = shuffledSoal.slice(0, maxCount);
+            
+            quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
+            
+            currentIdx = 0;
+            answersState = new Array(maxCount).fill(null);
+            tempSelectedIdx = null;
+
+            document.getElementById('setup-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const activeQuestion = quizQuestions[currentIdx];
+            const totalQuestions = quizQuestions.length;
+
+            document.getElementById('progressText').textContent = `Soal ${currentIdx + 1} dari ${totalQuestions}`;
+            const percent = ((currentIdx + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "PKK SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const confirmedAnswer = answersState[currentIdx];
+
+            activeQuestion.o.forEach((optStr, optIdx) => {
+                const li = document.createElement('li');
+                const btn = document.createElement('button');
+                btn.className = 'option-button';
+                
+                if (confirmedAnswer !== null) {
+                    btn.disabled = true;
+                    
+                    if (optIdx === activeQuestion.a) {
+                        btn.style.borderColor = 'var(--success-color)';
+                        btn.style.backgroundColor = 'var(--success-bg)';
+                        btn.style.color = 'var(--success-color)';
+                    } else if (optIdx === confirmedAnswer) {
+                        btn.style.borderColor = 'var(--danger-color)';
+                        btn.style.backgroundColor = 'var(--danger-bg)';
+                        btn.style.color = 'var(--danger-color)';
+                    } else {
+                        btn.style.opacity = '0.5';
+                    }
+                } else {
+                    if (tempSelectedIdx === optIdx) {
+                        btn.classList.add('selected');
+                    }
+                    btn.onclick = () => handleTempSelection(optIdx);
+                }
+
+                const badge = document.createElement('span');
+                badge.className = 'option-badge';
+                badge.textContent = String.fromCharCode(65 + optIdx);
+
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = optStr.substring(3);
+
+                btn.appendChild(badge);
+                btn.appendChild(textSpan);
+                li.appendChild(btn);
+                container.appendChild(li);
+            });
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const actionBtn = document.getElementById('actionBtn');
+
+            if (confirmedAnswer !== null) {
+                feedbackBox.style.display = 'block';
+                if (confirmedAnswer === activeQuestion.a) {
+                    feedbackBox.className = 'explanation-box correct';
+                    feedbackBox.innerHTML = `<strong>✓ BENAR!</strong> ${activeQuestion.p}`;
+                } else {
+                    feedbackBox.className = 'explanation-box wrong';
+                    feedbackBox.innerHTML = `<strong>✕ SALAH!</strong> Jawaban: <strong>${activeQuestion.o[activeQuestion.a]}</strong>. (${activeQuestion.p})`;
+                }
+                
+                actionBtn.disabled = false;
+                if (currentIdx === totalQuestions - 1) {
+                    actionBtn.textContent = 'Selesai & Lihat Skor';
+                } else {
+                    actionBtn.textContent = 'Lanjut';
+                }
+            } else {
+                feedbackBox.style.display = 'none';
+                actionBtn.textContent = 'Cek Jawaban';
+                actionBtn.disabled = (tempSelectedIdx === null);
+            }
+
+            document.getElementById('backBtn').disabled = (currentIdx === 0);
+        }
+
+        function handleTempSelection(optIdx) {
+            tempSelectedIdx = optIdx;
+            renderQuestion();
+        }
+
+        function handlePrimaryAction() {
+            const confirmedAnswer = answersState[currentIdx];
+
+            if (confirmedAnswer === null) {
+                if (tempSelectedIdx !== null) {
+                    answersState[currentIdx] = tempSelectedIdx;
+                    renderQuestion();
+                }
+            } else {
+                if (currentIdx < quizQuestions.length - 1) {
+                    currentIdx++;
+                    tempSelectedIdx = (answersState[currentIdx] !== null) ? answersState[currentIdx] : null;
+                    renderQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }
+        }
+
+        function navigatePrev() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                tempSelectedIdx = answersState[currentIdx];
+                renderQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (answersState[idx] === q.a) correctCount++;
+            });
+
+            const total = quizQuestions.length;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('scoreValue').textContent = finalScore;
+            document.getElementById('statScore').textContent = `${finalScore}/100`;
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = total - correctCount;
+        }
+    </script>
+</body>
+</html>
