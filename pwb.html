@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis PWB - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis Pemrograman Web (PWB) - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Modular Eksternal -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,26 +35,19 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: Pemrograman Web (PWB)</h2>
-                <p class="setup-subtitle">Atur jumlah soal tryout berdasarkan kisi-kisi: HTML & CSS, Tag & Atribut, Cara Penulisan CSS, ID vs Class, Properti Font, hingga Ukuran, Border & Posisi.</p>
+                <h2 class="setup-title">Simulasi Kuis: PWB (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi: HTML Dasar, Tag/Atribut, CSS Dasar, Selector, Box Model, Formulir, hingga Kartu Profil[span_0](start_span)[span_0](end_span).</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="10" min="1" max="50">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan pilihan jawaban diacak secara dinamis setiap kali kuis dimulai.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ 1. Perbedaan HTML & CSS Serta Fungsinya</div>
-                        <div>✓ 2. Kode HTML Menampilkan Teks</div>
-                        <div>✓ 3. Komponen Dasar CSS (Selector, Property, Value)</div>
-                        <div>✓ 4. Tiga Cara Penulisan CSS (Inline, Internal, External)</div>
-                        <div>✓ 5. HTML & CSS Mengatur Warna & Posisi Teks</div>
-                        <div>✓ 6. Fungsi Tag &amp;lt;h1&amp;gt;, &amp;lt;p&amp;gt;, dan &amp;lt;br&amp;gt;</div>
-                        <div>✓ 7. Fungsi Tag &amp;lt;a&amp;gt; dan Atribut href</div>
-                        <div>✓ 8. Perbedaan Penggunaan id dan class</div>
-                        <div>✓ 9. Properti Font dan Teks pada CSS</div>
-                        <div>✓ 10. Spesifikasi Ukuran, Border, dan Posisi Teks</div>
+                        <div>✓ 1-2. Dasar HTML, Tag, Tabel & List</div>
+                        <div>✓ 3-5. Dasar CSS, Selector & Box Model</div>
+                        <div>✓ 6-8. Integrasi, Formulir & Kartu Profil</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -66,8 +59,8 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: Pemrograman Web (PWB)</span>
-                    <span id="progressText">Soal 1 dari 10</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: PWB (SAS Ganjil)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
@@ -89,7 +82,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Pemrograman Web (PWB).</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Pemrograman Web.</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -120,677 +113,369 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA PWB (50 SOAL FIXED) -->
+    <!-- BANK DATA 50 SOAL PWB (Opsi Setara Panjangnya) -->
     <script>
         const bankSoal = [
-            // --- KISI 1: PERBEDAAN HTML DAN CSS SERTA FUNGSINYA (1-5) ---
+            // Bagian 1: Dasar HTML & Struktur Dokumen
             {
-                kategori: "HTML dan CSS",
-                q: "HTML dan CSS memiliki peranan penting dalam pembuatan web. Pernyataan yang benar mengenai perbedaan fungsi utama keduanya adalah...",
-                o: [
-                    "A. HTML digunakan untuk membuat struktur dan konten web, sedangkan CSS digunakan untuk mengatur tampilan visual dan tata letak.",
-                    "B. HTML digunakan untuk pengolahan database, sedangkan CSS untuk tampilan antarmuka.",
-                    "C. CSS digunakan untuk membangun logika server, sedangkan HTML untuk desain visual.",
-                    "D. HTML dan CSS memiliki fungsi yang persis sama dan saling menggantikan.",
-                    "E. HTML bertugas mengamankan jaringan web, sedangkan CSS membuat animasi kompleks."
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Kepanjangan dari HTML dalam konteks pembangunan halaman web standar adalah...",
+                o: ["A. HyperText Markup Language", "B. High Transfer Machine Language", "C. Hyper Tool Multi Language", "D. Hyper Terminal Modern Link", "E. HyperText Managing Logic"],
                 a: 0,
-                p: "HTML (HyperText Markup Language) berfungsi menyusun kerangka/konten web, sedangkan CSS (Cascading Style Sheets) mengatur estetika, warna, font, dan layout."
+                p: "HTML adalah singkatan dari HyperText Markup Language[span_1](start_span)[span_1](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Analogi yang paling tepat untuk menggambarkan hubungan antara HTML dan CSS dalam konteks bangunan rumah adalah...",
-                o: [
-                    "A. HTML adalah kerangka/fondasi rumah, sedangkan CSS adalah cat, dekorasi, dan desain interiornya.",
-                    "B. CSS adalah fondasi batu bata, sedangkan HTML adalah cat dinding.",
-                    "C. HTML adalah aliran listrik rumah, sedangkan CSS adalah saluran air.",
-                    "D. HTML adalah pintu rumah, sedangkan CSS adalah jendela rumah.",
-                    "E. Keduanya merupakan semen pembentuk lantai tanpa perbedaan."
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Tag utama yang wajib diletakkan di baris paling atas untuk mendeklarasikan dokumen HTML5 adalah...",
+                o: ["A. &lt;!DOCTYPE html&gt;", "B. &lt;html&gt;", "C. &lt;head&gt;", "D. &lt;body&gt;", "E. &lt;xml&gt;"],
                 a: 0,
-                p: "HTML dianalogikan sebagai struktur kerangka bangunan, sementara CSS adalah elemen estetika seperti warna cat, hiasan, dan tata letak."
+                p: "&lt;!DOCTYPE html&gt; digunakan untuk memberi tahu browser bahwa dokumen ini menggunakan standar HTML5[span_2](start_span)[span_2](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Bahasa markup standar yang digunakan untuk membuat dokumen dan menampilkan teks/media pada halaman web adalah...",
-                o: [
-                    "A. HTML",
-                    "B. CSS",
-                    "C. SQL",
-                    "D. C++",
-                    "E. Python"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Bagian dari dokumen HTML yang berfungsi menampung metadata, judul halaman, dan tautan file CSS adalah...",
+                o: ["A. Bagian head", "B. Bagian body", "C. Bagian footer", "D. Bagian article", "E. Bagian section"],
                 a: 0,
-                p: "HTML merupakan bahasa markup standar dasar untuk mempublikasikan halaman web."
+                p: "Tag &lt;head&gt; berisi informasi penunjang halaman web seperti judul dan link stylesheet[span_3](start_span)[span_3](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Mengapa pemisahan kode HTML dan CSS sangat dianjurkan dalam pengembangan halaman web modern?",
-                o: [
-                    "A. Agar pemeliharaan kode (maintenance) lebih mudah, rapi, dan efisien saat mengganti tampilan.",
-                    "B. Agar situs web dapat berjalan tanpa koneksi internet.",
-                    "C. Agar ukuran berkas HTML meningkat otomatis.",
-                    "D. Karena browser tidak bisa membaca HTML jika digabung dengan CSS.",
-                    "E. Agar kode web tidak bisa dibaca oleh pengguna lain."
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Bagian dalam dokumen HTML yang seluruh isinya akan ditampilkan secara visual di layar browser pengguna adalah...",
+                o: ["A. Tag body", "B. Tag head", "C. Tag title", "D. Tag meta", "E. Tag script"],
                 a: 0,
-                p: "Pemisahan struktur (HTML) dan gaya (CSS) memudahkan pengelolaan dan perubahan desain secara menyeluruh."
+                p: "Tag &lt;body&gt; menampung seluruh elemen visual yang tampil di browser[span_4](start_span)[span_4](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Pasangan fungsi bahasa pemrograman web di bawah ini yang BENAR adalah...",
-                o: [
-                    "A. HTML = Struktur Konten, CSS = Desain Visual & Layout",
-                    "B. HTML = Desain Visual, CSS = Query Database",
-                    "C. HTML = Animasi Server, CSS = Struktur Utama",
-                    "D. HTML = Mengirim Email, CSS = Mengisi Form",
-                    "E. HTML = Menghitung Matematika, CSS = Menyimpan Data"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Perangkat lunak berbasis teks yang biasa digunakan oleh developer untuk menulis kode program HTML dan CSS dinamakan...",
+                o: ["A. Code Editor / IDE", "B. Web Server Local", "C. Antivirus Utility", "D. Database Engine", "E. Browser Engine"],
                 a: 0,
-                p: "HTML memuat elemen kerangka konten, sedangkan CSS memberikan aturan gaya tampilan visual."
-            },
-
-            // --- KISI 2: KODE HTML UNTUK MENAMPILKAN TEKS (6-10) ---
-            {
-                kategori: "HTML",
-                q: "Tag HTML yang digunakan untuk membuat blok paragraf teks standar adalah...",
-                o: [
-                    "A. <p>",
-                    "B. <text>",
-                    "C. <paragraph>",
-                    "D. <span>",
-                    "E. <div>"
-                ],
-                a: 0,
-                p: "Tag <p> (paragraph) digunakan untuk membungkus paragraf teks di HTML."
+                p: "Code editor (seperti VS Code) digunakan untuk menyunting kode program web[span_5](start_span)[span_5](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Penulisan kode HTML yang benar untuk menampilkan teks tercetak tebal (bold) adalah...",
-                o: [
-                    "A. <b>Teks Tebal</b> atau <strong>Teks Tebal</strong>",
-                    "B. <bold>Teks Tebal</bold>",
-                    "C. <thick>Teks Tebal</thick>",
-                    "D. <dark>Teks Tebal</dark>",
-                    "E. <bb>Teks Tebal</bb>"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Ekstensi standar yang wajib disematkan pada nama file dokumen kode sumber HTML adalah...",
+                o: ["A. .html atau .htm", "B. .css", "C. .js", "D. .php", "E. .exe"],
                 a: 0,
-                p: "Tag <b> atau <strong> digunakan dalam HTML untuk menebalkan teks."
+                p: "File HTML disimpan menggunakan ekstensi .html atau .htm[span_6](start_span)[span_6](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Sintaks HTML yang tepat untuk membuat sebuah teks judul berukuran paling besar adalah...",
-                o: [
-                    "A. <h1>Judul Utama</h1>",
-                    "B. <head1>Judul Utama</head1>",
-                    "C. <h6>Judul Utama</h6>",
-                    "D. <header>Judul Utama</header>",
-                    "E. <title>Judul Utama</title>"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Aturan penulisan tag penutup dalam struktur standar HTML yang benar adalah...",
+                o: ["A. Menggunakan garis miring (&lt;/nama_tag&gt;)", "B. Menggunakan titik koma (&lt;;nama_tag&gt;)", "C. Menggunakan tanda seru (&lt;!nama_tag&gt;)", "D. Menggunakan tanda tanya (&lt;?nama_tag&gt;)", "E. Tanpa simbol tambahan"],
                 a: 0,
-                p: "<h1> merupakan level heading tertinggi (paling besar) dalam HTML."
+                p: "Tag penutup selalu diawali dengan karakter slash / sebelum nama tag[span_7](start_span)[span_7](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Tag HTML yang digunakan untuk membuat teks tercetak miring (italic) adalah...",
-                o: [
-                    "A. <i> atau <em>",
-                    "B. <italic>",
-                    "C. <slant>",
-                    "D. <oblique>",
-                    "E. <style-italic>"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Elemen heading dalam HTML yang menghasilkan ukuran teks judul paling besar adalah...",
+                o: ["A. &lt;h1&gt;", "B. &lt;h3&gt;", "C. &lt;h6&gt;", "D. &lt;p&gt;", "E. &lt;span&gt;"],
                 a: 0,
-                p: "Tag <i> (italic) atau <em> (emphasized) membuat teks miring dalam HTML."
+                p: "Heading &lt;h1&gt; adalah ukuran judul tingkat pertama yang paling besar[span_8](start_span)[span_8](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Karakter entitas khusus HTML yang digunakan untuk membuat spasi beruntun antar teks adalah...",
-                o: [
-                    "A. &nbsp;",
-                    "B. &space;",
-                    "C. &tab;",
-                    "D. &break;",
-                    "E. &blank;"
-                ],
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Tag HTML yang digunakan khusus untuk membuat paragraf teks biasa adalah...",
+                o: ["A. &lt;p&gt;", "B. &lt;b&gt;", "C. &lt;i&gt;", "D. &lt;br&gt;", "E. &lt;hr&gt;"],
                 a: 0,
-                p: "&nbsp; (Non-Breaking Space) digunakan untuk menambahkan karakter spasi tunggal di dalam HTML."
+                p: "Tag &lt;p&gt; (paragraph) mendefinisikan blok teks paragraf[span_9](start_span)[span_9](end_span)."
+            },
+            {
+                kategori: "1. Dasar & Struktur HTML",
+                q: "Perintah tag HTML yang berfungsi menyisipkan garis horizontal pemisah konten adalah...",
+                o: ["A. &lt;hr&gt;", "B. &lt;br&gt;", "C. &lt;p&gt;", "D. &lt;div&gt;", "E. &lt;line&gt;"],
+                a: 0,
+                p: "Tag &lt;hr&gt; (horizontal rule) menampilkan garis pemisah mendatar[span_10](start_span)[span_10](end_span)."
             },
 
-            // --- KISI 3: KOMPONEN DASAR CSS (11-15) ---
+            // Bagian 2: Tag, Atribut, Hyperlink, Gambar, List, Tabel
             {
-                kategori: "CSS",
-                q: "Tiga komponen utama yang membentuk satu baris aturan penulisan CSS (CSS Rule) adalah...",
-                o: [
-                    "A. Selector, Property, dan Value",
-                    "B. Tag, Class, dan ID",
-                    "C. Function, Variable, dan Return",
-                    "D. Header, Body, dan Footer",
-                    "E. Input, Process, dan Output"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Atribut HTML yang digunakan untuk memberikan alamat tujuan tautan pada tag &lt;a&gt; adalah...",
+                o: ["A. href", "B. src", "C. alt", "D. class", "E. id"],
                 a: 0,
-                p: "Sintaks dasar CSS terdiri dari Selector (pilihan elemen), Property (sifat yang diubah), dan Value (nilai sifatnya)."
+                p: "Atribut href (hypertext reference) menentukan URL tujuan dari hyperlink[span_11](start_span)[span_11](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Pada aturan sintaks CSS 'p { color: red; }', komponen 'p' bertindak sebagai...",
-                o: [
-                    "A. Selector",
-                    "B. Property",
-                    "C. Value",
-                    "D. Attribute",
-                    "E. Method"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag HTML yang digunakan untuk menyisipkan gambar ke dalam halaman web adalah...",
+                o: ["A. &lt;img&gt;", "B. &lt;image&gt;", "C. &lt;pic&gt;", "D. &lt;src&gt;", "E. &lt;media&gt;"],
                 a: 0,
-                p: "'p' menentukan elemen HTML mana yang akan diberi gaya, sehingga disebut sebagai Selector."
+                p: "Tag &lt;img&gt; dipakai untuk menampilkan gambar grafis[span_12](start_span)[span_12](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Pada aturan CSS 'h1 { font-size: 20px; }', bagian 'font-size' disebut sebagai...",
-                o: [
-                    "A. Property",
-                    "B. Selector",
-                    "C. Value",
-                    "D. Variable",
-                    "E. Class"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Atribut wajib pada tag &lt;img&gt; yang berisi teks alternatif jika gambar gagal dimuat adalah...",
+                o: ["A. alt", "B. title", "C. href", "D. target", "E. rel"],
                 a: 0,
-                p: "'font-size' adalah Property (sifat/karakteristik) yang hendak diatur nilai gayanya."
+                p: "Atribut alt menyediakan keterangan teks pengganti gambar[span_13](start_span)[span_13](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Pada deklarasi CSS 'body { background-color: blue; }', kata 'blue' berkedudukan sebagai...",
-                o: [
-                    "A. Value",
-                    "B. Property",
-                    "C. Selector",
-                    "D. Tag",
-                    "E. Entity"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Jenis list atau daftar berurutan yang otomatis menampilkan penomoran angka (1, 2, 3) adalah...",
+                o: ["A. &lt;ol&gt; (Ordered List)", "B. &lt;ul&gt; (Unordered List)", "C. &lt;dl&gt; (Description List)", "D. &lt;list&gt;", "E. &lt;li&gt;"],
                 a: 0,
-                p: "'blue' adalah Value (nilai) yang diberikan kepada property background-color."
+                p: "&lt;ol&gt; menghasilkan daftar terurut dengan angka atau huruf secara otomatis[span_14](start_span)[span_14](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Simbol yang digunakan untuk mengurung pasangan property dan value di dalam CSS adalah...",
-                o: [
-                    "A. Kurung kurawal { }",
-                    "B. Kurung siku [ ]",
-                    "C. Kurung biasa ( )",
-                    "D. Tanda kurung sudut < >",
-                    "E. Tanda petik ganda \" \""
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag HTML yang digunakan untuk membuat daftar tidak beraturan dengan simbol titik (bullet) adalah...",
+                o: ["A. &lt;ul&gt;", "B. &lt;ol&gt;", "C. &lt;li&gt;", "D. &lt;table&gt;", "E. &lt;menu&gt;"],
                 a: 0,
-                p: "Kumpulan property dan value pada aturan CSS dibungkus dalam kurung kurawal {}."
-            },
-
-            // --- KISI 4: TIGA CARA PENULISAN CSS PADA HTML (16-20) ---
-            {
-                kategori: "CSS",
-                q: "Tiga metode utama dalam menerapkan gaya CSS ke dokumen HTML adalah...",
-                o: [
-                    "A. Inline CSS, Internal CSS, dan External CSS",
-                    "B. Direct CSS, Indirect CSS, dan Public CSS",
-                    "C. Local CSS, Global CSS, dan Network CSS",
-                    "D. Primary CSS, Secondary CSS, dan Tertiary CSS",
-                    "E. Header CSS, Body CSS, dan Footer CSS"
-                ],
-                a: 0,
-                p: "CSS dapat disisipkan secara Inline (di tag), Internal (di tag <style>), atau External (file .css terpisah)."
+                p: "&lt;ul&gt; menghasilkan daftar item berupa bulatan hitam[span_15](start_span)[span_15](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Penulisan CSS dengan menyisipkan langsung atribut 'style=\"...\"' pada tag HTML dinamakan...",
-                o: [
-                    "A. Inline CSS",
-                    "B. Internal CSS",
-                    "C. External CSS",
-                    "D. Embedded CSS",
-                    "E. Imported CSS"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag utama yang digunakan untuk membungkus struktur tabel baris dan kolom adalah...",
+                o: ["A. &lt;table&gt;", "B. &lt;tr&gt;", "C. &lt;td&gt;", "D. &lt;th&gt;", "E. &lt;tbody&gt;"],
                 a: 0,
-                p: "Inline CSS ditulis langsung di dalam atribut elemen HTML bersangkutan."
+                p: "Tag &lt;table&gt; adalah wadah utama pembuatan tabel data[span_16](start_span)[span_16](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Tag HTML yang digunakan untuk memasukkan kode Internal CSS di dalam bagian <head> adalah...",
-                o: [
-                    "A. &lt;style&gt;",
-                    "B. &lt;css&gt;",
-                    "C. &lt;script&gt;",
-                    "D. &lt;link&gt;",
-                    "E. &lt;design&gt;"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag HTML yang mendefinisikan baris baru di dalam sebuah tabel adalah...",
+                o: ["A. &lt;tr&gt;", "B. &lt;td&gt;", "C. &lt;th&gt;", "D. &lt;table&gt;", "E. &lt;col&gt;"],
                 a: 0,
-                p: "Internal CSS ditempatkan di dalam tag <style>...</style> di area <head> HTML."
+                p: "&lt;tr&gt; (table row) merepresentasikan baris horizontal tabel[span_17](start_span)[span_17](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Tag HTML yang tepat untuk menghubungkan berkas eksternal CSS (misalnya 'style.css') ke dokumen HTML adalah...",
-                o: [
-                    "A. &lt;link rel=\"stylesheet\" href=\"style.css\"&gt;",
-                    "B. &lt;script src=\"style.css\"&gt;&lt;/script&gt;",
-                    "C. &lt;include href=\"style.css\"&gt;",
-                    "D. &lt;import file=\"style.css\"&gt;",
-                    "E. &lt;style src=\"style.css\"&gt;"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag HTML yang digunakan untuk membuat sel data biasa di dalam baris tabel adalah...",
+                o: ["A. &lt;td&gt;", "B. &lt;th&gt;", "C. &lt;tr&gt;", "D. &lt;caption&gt;", "E. &lt;data&gt;"],
                 a: 0,
-                p: "Menghubungkan berkas CSS luar menggunakan tag <link rel=\"stylesheet\" href=\"namafile.css\">."
+                p: "&lt;td&gt; (table data) adalah sel standar penyimpan isi data tabel[span_18](start_span)[span_18](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Metode penulisan CSS manakah yang paling disarankan jika kita ingin mengelola desain konsisten untuk puluhan halaman web sekaligus?",
-                o: [
-                    "A. External CSS",
-                    "B. Inline CSS",
-                    "C. Internal CSS",
-                    "D. Attribute CSS",
-                    "E. Direct CSS"
-                ],
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Tag HTML yang mendefinisikan sel kepala/judul kolom tabel (biasanya tampil tebal dan di tengah) adalah...",
+                o: ["A. &lt;th&gt;", "B. &lt;td&gt;", "C. &lt;tr&gt;", "D. &lt;head&gt;", "E. &lt;title&gt;"],
                 a: 0,
-                p: "External CSS paling efektif karena satu file .css dapat dipakai bersama oleh seluruh halaman web."
+                p: "&lt;th&gt; (table header) menandai sel kepala kolom tabel[span_19](start_span)[span_19](end_span)."
+            },
+            {
+                kategori: "2. Tag, Atribut & Tabel",
+                q: "Atribut target='_blank' pada tag hyperlink &lt;a&gt; berfungsi untuk...",
+                o: ["A. Membuka tautan di tab browser baru", "B. Mengunduh file otomatis", "C. Membuka di halaman yang sama", "D. Mengunci link agar tidak bisa diklik", "E. Memperbesar ukuran teks link"],
+                a: 0,
+                p: "Target _blank memerintahkan browser membuka link pada tab baru[span_20](start_span)[span_20](end_span)."
             },
 
-            // --- KISI 5: KODE HTML DAN CSS UNTUK WARNA DAN POSISI TEKS (21-25) ---
+            // Bagian 3: Dasar-dasar CSS & Penulisan CSS
             {
-                kategori: "HTML dan CSS",
-                q: "Properti CSS yang digunakan khusus untuk mengubah warna teks pada suatu elemen adalah...",
-                o: [
-                    "A. color",
-                    "B. background-color",
-                    "C. font-color",
-                    "D. text-color",
-                    "E. border-color"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Kepanjangan dari CSS sebagai bahasa pengatur gaya tampilan dokumen web adalah...",
+                o: ["A. Cascading Style Sheets", "B. Computer Style System", "C. Creative Sheet Style", "D. Colorful Style Syntax", "E. Control Sheet Source"],
                 a: 0,
-                p: "Properti color digunakan untuk menentukan warna huruf/teks."
+                p: "CSS adalah singkatan dari Cascading Style Sheets[span_21](start_span)[span_21](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Properti CSS yang digunakan untuk mengatur perataan/posisi teks (rata kiri, kanan, tengah, atau rata kanan-kiri) adalah...",
-                o: [
-                    "A. text-align",
-                    "B. text-position",
-                    "C. align-content",
-                    "D. float-text",
-                    "E. vertical-align"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Metode penulisan CSS di mana kode gaya dituliskan langsung pada atribut tag HTML tertentu disebut...",
+                o: ["A. Inline CSS", "B. Internal CSS", "C. External CSS", "D. Global CSS", "E. Remote CSS"],
                 a: 0,
-                p: "Properti text-align mengatur perataan horizontal teks."
+                p: "Inline CSS disematkan langsung menggunakan atribut style pada tag HTML[span_22](start_span)[span_22](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Kode CSS yang benar untuk membuat teks paragraf <p> berwarna biru dan posisinya rata tengah adalah...",
-                o: [
-                    "A. p { color: blue; text-align: center; }",
-                    "B. p { text-color: blue; position: center; }",
-                    "C. p { font-color: blue; align: center; }",
-                    "D. p { background: blue; text-position: center; }",
-                    "E. p { color: blue; float: center; }"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Metode penulisan CSS di dalam tag &lt;style&gt; di bagian &lt;head&gt; dokumen HTML dinamakan...",
+                o: ["A. Internal CSS", "B. Inline CSS", "C. External CSS", "D. Direct CSS", "E. Public CSS"],
                 a: 0,
-                p: "Aturan CSS yang benar menggunakan color: blue; dan text-align: center;."
+                p: "Internal CSS diletakkan dalam tag &lt;style&gt; pada bagian head[span_23](start_span)[span_23](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Nilai dari properti text-align yang digunakan untuk membuat teks menjadi rata kanan dan rata kiri secara seimbang (justified) adalah...",
-                o: [
-                    "A. justify",
-                    "B. center",
-                    "C. balance",
-                    "D. fill",
-                    "E. justify-all"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Metode penulisan CSS terbaik dengan memisahkan file gaya (.css) terpisah dari file HTML disebut...",
+                o: ["A. External CSS", "B. Inline CSS", "C. Internal CSS", "D. Local CSS", "E. Standalone CSS"],
                 a: 0,
-                p: "text-align: justify; membuat margin teks rata di kedua sisi kiri dan kanan."
+                p: "External CSS menggunakan file ber-ekstensi .css terpisah yang dihubungkan dengan tag link[span_24](start_span)[span_24](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Penulisan nilai warna menggunakan format Hexadecimal di CSS untuk memberikan warna merah yang BENAR adalah...",
-                o: [
-                    "A. #FF0000",
-                    "B. rgb(red)",
-                    "C. color: red()",
-                    "D. #RED000",
-                    "E. hex-red"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Tag HTML yang digunakan di dalam &lt;head&gt; untuk menghubungkan file CSS eksternal adalah...",
+                o: ["A. &lt;link&gt;", "B. &lt;style&gt;", "C. &lt;css&gt;", "D. &lt;script&gt;", "E. &lt;href&gt;"],
                 a: 0,
-                p: "Warna merah penuh dalam format Hexadecimal ditulis #FF0000 (atau #F00)."
-            },
-
-            // --- KISI 6: FUNGSI TAG <h1>, <p>, DAN <br> (26-30) ---
-            {
-                kategori: "HTML",
-                q: "Fungsi utama dari kelompok tag HTML <h1> hingga <h6> adalah...",
-                o: [
-                    "A. Menentukan struktur tingkatan judul (heading) pada dokumen web",
-                    "B. Membuat tabel data",
-                    "C. Menampilkan paragraf secara otomatis",
-                    "D. Menghubungkan halaman web dengan CSS",
-                    "E. Menyisipkan berkas gambar"
-                ],
-                a: 0,
-                p: "Tag <h1> - <h6> menyusun tingkatan judul (heading hierarchy) dokumen."
+                p: "Tag &lt;link rel='stylesheet' href='style.css'&gt; menghubungkan file CSS luar[span_25](start_span)[span_25](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Fungsi utama dari tag <br> pada struktur dokumen HTML adalah...",
-                o: [
-                    "A. Membuat ganti baris (line break) baru tanpa membuat paragraf baru",
-                    "B. Membuat teks menjadi cetak tebal",
-                    "C. Membuat garis horizontal panjang",
-                    "D. Memberikan spasi ganda pada kalimat",
-                    "E. Menghentikan pemrosesan file HTML"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Bagian dari struktur sintaks CSS yang menentukan elemen HTML mana yang akan diberi gaya dinamakan...",
+                o: ["A. Selector", "B. Property", "C. Value", "D. Declaration", "E. Comment"],
                 a: 0,
-                p: "Tag <br> (break) memindahkan teks ke baris baru di bawahnya."
+                p: "Selector menargetkan elemen HTML yang akan diubah tampilannya[span_26](start_span)[span_26](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Ciri khas utama dari tag <br> di HTML jika dibandingkan dengan tag <p> adalah...",
-                o: [
-                    "A. Tag <br> merupakan tag tunggal (void element) tanpa perlu tag penutup </br>",
-                    "B. Tag <br> wajib memiliki tag penutup </br>",
-                    "C. Tag <br> hanya dapat ditulis di bagian <head>",
-                    "D. Tag <br> digunakan khusus untuk teks berwarna",
-                    "E. Tag <br> hanya bekerja pada berkas CSS"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Dalam aturan CSS p=h1 { color: red; }, kata 'color' bertindak sebagai...",
+                o: ["A. Properti CSS", "B. Selector", "C. Value / Nilai", "D. Tag HTML", "E. Atribut Link"],
                 a: 0,
-                p: "Tag <br> tergolong void element (self-closing) sehingga tidak memerlukan elemen penutup."
+                p: "Color adalah properti CSS yang mengatur warna teks[span_27](start_span)[span_27](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Di antara tingkatan tag heading HTML berikut, mana yang menghasilkan ukuran teks paling KECIL secara bawaan?",
-                o: [
-                    "A. &lt;h6&gt;",
-                    "B. &lt;h5&gt;",
-                    "C. &lt;h4&gt;",
-                    "D. &lt;h3&gt;",
-                    "E. &lt;h1&gt;"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Simbol tanda baca yang digunakan untuk memisahkan antara properti dan nilai (value) dalam CSS adalah...",
+                o: ["A. Titik dua (:)", "B. Titik koma (;)", "C. Sama dengan (=)", "D. Titik (.)", "E. Koma (,)"],
                 a: 0,
-                p: "<h1> merupakan heading terbesar, sedangkan <h6> merupakan heading terkecil."
+                p: "Properti dan nilai dipisahkan oleh titik dua, contoh: color: red;[span_28](start_span)[span_28](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Secara default, elemen <p> (paragraf) di HTML tergolong ke dalam tipe tampilan...",
-                o: [
-                    "A. Block-level element (mengambil seluruh lebar baris)",
-                    "B. Inline element (hanya mengambil lebar teks)",
-                    "C. Flex element",
-                    "D. Hidden element",
-                    "E. Absolute element"
-                ],
+                kategori: "3. Dasar-dasar CSS",
+                q: "Simbol tanda baca wajib di akhir setiap baris deklarasi gaya CSS adalah...",
+                o: ["A. Titik koma (;)", "B. Titik dua (:)", "C. Koma (,)", "D. Garis miring (/)", "E. Tanda seru (!)"],
                 a: 0,
-                p: "Tag <p> bersifat block-level, secara otomatis memulai baris baru dan memenuhi lebar area."
+                p: "Setiap akhir deklarasi properti CSS wajib ditutup dengan semicolon (;)."
+            },
+            {
+                kategori: "3. Dasar-dasar CSS",
+                q: "Tanda kurung yang digunakan untuk membungkus blok deklarasi properti CSS adalah...",
+                o: ["A. Kurung kurawal ({ })", "B. Kurung biasa (( ))", "C. Kurung siku ([ ])", "D. Tanda petik (' ')", "E. Sudut siku (< >)"],
+                a: 0,
+                p: "Blok deklarasi CSS diapit di dalam kurung kurawal[span_29](start_span)[span_29](end_span)."
             },
 
-            // --- KISI 7: FUNGSI TAG <a> DAN ATRIBUT href (31-35) ---
+            // Bagian 4: Selector CSS (Class dan ID)
             {
-                kategori: "HTML",
-                q: "Tag HTML <a> merupakan singkatan dari Anchor, yang berfungsi untuk...",
-                o: [
-                    "A. Membuat pranala luar/tautan (hyperlink) ke halaman atau sumber daya lain",
-                    "B. Menyisipkan animasi video",
-                    "C. Menampilkan gambar bergerak",
-                    "D. Membuat area input formulir",
-                    "E. Mengatur ukuran bingkai halaman"
-                ],
+                kategori: "4. Selector CSS",
+                q: "Simbol awalan penulisan Selector 'Class' di dalam lembar kerja CSS adalah...",
+                o: ["A. Titik (.)", "B. Tanda pagar (#)", "C. Bintang (*)", "D. At (&)", "E. Dolar ($)"],
                 a: 0,
-                p: "Tag <a> digunakan untuk membuat tautan (hyperlink)."
+                p: "Selector class diawali dengan tanda titik (.) di CSS[span_30](start_span)[span_30](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Atribut wajib pada tag <a> yang berfungsi menampung alamat URL tujuan dari tautan adalah...",
-                o: [
-                    "A. href",
-                    "B. src",
-                    "C. link",
-                    "D. target",
-                    "E. action"
-                ],
+                kategori: "4. Selector CSS",
+                q: "Simbol awalan penulisan Selector 'ID' di dalam lembar kerja CSS adalah...",
+                o: ["A. Tanda pagar (#)", "B. Titik (.)", "C. Garis bawah (_)", "D. Persen (%)", "E. At (@)"],
                 a: 0,
-                p: "Atribut href (hypertext reference) menentukan lokasi URL tujuan."
+                p: "Selector ID diawali dengan tanda pagar (#) di CSS[span_31](start_span)[span_31](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Penulisan sintaks HTML yang benar untuk membuat tautan menuju halaman 'about.html' dengan teks 'Tentang Kami' adalah...",
-                o: [
-                    "A. &lt;a href=\"about.html\"&gt;Tentang Kami&lt;/a&gt;",
-                    "B. &lt;a src=\"about.html\"&gt;Tentang Kami&lt;/a&gt;",
-                    "C. &lt;link href=\"about.html\"&gt;Tentang Kami&lt;/link&gt;",
-                    "D. &lt;a url=\"about.html\"&gt;Tentang Kami&lt;/a&gt;",
-                    "E. &lt;href link=\"about.html\"&gt;Tentang Kami&lt;/href&gt;"
-                ],
+                kategori: "4. Selector CSS",
+                q: "Perbedaan utama antara penggunaan Selector Class dan Selector ID dalam HTML adalah...",
+                o: ["A. Class dapat dipakai berulang pada banyak elemen, sedangkan ID bersifat unik hanya untuk satu elemen per halaman", "B. ID boleh dipakai ribuan kali, sedangkan Class hanya satu kali", "C. Class hanya untuk teks, ID untuk gambar", "D. ID tidak bisa diatur dengan CSS", "E. Tidak ada perbedaan fungsi"],
                 a: 0,
-                p: "Sintaks standar hyperlink: <a href=\"URL\">Teks Tautan</a>."
+                p: "Class bersifat fleksibel untuk banyak elemen, sementara ID bersifat unik untuk satu elemen spesifik[span_32](start_span)[span_32](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Atribut target=\"_blank\" jika ditambahkan pada tag <a> memiliki fungsi untuk...",
-                o: [
-                    "A. Membuka halaman tautan di tab atau jendela browser yang baru",
-                    "B. Membuka halaman dalam kondisi kosong tanpa warna",
-                    "C. Mengunduh berkas secara otomatis tanpa membuka link",
-                    "D. Menyembunyikan link dari pengguna",
-                    "E. Mengunci halaman web agar tidak bisa diklik"
-                ],
+                kategori: "4. Selector CSS",
+                q: "Selector CSS universal yang digunakan untuk menargetkan seluruh elemen yang ada di dalam dokumen HTML adalah...",
+                o: ["A. Bintang (*)", "B. Tanda tanya (?)", "C. Tanda seru (!)", "D. Huruf U", "E. Garis miring (/)"],
                 a: 0,
-                p: "target=\"_blank\" memerintahkan browser membuka tautan di tab/window baru."
+                p: "Universal selector (*) menerapkan gaya ke semua elemen halaman[span_33](start_span)[span_33](end_span)."
             },
             {
-                kategori: "HTML",
-                q: "Untuk membuat tautan internal yang melompat ke bagian halaman yang memiliki id=\"kontak\", nilai atribut href yang diisikan adalah...",
-                o: [
-                    "A. href=\"#kontak\"",
-                    "B. href=\".kontak\"",
-                    "C. href=\"id:kontak\"",
-                    "D. href=\"@kontak\"",
-                    "E. href=\"goto-kontak\""
-                ],
+                kategori: "4. Selector CSS",
+                q: "Cara penulisan HTML yang benar saat menerapkan sebuah class bernama 'kotak' pada tag &lt;div&gt; adalah...",
+                o: ["A. &lt;div class='kotak'&gt;", "B. &lt;div id.kotak&gt;", "C. &lt;div name='kotak'&gt;", "D. &lt;div style='kotak'&gt;", "E. &lt;div class=#kotak&gt;"],
                 a: 0,
-                p: "Tautan internal menuju ID tertentu menggunakan simbol pagar (#nama_id)."
+                p: "Atribut class ditulis dengan format class='nama_kelas[span_34](start_span)'[span_34](end_span)."
             },
 
-            // --- KISI 8: PERBEDAAN PENGGUNAAN ID DAN CLASS (36-40) ---
+            // Bagian 5: Properti CSS & Box Model
             {
-                kategori: "HTML dan CSS",
-                q: "Atribut id pada HTML bersifat unik, yang artinya adalah...",
-                o: [
-                    "A. Nama ID hanya boleh digunakan oleh satu elemen unik saja dalam satu halaman HTML",
-                    "B. Nama ID dapat dipakai berulang kali di seluruh tag",
-                    "C. Nama ID hanya berlaku untuk file CSS eksternal",
-                    "D. ID hanya bisa dipanggil menggunakan bahasa JavaScript",
-                    "E. ID hanya bekerja jika digunakan pada tag <body>"
-                ],
+                kategori: "5. Properti CSS & Box Model",
+                q: "Konsep 'Box Model' dalam CSS menyatakan bahwa setiap elemen HTML dianggap sebagai sebuah...",
+                o: ["A. Kotak persegi panjang (box)", "B. Lingkaran fleksibel", "C. Garis lurus memanjang", "D. Titik koordinat piksel", "E. Tabel matriks data"],
                 a: 0,
-                p: "Atribut id bersifat unik (unique identifier) untuk 1 elemen per halaman."
+                p: "Box model merepresentasikan setiap elemen web sebagai kotak kotak persegi panjang[span_35](start_span)[span_35](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Atribut class pada HTML biasanya digunakan ketika...",
-                o: [
-                    "A. Kita ingin menerapkan gaya CSS yang sama ke beberapa elemen secara berulang",
-                    "B. Elemen tersebut adalah judul utama halaman",
-                    "C. Elemen hanya muncul satu kali di halaman",
-                    "D. Kita ingin menghubungkan database",
-                    "E. Membuat variabel rahasia pada server"
-                ],
+                kategori: "5. Properti CSS & Box Model",
+                q: "Lapisan paling luar dalam urutan Box Model CSS yang berfungsi memberi jarak antar elemen di luar border adalah...",
+                o: ["A. Margin", "B. Padding", "C. Border", "D. Content", "E. Outline"],
                 a: 0,
-                p: "Atribut class digunakan secara reusable (berulang) pada banyak elemen."
+                p: "Margin adalah ruang kosong terluar yang mengatur jarak antar elemen[span_36](start_span)[span_36](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Simbol penulisan selector di CSS yang digunakan untuk memanggil elemen berdasarkan atribut id adalah...",
-                o: [
-                    "A. Tanda pagar (#)",
-                    "B. Tanda titik (.)",
-                    "C. Tanda bintang (*)",
-                    "D. Tanda at (@)",
-                    "E. Tanda persen (%)"
-                ],
+                kategori: "5. Properti CSS & Box Model",
+                q: "Lapisan ruang kosong di dalam Box Model yang terletak di antara isi konten dengan garis tepi (border) disebut...",
+                o: ["A. Padding", "B. Margin", "C. Offset", "D. Spacing", "E. Radius"],
                 a: 0,
-                p: "Selector ID pada CSS diawali tanda pagar #, contohnya #header."
+                p: "Padding adalah ruang dalam antara konten dan border elemen[span_37](start_span)[span_37](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Simbol penulisan selector di CSS yang digunakan untuk memanggil elemen berdasarkan atribut class adalah...",
-                o: [
-                    "A. Tanda titik (.)",
-                    "B. Tanda pagar (#)",
-                    "C. Tanda seru (!)",
-                    "D. Tanda ampersand (&)",
-                    "E. Tanda dolar ($)"
-                ],
+                kategori: "5. Properti CSS & Box Model",
+                q: "Properti CSS yang digunakan untuk mengatur ketebalan, warna, dan gaya garis tepi kotak elemen adalah...",
+                o: ["A. Border", "B. Line", "C. Stroke", "D. Edge", "E. Frame"],
                 a: 0,
-                p: "Selector Class pada CSS diawali tanda titik ., contohnya .tombol-utama."
+                p: "Border mendefinisikan garis tepi pembatas elemen[span_38](start_span)[span_38](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Perhatikan kode CSS berikut: '.kartu { background-color: white; }'. Maksud dari aturan selector tersebut adalah...",
-                o: [
-                    "A. Memberikan latar belakang putih untuk semua elemen yang memiliki class=\"kartu\"",
-                    "B. Memberikan warna latar belakang putih khusus untuk elemen dengan id=\"kartu\"",
-                    "C. Mengubah warna teks tag &lt;kartu&gt; menjadi putih",
-                    "D. Mengapus semua elemen kartu di HTML",
-                    "E. Membuat variabel kartu di JavaScript"
-                ],
+                kategori: "5. Properti CSS & Box Model",
+                q: "Properti CSS yang berfungsi mengubah warna latar belakang (background) suatu elemen adalah...",
+                o: ["A. background-color", "B. color-bg", "C. bg-paint", "D. fill-color", "E. canvas-color"],
                 a: 0,
-                p: "Simbol titik . merujuk pada atribut class bernama kartu."
+                p: "Background-color menetapkan warna latar belakang kotak elemen[span_39](start_span)[span_39](end_span)."
             },
 
-            // --- KISI 9: PROPERTI FONT DAN TEKS PADA CSS (41-45) ---
+            // Bagian 6-8: Integrasi, Formulir & Kartu Profil
             {
-                kategori: "CSS",
-                q: "Properti CSS yang digunakan untuk menentukan jenis keluarga huruf (font) yang digunakan teks adalah...",
-                o: [
-                    "A. font-family",
-                    "B. font-style",
-                    "C. font-type",
-                    "D. text-font",
-                    "E. font-variant"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Tag HTML utama yang digunakan untuk membungkus elemen-elemen pengumpulan data masukan pengguna (formulir) adalah...",
+                o: ["A. &lt;form&gt;", "B. &lt;input&gt;", "C. &lt;submit&gt;", "D. &lt;data&gt;", "E. &lt;user&gt;"],
                 a: 0,
-                p: "font-family menentukan nama font (seperti Arial, Sans-Serif, Times New Roman)."
+                p: "Tag &lt;form&gt; menjadi wadah utama pembuatan formulir interaktif[span_40](start_span)[span_40](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Properti CSS yang digunakan untuk mengatur tingkat ketebalan teks (seperti bold atau normal) adalah...",
-                o: [
-                    "A. font-weight",
-                    "B. font-size",
-                    "C. font-height",
-                    "D. text-bold",
-                    "E. font-thickness"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Atribut type pada tag &lt;input&gt; yang digunakan untuk membuat kotak isian kata sandi (karakter disamarkan) adalah...",
+                o: ["A. type='password'", "B. type='text'", "C. type='secret'", "D. type='hidden'", "E. type='safe'"],
                 a: 0,
-                p: "font-weight mengatur ketebalan huruf (misal: bold, 600, normal)."
+                p: "Type password menyamarkan karakter ketikan menjadi titik-titik[span_41](start_span)[span_41](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Properti CSS yang digunakan untuk mengatur besar kecilnya ukuran huruf pada elemen teks adalah...",
-                o: [
-                    "A. font-size",
-                    "B. font-dimension",
-                    "C. text-size",
-                    "D. font-width",
-                    "E. text-scale"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Atribut type pada tag &lt;input&gt; yang berfungsi membuat tombol kirim data formulir adalah...",
+                o: ["A. type='submit'", "B. type='send'", "C. type='button'", "D. type='click'", "E. type='post'"],
                 a: 0,
-                p: "font-size menentukan ukuran huruf (misal: 16px, 1.2rem)."
+                p: "Type submit menghasilkan tombol untuk mengirimkan isi formulir[span_42](start_span)[span_42](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Efek yang dihasilkan oleh aturan CSS 'text-transform: uppercase;' pada teks adalah...",
-                o: [
-                    "A. Mengubah seluruh huruf dalam elemen menjadi huruf KAPITAL (besar)",
-                    "B. Mengubah seluruh huruf menjadi huruf kecil",
-                    "C. Memberikan garis bawah pada teks",
-                    "D. Membuat teks berkedip",
-                    "E. Menyembunyikan teks dari layar"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Tag HTML yang digunakan untuk membuat menu pilihan dropdown (pilihan ke bawah) dalam formulir adalah...",
+                o: ["A. &lt;select&gt; dan &lt;option&gt;", "B. &lt;dropdown&gt; dan &lt;list&gt;", "C. &lt;menu&gt; dan &lt;item&gt;", "D. &lt;box&gt; dan &lt;choice&gt;", "E. &lt;input type='drop'&gt;"],
                 a: 0,
-                p: "text-transform: uppercase; mengonversi seluruh huruf menjadi kapital."
+                p: "Tag &lt;select&gt; bersama &lt;option&gt; membentuk elemen pilihan dropdown[span_43](start_span)[span_43](end_span)."
             },
             {
-                kategori: "CSS",
-                q: "Properti CSS yang digunakan untuk mencetak teks bergaya miring adalah...",
-                o: [
-                    "A. font-style: italic;",
-                    "B. text-decoration: italic;",
-                    "C. font-weight: italic;",
-                    "D. text-slant: yes;",
-                    "E. font-format: oblique;"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Dalam pembuatan desain kartu profil (profile card) menggunakan HTML dan CSS, wadah kotak kartu umumnya menggunakan tag...",
+                o: ["A. &lt;div&gt; dengan styling CSS card", "B. &lt;table&gt; baris tunggal", "C. &lt;form&gt; registrasi", "D. &lt;hr&gt; bergaris", "E. &lt;br&gt; bertingkat"],
                 a: 0,
-                p: "font-style: italic; membuat tampilan bentuk huruf menjadi miring."
-            },
-
-            // --- KISI 10: SPESIFIKASI UKURAN, BORDER, DAN POSISI TEKS (46-50) ---
-            {
-                kategori: "HTML dan CSS",
-                q: "Properti CSS yang digunakan untuk memberikan garis tepi (bingkai) di sekeliling elemen HTML adalah...",
-                o: [
-                    "A. border",
-                    "B. outline-box",
-                    "C. frame",
-                    "D. stroke",
-                    "E. margin-line"
-                ],
-                a: 0,
-                p: "Properti border mengatur garis tepi elemen."
+                p: "Elemen &lt;div&gt; fleksibel dibentuk menjadi kartu profil modern dengan CSS[span_44](start_span)[span_44](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Pada deklarasi CSS 'border: 2px solid black;', secara berurutan mengatur tentang...",
-                o: [
-                    "A. Ketebalan border (2px), gaya garis (solid), dan warna border (black)",
-                    "B. Lebar kotak, tinggi kotak, dan warna teks",
-                    "C. Jarak luar, jarak dalam, dan warna garis",
-                    "D. Gaya garis, warna garis, dan ukuran font",
-                    "E. Posisi x, posisi y, dan keburaman border"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Properti CSS yang sering digunakan pada kartu profil agar sudut kotak kartu tampak melengkung halus adalah...",
+                o: ["A. border-radius", "B. corner-cut", "C. radius-box", "D. edge-curve", "E. round-border"],
                 a: 0,
-                p: "Sintaks shorthand border menerima nilai ketebalan, tipe gaya garis (solid, dashed), dan warna."
+                p: "Border-radius memberikan efek lengkungan pada sudut elemen[span_45](start_span)[span_45](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Dua properti CSS yang digunakan untuk menentukan dimensi lebar dan tinggi suatu kotak elemen HTML adalah...",
-                o: [
-                    "A. width dan height",
-                    "B. size dan length",
-                    "C. margin dan padding",
-                    "D. top dan left",
-                    "E. min-size dan max-size"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Properti CSS yang memberikan efek bayangan lembut di belakang kartu profil sehingga tampak melayang adalah...",
+                o: ["A. box-shadow", "B. drop-shadow-css", "C. shadow-box", "D. card-shadow", "E. layer-shadow"],
                 a: 0,
-                p: "width menentukan lebar dan height menentukan tinggi elemen."
+                p: "Box-shadow menciptakan efek bayangan kotak yang estetis[span_46](start_span)[span_46](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Perbedaan mendasar antara properti margin dan padding dalam CSS Box Model adalah...",
-                o: [
-                    "A. Margin mengatur ruang jarak di LUAR border, sedangkan Padding mengatur ruang jarak di DALAM border",
-                    "B. Margin mengatur jarak dalam, Padding mengatur jarak luar",
-                    "C. Margin untuk warna border, Padding untuk warna latar",
-                    "D. Margin hanya untuk teks, Padding hanya untuk gambar",
-                    "E. Keduanya memiliki fungsi yang sama persis tanpa perbedaan"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Metode tata letak (layout) CSS modern yang sangat ampuh untuk memposisikan foto profil dan teks secara sejajar di tengah adalah...",
+                o: ["A. CSS Flexbox", "B. Float Left", "C. Absolute Table", "D. Text Align Center", "E. Block Margin Auto"],
                 a: 0,
-                p: "Margin memberikan ruang jarak di luar garis tepi (border), sedangkan Padding memberikan spasi ruang di dalam area border."
+                p: "Flexbox mempermudah pengaturan posisi elemen secara fleksibel[span_47](start_span)[span_47](end_span)."
             },
             {
-                kategori: "HTML dan CSS",
-                q: "Kode CSS yang tepat untuk memberikan jarak spasi dalam sebesar 15px di seluruh sisi sebuah kotak elemen adalah...",
-                o: [
-                    "A. padding: 15px;",
-                    "B. margin: 15px;",
-                    "C. spacing: 15px;",
-                    "D. inner-space: 15px;",
-                    "E. border-spacing: 15px;"
-                ],
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Properti CSS yang digunakan untuk mengatur perataan teks di dalam kartu profil menjadi di tengah (center) adalah...",
+                o: ["A. text-align: center;", "B. align: middle;", "C. font-position: center;", "D. text-center: true;", "E. layout-align: center;"],
                 a: 0,
-                p: "padding: 15px; menambahkan ruang dalam 15px pada sisi atas, kanan, bawah, dan kiri."
+                p: "Text-align center mengatur posisi teks rata tengah[span_48](start_span)[span_48](end_span)."
+            },
+            {
+                kategori: "6-8. Formulir & Kartu Profil",
+                q: "Metode integrasi penulisan gaya CSS yang digabungkan langsung di dalam file HTML menggunakan tag &lt;style&gt; di bagian &lt;head&gt; dinamakan...",
+                o: ["A. Internal CSS", "B. Inline CSS", "C. External CSS", "D. Direct CSS", "E. Remote CSS"],
+                a: 0,
+                p: "Internal CSS diletakkan dalam tag &lt;style&gt; pada bagian kepala dokumen HTML[span_49](start_span)[span_49](end_span)."
             }
         ];
 
@@ -799,7 +484,7 @@
         let answersState = [];
         let tempSelectedIdx = null;
 
-        // TEMA GELAP / TERANG
+        // MANAJEMEN TEMA (DARK / LIGHT)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeToggleIcon = document.getElementById('themeToggleIcon');
         const themeToggleText = document.getElementById('themeToggleText');
@@ -830,7 +515,7 @@
             }
         }
 
-        // ENGINE FUNGSI PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -839,7 +524,7 @@
             return array;
         }
 
-        // FUNGSI PENGACAK PILIHAN JAWABAN (A, B, C, D, E) & PEMBARUAN KUNCI JAWABAN
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
         function randomizeQuestionOptions(question) {
             const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
             const correctText = rawOptions[question.a];
@@ -858,7 +543,7 @@
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
             const shuffledSoal = shuffleArray([...bankSoal]);
@@ -883,8 +568,8 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Pemrograman Web (PWB)";
-            document.getElementById('questionText').textContent = activeQuestion.q;
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "PWB SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
@@ -922,7 +607,7 @@
                 badge.textContent = String.fromCharCode(65 + optIdx);
 
                 const textSpan = document.createElement('span');
-                textSpan.textContent = optStr.substring(3);
+                textSpan.innerHTML = optStr.substring(3);
 
                 btn.appendChild(badge);
                 btn.appendChild(textSpan);

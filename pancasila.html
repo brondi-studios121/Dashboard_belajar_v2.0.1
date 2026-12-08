@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis Pancasila - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis Pendidikan Pancasila - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Modular Eksternal -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,20 +35,20 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: Pendidikan Pancasila</h2>
-                <p class="setup-subtitle">Atur jumlah soal yang ingin kamu kerjakan berdasarkan indikator kisi-kisi terbaru.</p>
+                <h2 class="setup-title">Simulasi Kuis: Pendidikan Pancasila (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda Kelas XI sesuai kisi-kisi: Nilai-nilai Pancasila, Ideologi & Era Digital, Demokrasi Pancasila, Pemilu, hingga Sejarah Konstitusi.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="50" min="1" max="50">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan pilihan jawaban diacak secara dinamis setiap kali kuis dimulai.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ A. Kedudukan, Nilai, & Ideologi Terbuka</div>
-                        <div>✓ B. Penerapan Sila Pancasila di Sekolah</div>
-                        <div>✓ C. Demokrasi, Musyawarah, & Keadilan</div>
-                        <div>✓ D. Pancasila di Era Digital & Globalisasi</div>
+                        <div>✓ 1. Nilai Dasar, Instrumental & Praksis Pancasila</div>
+                        <div>✓ 2. Pancasila sebagai Ideologi & Tantangan Era Digital</div>
+                        <div>✓ 3. Konsep, Prinsip & Pelaksanaan Demokrasi Pancasila</div>
+                        <div>✓ 4-5. Kedaulatan Rakyat, Pemilu & Sejarah Ketatanegaraan</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -60,7 +60,7 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: Pendidikan Pancasila</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: Pendidikan Pancasila (SAS Ganjil)</span>
                     <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
@@ -83,7 +83,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Pendidikan Pancasila (Kisi-Kisi Revisi).</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Pendidikan Pancasila Kelas XI.</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -114,665 +114,365 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA PENDIDIKAN PANCASILA - REVISI 50 SOAL LENGKAP -->
+    <!-- BANK DATA 50 SOAL PENDIDIKAN PANCASILA KELAS XI -->
     <script>
         const bankSoal = [
-            // ==================== A. KEDUDUKAN, NILAI, & IDEOLOGI TERBUKA ====================
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Makna utama dari menjiwai Pancasila dalam kehidupan sehari-hari adalah...", 
-                o: [
-                    "A. Menjadikan Pancasila sebagai pedoman berpikir dan bertindak", 
-                    "B. Menghafal seluruh urutan sila dan pasal UUD NRI 1945", 
-                    "C. Menganggap Pancasila hanya sebagai dokumen sejarah bangsa", 
-                    "D. Mengamalkan Pancasila khusus saat upacara bendera saja", 
-                    "E. Mempelajari teori Pancasila sebatas untuk lulus ujian"
-                ], 
-                a: 0, 
-                p: "Menjiwai Pancasila berarti menginternalisasi nilai-nilainya ke dalam tindakan nyata sehari-hari." 
+            // Bagian 1: Nilai Dasar, Instrumental, Praksis & Susunan Pancasila (Soal 1 - 12)
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Nilai-nilai hakiki yang bersifat universal, tetap, tidak berubah, dan menjadi cita-cita dasar dalam Pancasila disebut...",
+                o: ["A. Nilai dasar Pancasila", "B. Nilai instrumental hukum", "C. Nilai praksis harian", "D. Nilai subjektif individu", "E. Nilai estetika budaya"],
+                a: 0,
+                p: "Nilai dasar adalah hakikat kelima sila Pancasila yang bersifat tetap dan universal."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Kedudukan Pancasila sebagai Dasar Negara mengandung arti bahwa Pancasila...", 
-                o: [
-                    "A. Menjadi landasan utama penyelenggaraan pemerintah negara", 
-                    "B. Merupakan pedoman khusus hubungan diplomasi antarnegara", 
-                    "C. Berfungsi sebagai pedoman ibadah pribadi warga negara", 
-                    "D. Menjadi dokumen resmi perserikatan bangsa-bangsa", 
-                    "E. Merupakan aturan tertulis yang bisa diganti tiap periode"
-                ], 
-                a: 0, 
-                p: "Kedudukan dasar negara menjadikan Pancasila sebagai norma dasar dan sumber hukum utama." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Penjabaran dari nilai-nilai dasar Pancasila ke dalam bentuk peraturan perundang-undangan dan kebijakan pemerintah dinamakan...",
+                o: ["A. Nilai instrumental Pancasila", "B. Nilai praksis masyarakat", "C. Nilai dasar falsafah", "D. Nilai adat istiadat lokal", "E. Nilai kebiasaan keluarga"],
+                a: 0,
+                p: "Nilai instrumental merupakan penjabaran nilai dasar dalam wujud UUD NRI 1945, UU, dan peraturan lainnya."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Pengertian dan contoh dari Nilai Dasar Pancasila adalah...", 
-                o: [
-                    "A. Nilai abstrak dan tetap; seperti Ketuhanan dan Kemanusiaan", 
-                    "B. Peraturan hukum tertulis; seperti Undang-Undang dan Perda", 
-                    "C. Kegiatan sosial warga; seperti gotong royong di desa", 
-                    "D. Aturan sekolah; seperti tata tertib dan jadwal piket", 
-                    "E. Kebiasaan masyarakat; seperti acara adat dan tradisi"
-                ], 
-                a: 0, 
-                p: "Nilai Dasar adalah nilai mendasar yang terkandung dalam Pancasila yang bersifat tetap." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Realisasi atau penerapan nyata nilai-nilai Pancasila dalam sikap dan perilaku kehidupan sehari-hari disebut...",
+                o: ["A. Nilai praksis Pancasila", "B. Nilai instrumental negara", "C. Nilai dasar ideologi", "D. Nilai konstitusional baku", "E. Nilai teoretis akademis"],
+                a: 0,
+                p: "Nilai praksis adalah wujud nyata pengamalan Pancasila dalam kehidupan sehari-hari."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Perwujudan Nilai Instrumental Pancasila dapat ditemukan dalam bentuk...", 
-                o: [
-                    "A. UUD 1945, Undang-Undang, serta Peraturan Daerah", 
-                    "B. Sikap tolong-menolong antar sesama warga masyarakat", 
-                    "C. Cita-cita luhur yang terkandung dalam Pancasila", 
-                    "D. Keberagaman budaya dan suku bangsa Indonesia", 
-                    "E. Kebiasaan warga dalam menyelenggarakan musyawarah"
-                ], 
-                a: 0, 
-                p: "Nilai Instrumental adalah penjabaran nilai dasar ke dalam peraturan perundang-undangan." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Berikut ini yang merupakan contoh penerapan nilai praksis sila kedua Pancasila di lingkungan sekolah adalah...",
+                o: ["A. Menjenguk teman sekelas yang sedang sakit tanpa membeda-bedakan latar belakangnya", "B. Melaksanakan ibadah sesuai agama dan kepercayaan masing-masing dengan khusyuk", "C. Mengikuti upacara bendera hari Senin dengan penuh khidmat dan tertib", "D. Menyelesaikan pemilihan ketua kelas melalui musyawarah untuk mencapai mufakat", "E. Membagi tugas piket kebersihan kelas secara adil dan merata bagi semua anggota"],
+                a: 0,
+                p: "Menjenguk teman tanpa diskriminasi mencerminkan nilai kemanusiaan yang adil dan beradab (sila ke-2)."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Penerapan Nilai Praksis Pancasila diwujudkan dalam bentuk...", 
-                o: [
-                    "A. Sikap dan tindakan nyata warga dalam kehidupan sehari-hari", 
-                    "B. Naskah Pembukaan UUD NRI 1945 alinea ke-4", 
-                    "C. Ketetapan MPR dan Peraturan Pemerintah terbaru", 
-                    "D. Teori ilmu politik yang dipelajari di bangku sekolah", 
-                    "E. Lambang Garuda Pancasila dan pita Bhinneka Tunggal Ika"
-                ], 
-                a: 0, 
-                p: "Nilai Praksis adalah realisasi nyata nilai dasar dan instrumental dalam tindakan sehari-hari." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Susunan sila-sila dalam Pancasila bersifat hierarkis dan piramidal, yang mengandung makna bahwa...",
+                o: ["A. Sila pertama mendasari dan menjiwai sila-sila di bawahnya secara berurutan", "B. Sila kelima merupakan dasar utama dari seluruh sila yang berada di atasnya", "C. Kelima sila berdiri sendiri-sendiri tanpa memiliki keterkaitan satu sama lain", "D. Urutan sila-sila Pancasila dapat ditukar posisinya sesuai kebutuhan zaman", "E. Sila ketiga memiliki kedudukan paling tinggi dibandingkan sila yang lainnya"],
+                a: 0,
+                p: "Hierarkis piramidal berarti sila-sila memiliki tingkatan berurutan di mana sila di atas mendasari sila di bawahnya."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Pancasila disebut sebagai Ideologi Terbuka karena memiliki sifat...", 
-                o: [
-                    "A. Relevan dengan zaman tanpa mengubah nilai dasarnya", 
-                    "B. Menerima seluruh budaya asing tanpa penyaringan", 
-                    "C. Bebas diubah susunan silanya sesuai selera warga", 
-                    "D. Tidak memiliki batasan hukum dan aturan mengikat", 
-                    "E. Mengikuti ajaran ideologi asing seperti liberalisme"
-                ], 
-                a: 0, 
-                p: "Ideologi terbuka bersifat dinamis dan mampu merespons perkembangan zaman." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Keterkaitan antara sila kedua dan sila ketiga dalam kesatuan Pancasila ditunjukkan melalui perilaku...",
+                o: ["A. Menghormati martabat sesama manusia demi mempererat persatuan dan kesatuan bangsa", "B. Mengutamakan kepentingan kelompok daerah sendiri di atas kepentingan nasional", "C. Memaksakan kehendak pribadi kepada orang lain dalam forum musyawarah desa", "D. Melakukan eksploitasi sumber daya alam secara besar-besaran demi keuntungan", "E. Menolak bekerja sama dengan warga negara yang berbeda suku dan bahasa"],
+                a: 0,
+                p: "Penghormatan hak asasi manusia (sila ke-2) menjadi fondasi kokohnya persatuan bangsa (sila ke-3)."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Dimensi idealis dalam Pancasila sebagai ideologi terbuka mengandung makna bahwa Pancasila...", 
-                o: [
-                    "A. Memiliki nilai-nilai dasar yang rasional, sistematis, dan bernilai luhur", 
-                    "B. Mampu memaksakan kehendak hukum kepada seluruh warga negara", 
-                    "C. Meniru struktur ideologi negara-negara maju di dunia", 
-                    "D. Dapat diganti jika sudah tidak sesuai dengan perkembangan zaman", 
-                    "E. Hanya berlaku bagi kelompok masyarakat tertentu dalam negara"
-                ], 
-                a: 0, 
-                p: "Dimensi idealistis memberikan harapan, cita-cita, dan masa depan yang lebih baik bagi bangsa." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Contoh perilaku yang bertentangan dengan nilai-nilai Pancasila di lingkungan masyarakat adalah...",
+                o: ["A. Melakukan perundungan (bullying) dan main hakim sendiri terhadap warga yang bersalah", "B. Ikut serta dalam kegiatan ronda malam demi menjaga keamanan lingkungan sekitar", "C. Menghargai tetangga yang sedang merayakan hari besar keagamaannya", "D. Membantu tetangga yang tertimpa musibah bencana alam dengan sukarela", "E. Mengikuti rapat warga RT untuk membahas program kerja bakti bersama"],
+                a: 0,
+                p: "Perundungan dan main hakim sendiri melanggar nilai kemanusiaan serta keadilan Pancasila."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Pancasila sebagai Pandangan Hidup Bangsa berfungsi untuk...", 
-                o: [
-                    "A. Petunjuk arah dalam memecahkan masalah kehidupan bermasyarakat", 
-                    "B. Syarat mutlak pembentukan organisasi kemasyarakatan baru", 
-                    "C. Pedoman menyusun perjanjian dagang internasional", 
-                    "D. Alat untuk menghapus seluruh perbedaan suku dan budaya", 
-                    "E. Hukum tertulis tertinggi dalam sistem tata hukum nasional"
-                ], 
-                a: 0, 
-                p: "Pandangan hidup berfungsi sebagai petunjuk dan pedoman kehidupan sehari-hari." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Makna gotong royong sebagai perwujudan nilai Pancasila dalam kehidupan bermasyarakat adalah...",
+                o: ["A. Kerja sama sukarela dan kepedulian sosial untuk mencapai kepentingan bersama", "B. Bekerja keras secara individual demi mengejar keuntungan pribadi semata", "C. Menyerahkan seluruh tanggung jawab kebersihan lingkungan kepada petugas", "D. Membantu orang lain hanya apabila diberikan imbalan materi yang sepadan", "E. Berkompetisi secara tidak sehat untuk menjatuhkan usaha milik tetangga"],
+                a: 0,
+                p: "Gotong royong adalah ciri khas bangsa berupa kerja sama dan kepedulian bersama."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Dimensi realitas dalam Pancasila sebagai ideologi terbuka menegaskan bahwa...", 
-                o: [
-                    "A. Nilai-nilai Pancasila bersumber dan hidup di masyarakat", 
-                    "B. Pancasila hanya ada dalam teori naskah kenegaraan", 
-                    "C. Seluruh aturan hukum berasal dari kesepakatan internasional", 
-                    "D. Cita-cita bangsa tidak perlu diwujudkan dalam aksi nyata", 
-                    "E. Ideologi disusun berdasarkan pemikiran tokoh luar negeri"
-                ], 
-                a: 0, 
-                p: "Dimensi realitas mencerminkan kenyataan hidup dan berkembang dalam masyarakat." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Pentingnya sikap toleransi dalam kehidupan masyarakat Indonesia yang majemuk adalah untuk...",
+                o: ["A. Mencegah terjadinya konflik perpecahan dan menjaga kerukunan antarumat beragama", "B. Menyeragamkan seluruh adat istiadat dan budaya daerah menjadi satu budaya", "C. Menghilangkan identitas budaya lokal agar terlihat lebih modern di mata dunia", "D. Membatasi ruang gerak warga negara dalam menjalankan keyakinan agamanya", "E. Menciptakan persaingan antarbudaya daerah di tingkat nasional"],
+                a: 0,
+                p: "Toleransi menjaga keharmonisan di tengah keberagaman suku, agama, ras, dan antargolongan."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Fungsi Pancasila sebagai Sumber dari Segala Sumber Hukum Negara berarti...", 
-                o: [
-                    "A. Semua peraturan perundang-undangan tidak boleh bertentangan dengan Pancasila", 
-                    "B. Pancasila merupakan satu-satunya hukum tertulis di Indonesia", 
-                    "C. Presiden berhak mengubah isi Pancasila sesuai kebutuhan hukum", 
-                    "D. Setiap undang-undang harus disahkan oleh lembaga internasional", 
-                    "E. Hukum adat dapat menggantikan kedudukan nilai Pancasila"
-                ], 
-                a: 0, 
-                p: "Seluruh hukum positif di Indonesia harus bersumber dan berlandaskan pada Pancasila." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Sikap yang mencerminkan nilai Pancasila apabila terjadi perbedaan pendapat saat diskusi kelompok adalah...",
+                o: ["A. Mendengarkan pendapat anggota lain dengan lapang dada dan mencari titik temu", "B. Memaksakan pendapat sendiri agar diterima sebagai keputusan mutlak kelompok", "C. Meninggalkan ruangan rapat karena usulan pribadi tidak disetujui anggota lain", "D. Menyela pembicaraan teman yang memiliki pandangan berbeda dengan kita", "E. Mengabaikan hasil keputusan musyawarah yang telah disepakati bersama"],
+                a: 0,
+                p: "Menghargai perbedaan pendapat dan bermusyawarah mencerminkan sila ke-4 Pancasila."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Dimensi fleksibilitas pada ideologi Pancasila memungkinkan bangsa Indonesia untuk...", 
-                o: [
-                    "A. Mengembangkan pemikiran baru tanpa mengubah nilai dasarnya", 
-                    "B. Mengadopsi ideologi kapitalisme secara menyeluruh", 
-                    "C. Mengubah Pembukaan UUD NRI 1945 secara bebas", 
-                    "D. Menghapus sila keadilan sosial jika kondisi ekonomi sulit", 
-                    "E. Menolak semua jenis teknologi dari luar negeri"
-                ], 
-                a: 0, 
-                p: "Dimensi fleksibilitas memberikan ruang untuk pembaruan pemikiran yang relevan." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Upaya konkret yang dapat dilakukan generasi muda dalam menjiwai dan mengamalkan Pancasila sehari-hari adalah...",
+                o: ["A. Belajar dengan tekun, berprestasi, dan melestarikan budaya bangsa di era modern", "B. Meniru gaya hidup konsumtif budaya asing tanpa menyaring dampaknya", "C. Bersikap acuh tak acuh terhadap permasalahan sosial di lingkungan sekitar", "D. Menggunakan media sosial untuk menyebarkan komentar negatif kepada orang lain", "E. Mengabaikan peraturan tata tertib sekolah demi kebebasan berekspresi"],
+                a: 0,
+                p: "Generasi muda mengamalkan Pancasila melalui prestasi positif dan pelestarian nilai luhur bangsa."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Pancasila sebagai Kepribadian Bangsa Indonesia menunjukkan bahwa...", 
-                o: [
-                    "A. Bangsa Indonesia memiliki ciri khas nilai yang membedakan dari bangsa lain", 
-                    "B. Seluruh rakyat Indonesia harus mengenakan pakaian adat sehari-hari", 
-                    "C. Indonesia tidak memerlukan kerja sama dengan negara asing", 
-                    "D. Setiap warga negara wajib menguasai bahasa daerah yang sama", 
-                    "E. Budaya Indonesia bersumber penuh dari kebudayaan luar"
-                ], 
-                a: 0, 
-                p: "Pancasila memberi corak khas dan kepribadian yang membedakan bangsa Indonesia dari bangsa lain." 
+            {
+                kategori: "1. Nilai-Nilai Pancasila",
+                q: "Tujuan berdirinya Negara Kesatuan Republik Indonesia sebagaimana tercantum dalam Pembukaan UUD NRI Tahun 1945 alinea keempat meliputi...",
+                o: ["A. Melindungi segenap bangsa, memajukan kesejahteraan umum, dan mencerdaskan kehidupan bangsa", "B. Menguasai seluruh wilayah perdagangan di kawasan Asia Tenggara", "C. Membangun kekuatan militer terbesar untuk menaklukkan negara lain", "D. Menghapuskan seluruh perbedaan suku dan bahasa daerah di Nusantara", "E. Menjadikan Indonesia sebagai negara dengan sistem pemerintahan kerajaan"],
+                a: 0,
+                p: "Alinea ke-4 Pembukaan UUD 1945 memuat empat tujuan utama didirikannya negara Indonesia."
             },
 
-            // ==================== B. PENERAPAN SILA PANCASILA DI SEKOLAH ====================
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Wujud penerapan Sila Pertama di lingkungan sekolah tercermin dari...", 
-                o: [
-                    "A. Menghormati teman yang sedang menjalankan ibadah", 
-                    "B. Membagi tugas piket kelas secara adil dan merata", 
-                    "C. Bekerja sama dalam kelompok tanpa membedakan suku", 
-                    "D. Mengikuti kegiatan rapat OSIS secara disiplin", 
-                    "E. Melerai teman yang sedang terlibat perselisihan"
-                ], 
-                a: 0, 
-                p: "Sila 1 berkaitan dengan sikap toleransi dan penghormatan terhadap kegiatan keagamaan." 
+            // Bagian 2: Pancasila sebagai Ideologi & Tantangan Era Digital (Soal 13 - 22)
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Fungsi utama Pancasila sebagai ideologi negara bagi bangsa Indonesia adalah sebagai...",
+                o: ["A. Pedoman, pegangan, dan arah cita-cita dalam mencapai tujuan nasional", "B. Alat kekuasaan pemerintah untuk membungkam kritik dari masyarakat", "C. Dokumen sejarah kuno yang hanya disimpan di dalam museum nasional", "D. Aturan teknis pelaksanaan perdagangan ekspor dan impor barang", "E. Pedoman sementara yang dapat diganti setiap pergantian presiden"],
+                a: 0,
+                p: "Sebagai ideologi, Pancasila menjadi penuntun arah dan tujuan pembangunan nasional."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Sikap yang sesuai dengan Nilai Kemanusiaan (Sila Ke-2) di sekolah adalah...", 
-                o: [
-                    "A. Menolak segala bentuk aksi perundungan atau bullying", 
-                    "B. Enggan bekerja sama dengan teman dari luar daerah", 
-                    "C. Memaksa teman sekelas menyetujui pendapat pribadi", 
-                    "D. Mengabaikan teman yang kesulitan memahami materi", 
-                    "E. Mengutamakan kelompok sendiri di atas kepentingan kelas"
-                ], 
-                a: 0, 
-                p: "Nilai Kemanusiaan menekankan persamaan harkat dan perlindungan dari aksi perundungan." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Pancasila disebut sebagai ideologi terbuka karena nilai-nilainya bersifat...",
+                o: ["A. Dinamis dan mampu menyesuaikan perkembangan zaman tanpa mengubah nilai dasarnya", "B. Bebas diubah dan diganti seluruh sila dasarnya sesuai keinginan kelompok", "C. Kaku, tertutup, dan menolak segala bentuk kemajuan ilmu pengetahuan", "D. Mengadopsi sepenuhnya paham liberalisme dan komunisme dari luar negeri", "E. Hanya berlaku bagi kalangan pejabat pemerintahan pusat saja"],
+                a: 0,
+                p: "Ideologi terbuka mempertahankan nilai dasar namun luwes dalam pengembangan nilai instrumental dan praksisnya."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Tindakan yang mencerminkan Sila Ketiga (Persatuan) di sekolah adalah...", 
-                o: [
-                    "A. Bekerja sama kelompok tanpa membedakan latar belakang", 
-                    "B. Berdoa bersama sebelum kegiatan pembelajaran dimulai", 
-                    "C. Mengadakan pemungutan suara pemilihan ketua kelas", 
-                    "D. Memberikan bantuan sosial bagi masyarakat sekitar", 
-                    "E. Menuntut kesamaan pembagian nilai tugas kelompok"
-                ], 
-                a: 0, 
-                p: "Sila ke-3 tercermin dari sikap menjaga kerukunan tanpa membeda-bedakan latar belakang." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Sikap selektif yang tepat terhadap masuknya budaya asing di era globalisasi berdasarkan nilai Pancasila adalah...",
+                o: ["A. Menerima unsur budaya asing yang positif dan menyaring yang bertentangan dengan kepribadian bangsa", "B. Menolak mentah-mentah seluruh kemajuan teknologi dan ilmu pengetahuan dari luar negeri", "C. Meniru seluruh gaya hidup dan tren budaya barat tanpa mempertimbangkan norma agama", "D. Meninggalkan kebudayaan tradisional daerah karena dianggap sudah ketinggalan zaman", "E. Menganggap budaya asing selalu lebih unggul dibandingkan budaya lokal Nusantara"],
+                a: 0,
+                p: "Sikap selektif berarti mengambil manfaat positif IPTEK/budaya luar sambil menolak dampak negatifnya."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Keterkaitan semboyan Bhinneka Tunggal Ika dengan Sila Ketiga adalah...", 
-                o: [
-                    "A. Menjadi perekat keberagaman demi terciptanya persatuan", 
-                    "B. Mewajibkan penghapusan seluruh kebudayaan daerah", 
-                    "C. Menjadikan satu budaya lokal sebagai budaya tunggal", 
-                    "D. Membatasi interaksi antar suku bangsa di Indonesia", 
-                    "E. Menyeragamkan sistem kepercayaan seluruh rakyat"
-                ], 
-                a: 0, 
-                p: "Bhinneka Tunggal Ika mengikat keberagaman agar tetap bersatu dalam Persatuan Indonesia." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Tantangan utama pengamalan Pancasila di era digital pada media sosial saat ini berupa...",
+                o: ["A. Maraknya penyebaran berita bohong (hoaks), ujaran kebencian, dan intoleransi", "B. Kemudahan masyarakat dalam mengakses layanan pendidikan dan literasi digital", "C. Meningkatnya peluang usaha mikro kecil menengah melalui pemasaran daring", "D. Cepatnya penyebaran informasi bantuan kemanusiaan bagi korban bencana", "E. Terbukanya ruang diskusi ilmiah antar pelajar dari berbagai provinsi"],
+                a: 0,
+                p: "Hoaks, ujaran kebencian, dan intoleransi digital berpotensi memecah belah persatuan bangsa."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Menjaga kebersihan dan ketertiban lingkungan sekolah bersama teman merupakan bentuk pengamalan...", 
-                o: [
-                    "A. Sila Ketiga dan Sila Kelima Pancasila", 
-                    "B. Sila Pertama Pancasila secara penuh", 
-                    "C. Sila Kedua Pancasila secara murni", 
-                    "D. Sila Keempat Pancasila secara langsung", 
-                    "E. Aturan keagamaan sekolah saja"
-                ], 
-                a: 0, 
-                p: "Gotong royong mewujudkan persatuan dan keadilan lingkungan sekolah yang bersih untuk semua." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Langkah bijak yang mencerminkan nilai Pancasila ketika menerima informasi viral yang belum jelas kebenarannya di media sosial adalah...",
+                o: ["A. Memeriksa kebenaran sumber berita (saring sebelum sharing) agar tidak menyebarkan hoaks", "B. Langsung membagikan berita tersebut ke seluruh grup percakapan keluarga", "C. Menuliskan komentar kasar yang menyerang pihak tertentu di dalam berita", "D. Memercayai sepenuhnya judul berita yang bersifat provokatif tanpa membaca isinya", "E. Membuat opini tambahan yang memperkeruh suasana perdebatan di kolom komentar"],
+                a: 0,
+                p: "Budaya literasi digital dengan memverifikasi fakta mencegah penyebaran fitnah dan hoaks."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Mengakui persamaan hak dan kewajiban sesama siswa di sekolah sesuai dengan nilai...", 
-                o: [
-                    "A. Sila Kedua Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Ketiga Pancasila", 
-                    "D. Sila Keempat Pancasila", 
-                    "E. Sila Kelima Pancasila"
-                ], 
-                a: 0, 
-                p: "Persamaan derajat, hak, dan kewajiban adalah inti dari Sila Kemanusiaan yang Adil dan Beradab." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Ancaman paham radikalisme dan ekstremisme terhadap ideologi Pancasila dapat dicegah di lingkungan sekolah dengan cara...",
+                o: ["A. Menanamkan pendidikan karakter, wawasan kebangsaan, dan moderasi beragama", "B. Membatasi siswa untuk bergaul dengan teman yang berbeda latar belakang suku", "C. Menghapuskan kegiatan ekstrakurikuler kepramukaan dan upacara bendera", "D. Membiarkan siswa mengakses situs-situs terlarang tanpa pengawasan guru", "E. Mengajarkan sikap fanatisme sempit terhadap kelompok sendiri"],
+                a: 0,
+                p: "Pendidikan karakter dan wawasan kebangsaan memperkuat ketahanan ideologi generasi muda."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Siswa yang tidak membedakan pertemanan berdasarkan status ekonomi orang tua mengamalkan nilai...", 
-                o: [
-                    "A. Sila Kedua Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Keempat Pancasila", 
-                    "D. Aturan khusus sekolah", 
-                    "E. Tata tertib pramuka"
-                ], 
-                a: 0, 
-                p: "Menghargai sesama tanpa membedakan kedudukan sosial adalah pengamalan Sila Ke-2." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Gaya hidup individualisme dan konsumerisme yang berlebihan akibat arus globalisasi bertentangan dengan nilai Pancasila terutama sila...",
+                o: ["A. Sila ketiga dan sila kelima Pancasila", "B. Sila pertama Pancasila saja", "C. Sila kedua Pancasila saja", "D. Seluruh aturan lalu lintas jalan raya", "E. Peraturan perpajakan daerah"],
+                a: 0,
+                p: "Individualisme merusak persatuan (sila ke-3) dan konsumerisme bertentangan dengan hidup hemat/keadilan sosial (sila ke-5)."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Mengikuti upacara bendera setiap hari Senin dengan tertib dan khidmat merupakan wujud...", 
-                o: [
-                    "A. Cinta tanah air dan rasa nasionalisme sesuai Sila Ketiga", 
-                    "B. Kewajiban formal tanpa memiliki makna kebangsaan", 
-                    "C. Pelaksanaan ibadah bersama di lingkungan sekolah", 
-                    "D. Pengamalan sila pertama dan sila keempat sekaligus", 
-                    "E. Kegiatan olahraga pagi untuk menjaga kesehatan"
-                ], 
-                a: 0, 
-                p: "Upacara bendera menanamkan rasa cinta tanah air dan persatuan nasional." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Dimensi idealisme dalam Pancasila sebagai ideologi terbuka mengandung arti bahwa...",
+                o: ["A. Nilai-nilai dasar Pancasila mengandung cita-cita luhur dan harapan masa depan yang baik", "B. Pancasila dapat langsung diterapkan secara teknis tanpa memerlukan undang-undang", "C. Ideologi Pancasila berasal dari pemikiran filsuf negara-negara Eropa Barat", "D. Nilai Pancasila selalu berubah mengikuti selera pasar ekonomi internasional", "E. Pancasila hanya berisi aturan hukum pidana bagi pelanggar ketertiban umum"],
+                a: 0,
+                p: "Dimensi idealisme menekankan bahwa nilai dasar Pancasila memberikan harapan dan cita-cita luhur."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Memberikan kesempatan kepada teman untuk beribadah saat belajar kelompok adalah bentuk...", 
-                o: [
-                    "A. Toleransi antarumat beragama sesuai Sila Pertama", 
-                    "B. Pelanggaran disiplin waktu dalam belajar kelompok", 
-                    "C. Bentuk paksaan dalam menjalankan perintah agama", 
-                    "D. Pengamalan sila kelima tentang pembagian waktu", 
-                    "E. Sikap apatis terhadap aturan pembelajaran kelas"
-                ], 
-                a: 0, 
-                p: "Memberi kesempatan beribadah mencerminkan penghormatan atas kebebasan beragama." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Dimensi fleksibilitas (pengembangan) pada ideologi Pancasila menunjukkan bahwa Pancasila...",
+                o: ["A. Mampu merangsang pemikiran baru yang relevan dengan perkembangan zaman", "B. Dapat diubah dasar negaranya melalui referendum setiap lima tahun sekali", "C. Bersifat mutlak kaku sehingga tidak boleh ditafsirkan oleh generasi penerus", "D. Hanya relevan digunakan pada masa perjuangan kemerdekaan tahun 1945", "E. Mengikuti sepenuhnya sistem pemerintahan negara-negara adidaya"],
+                a: 0,
+                p: "Dimensi fleksibilitas memungkinkan ideologi tetap aktual menjawab tantangan zaman."
             },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Menghormati guru dan menghargai petugas kebersihan di sekolah merupakan contoh penerapan...", 
-                o: [
-                    "A. Sila Kedua Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Keempat Pancasila", 
-                    "D. Sila Kelima Pancasila saja", 
-                    "E. Peraturan tata tertib ujian"
-                ], 
-                a: 0, 
-                p: "Saling menghargai harkat dan martabat manusia adalah cerminan Sila Ke-2." 
-            },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Bangga menggunakan batik atau produk buatan dalam negeri saat acara sekolah mencerminkan...", 
-                o: [
-                    "A. Sikap cinta produk dalam negeri sesuai Sila Ketiga", 
-                    "B. Kewajiban berbusana tanpa makna nasionalisme", 
-                    "C. Pengamalan nilai keadilan sosial bagi pengusaha", 
-                    "D. Penerapan nilai ketuhanan dalam berbusana", 
-                    "E. Bentuk persaingan gaya hidup di sekolah"
-                ], 
-                a: 0, 
-                p: "Mencintai dan menggunakan produk dalam negeri adalah bukti rasa cinta tanah air." 
-            },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Menolong teman yang jatuh saat bermain di lapangan sekolah tanpa memandang latar belakang adalah wujud...", 
-                o: [
-                    "A. Sila Kedua Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Keempat Pancasila", 
-                    "D. Sila Kelima Pancasila", 
-                    "E. Aturan kelompok bermain"
-                ], 
-                a: 0, 
-                p: "Sikap gemar melakukan kegiatan kemanusiaan merupakan penjiwaan Sila Ke-2." 
-            },
-            { 
-                kategori: "B. Penerapan di Sekolah", 
-                q: "Menjaga kerukunan di kelas saat ada perbedaan pendapat mengenai tugas kelompok merupakan pengamalan...", 
-                o: [
-                    "A. Sila Ketiga Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Kelima Pancasila saja", 
-                    "D. Doktrin organisasi eksternal", 
-                    "E. Prinsip persaingan individual"
-                ], 
-                a: 0, 
-                p: "Menjaga kerukunan dan keutuhan kelompok adalah pengamalan Sila Ke-3." 
+            {
+                kategori: "2. Pancasila sebagai Ideologi",
+                q: "Wujud bela negara di era digital yang dapat dilakukan oleh seorang pelajar sesuai nilai ideologi Pancasila adalah...",
+                o: ["A. Membuat konten kreatif edukatif yang mempromosikan budaya dan persatuan Indonesia", "B. Melakukan peretasan terhadap situs web resmi milik instansi pemerintah", "C. Menyebarkan data pribadi orang lain di media sosial tanpa izin pemiliknya", "D. Menggunakan akun anonim untuk merundung pengguna internet lainnya", "E. Membeli produk bajakan dari luar negeri secara terus-menerus"],
+                a: 0,
+                p: "Memanfaatkan ruang digital untuk karya positif dan menjaga nama baik bangsa adalah bentuk bela negara."
             },
 
-            // ==================== C. DEMOKRASI, MUSYAWARAH, & KEADILAN ====================
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Kesempatan menyampaikan pendapat saat diskusi kelas merupakan perwujudan...", 
-                o: [
-                    "A. Pengamalan nilai Sila Keempat Pancasila", 
-                    "B. Pengamalan nilai Sila Pertama Pancasila", 
-                    "C. Pengamalan nilai Sila Kedua Pancasila", 
-                    "D. Pengamalan nilai Sila Ketiga Pancasila", 
-                    "E. Pengamalan nilai Sila Kelima Pancasila"
-                ], 
-                a: 0, 
-                p: "Sila Ke-4 menaungi kebebasan berpendapat secara bertanggung jawab melalui musyawarah." 
+            // Bagian 3: Konsep, Prinsip & Pelaksanaan Demokrasi Pancasila (Soal 23 - 37)
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Secara etimologis, kata demokrasi berasal dari bahasa Yunani 'demos' dan 'kratos' yang memiliki arti...",
+                o: ["A. Pemerintahan yang kekuasaannya berada di tangan rakyat", "B. Pemerintahan yang dipimpin oleh satu orang raja mutlak", "C. Kekuasaan negara yang dipegang sepenuhnya oleh kaum bangsawan", "D. Sistem pemerintahan yang diatur oleh kekuatan militer penuh", "E. Kekuasaan tertinggi yang berada di tangan lembaga peradilan"],
+                a: 0,
+                p: "Demos berarti rakyat dan kratos berarti kekuasaan/pemerintahan (dari rakyat, oleh rakyat, untuk rakyat)."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Contoh penerapan Sila Keempat dalam organisasi sekolah adalah...", 
-                o: [
-                    "A. Mengambil keputusan program kerja melalui musyawarah", 
-                    "B. Menetapkan aturan organisasi secara sepihak oleh ketua", 
-                    "C. Membagi anggaran kegiatan tanpa perencanaan matang", 
-                    "D. Mewajibkan anggota menganut satu agama tertentu", 
-                    "E. Membatasi keanggotaan hanya untuk kelas tertentu"
-                ], 
-                a: 0, 
-                p: "Sila Ke-4 menekankan musyawarah untuk mencapai mufakat dalam pengambilan keputusan." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Landasan konstitusional pelaksanaan sistem demokrasi di Negara Kesatuan Republik Indonesia adalah...",
+                o: ["A. Pancasila dan UUD Negara Republik Indonesia Tahun 1945", "B. Ketetapan Majelis Permusyawaratan Rakyat Sementara", "C. Peraturan Pemerintah Pengganti Undang-Undang", "D. Keputusan Presiden dan Peraturan Menteri Dalam Negeri", "E. Konvensi ketatanegaraan tidak tertulis dari luar negeri"],
+                a: 0,
+                p: "Pancasila merupakan landasan idiil dan UUD NRI Tahun 1945 adalah landasan konstitusionalnya."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Prinsip utama yang wajib dipegang dalam pelaksanaan musyawarah adalah...", 
-                o: [
-                    "A. Mengutamakan kepentingan umum di atas kepentingan pribadi", 
-                    "B. Memaksa anggota lain untuk menerima usulan pribadi", 
-                    "C. Mengabaikan masukan dari kelompok anggota minoritas", 
-                    "D. Mengambil keputusan sebelum seluruh peserta bicara", 
-                    "E. Menggunakan tekanan agar usulan cepat disetujui"
-                ], 
-                a: 0, 
-                p: "Musyawarah dilandasi akal sehat dan mengutamakan kepentingan bersama." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Arti dari Demokrasi Pancasila adalah paham demokrasi yang bersumber pada...",
+                o: ["A. Kepribadian dan falsafah hidup bangsa Indonesia yang digali dari nilai-nilai Pancasila", "B. Kebebasan individu mutlak tanpa batas seperti paham demokrasi liberal Barat", "C. Pemusatan seluruh kekuasaan negara pada satu partai politik tunggal", "D. Sistem pemerintahan teokrasi berdasarkan hukum agama tertentu saja", "E. Kekuasaan absolut kepala negara yang tidak dapat diganggu gugat"],
+                a: 0,
+                p: "Demokrasi Pancasila berlandaskan nilai ketuhanan, kemanusiaan, persatuan, kerakyatan, dan keadilan."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Sikap yang benar setelah keputusan musyawarah ditetapkan adalah...", 
-                o: [
-                    "A. Menerima dan melaksanakan hasil keputusan dengan baik", 
-                    "B. Menolak keputusan karena usulan pribadi tidak dipilih", 
-                    "C. Menerima hasil rapat namun enggan melaksanakannya", 
-                    "D. Menyalahkan pemimpin atas keputusan yang dibuat", 
-                    "E. Mengadakan musyawarah baru tanpa izin pengurus"
-                ], 
-                a: 0, 
-                p: "Hasil mufakat wajib dijunjung tinggi dan dilaksanakan dengan rasa tanggung jawab." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Prinsip utama pengambilan keputusan dalam Demokrasi Pancasila adalah...",
+                o: ["A. Musyawarah untuk mencapai mufakat dengan menghormati hak setiap warga negara", "B. Mengutamakan suara kelompok mayoritas tanpa peduli aspirasi minoritas", "C. Keputusan diambil secara sepihak oleh pimpinan rapat tanpa diskusi", "D. Selalu menggunakan pemungutan suara terbanyak (voting) sejak awal rapat", "E. Menyerahkan seluruh keputusan kepada pihak luar yang tidak berkepentingan"],
+                a: 0,
+                p: "Musyawarah mufakat dilandasi akal sehat dan hati nurani yang luhur merupakan ciri utama Demokrasi Pancasila."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Apabila terjadi perbedaan pendapat saat diskusi, sikap kita adalah...", 
-                o: [
-                    "A. Menghargai dan mendengarkan pendapat orang lain", 
-                    "B. Menyela pembicaraan teman yang berbeda pendapat", 
-                    "C. Keluar dari ruang diskusi karena tidak sependapat", 
-                    "D. Membentak peserta lain agar pendapat kita diterima", 
-                    "E. Menjauhi teman yang memiliki pandangan berbeda"
-                ], 
-                a: 0, 
-                p: "Saling menghargai perbedaan pendapat adalah bentuk kedewasaan berdemokrasi." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Apabila dalam proses musyawarah mufakat tidak kunjung tercapai kata sepakat meskipun sudah diupayakan secara maksimal, maka langkah pengambilan keputusan berikutnya adalah...",
+                o: ["A. Melakukan pemungutan suara terbanyak (voting) secara demokratis dan jujur", "B. Membubarkan forum musyawarah tanpa menghasilkan keputusan apa pun", "C. Memaksakan kehendak ketua rapat sebagai keputusan sah organisasi", "D. Melakukan tindakan kekerasan agar pihak lawan mau menyetujui usulan", "E. Menunda keputusan hingga waktu yang tidak ditentukan selamanya"],
+                a: 0,
+                p: "Voting merupakan jalan terakhir yang sah apabila musyawarah mufakat tidak dapat dicapai."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Bentuk keadilan sosial (Sila Ke-5) di lingkungan sekolah adalah...", 
-                o: [
-                    "A. Guru memberi nilai objektif dan piket dibagi seimbang", 
-                    "B. Memberikan keistimewaan bagi siswa yang mampu", 
-                    "C. Menyediakan fasilitas berbeda berdasarkan prestasi", 
-                    "D. Memberi sanksi hanya kepada siswa kelas tertentu", 
-                    "E. Membiarkan siswa tertentu tidak mengerjakan tugas"
-                ], 
-                a: 0, 
-                p: "Keadilan di sekolah diwujudkan lewat kesetaraan hak dan keseimbangan kewajiban." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Tujuan utama pelaksanaan Demokrasi Pancasila yang sesuai dengan konstitusi dan nilai luhur bangsa adalah...",
+                o: ["A. Mewujudkan kehidupan masyarakat yang adil, makmur, bertanggung jawab, dan menghormati hak rakyat", "B. Memberikan kebebasan seluas-luasnya bagi warga negara untuk melanggar hukum", "C. Menciptakan persaingan kekuasaan yang tidak sehat antar golongan politik", "D. Memperkaya kelompok elite politik yang duduk di kursi pemerintahan", "E. Menghilangkan peran serta masyarakat dalam mengawasi jalannya pemerintahan"],
+                a: 0,
+                p: "Demokrasi bertujuan menjamin hak rakyat dan mewujudkan keadilan sosial bagi seluruh rakyat."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Perilaku adil dalam pembagian tugas kelompok ditunjukkan dengan...", 
-                o: [
-                    "A. Membagi beban kerja secara seimbang antaranggota", 
-                    "B. Membebankan seluruh tugas kepada ketua kelompok", 
-                    "C. Memberi tugas tersulit pada teman yang dibenci", 
-                    "D. Membiarkan anggota tertentu tidak usah bekerja", 
-                    "E. Membagi tugas berdasarkan tingkat pertemanan"
-                ], 
-                a: 0, 
-                p: "Sikap adil berarti membagi porsi beban kerja secara seimbang dan proporsional." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Fungsi penting kelompok oposisi (penyeimbang) dalam sistem pemerintahan yang demokratis adalah untuk...",
+                o: ["A. Mengawasi jalannya pemerintahan agar tetap sesuai aturan konstitusi dan aspirasi rakyat", "B. Menggagalkan seluruh program pembangunan pemerintah meskipun bermanfaat bagi rakyat", "C. Melakukan tindakan makar untuk menggulingkan pemerintahan yang sah secara ilegal", "D. Menyebarkan fitnah agar masyarakat tidak percaya kepada lembaga negara", "E. Mengambil alih kekuasaan eksekutif tanpa melalui proses pemilihan umum"],
+                a: 0,
+                p: "Oposisi berfungsi melakukan kontrol (check and balances) dan kritik konstruktif terhadap pemerintah."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Hubungan Sila Kelima dengan kehidupan bermasyarakat adalah...", 
-                o: [
-                    "A. Terwujudnya keadilan dan keseimbangan hak kewajiban", 
-                    "B. Pemberian prioritas fasilitas bagi kelompok penguasa", 
-                    "C. Penguasaan seluruh fasilitas umum oleh pihak swasta", 
-                    "D. Pembagian pendapatan yang seragam tanpa kerja keras", 
-                    "E. Pembebasan kewajiban sosial bagi sebagian warga"
-                ], 
-                a: 0, 
-                p: "Sila ke-5 bertujuan menciptakan kesejahteraan sosial yang merata bagi seluruh warga." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Contoh penerapan budaya demokrasi di lingkungan sekolah yang dapat dilakukan oleh peserta didik adalah...",
+                o: ["A. Mengikuti pemilihan ketua OSIS secara jujur dan menghargai siapa pun yang terpilih", "B. Membolos saat jam pelajaran berlangsung sebagai bentuk protes terhadap guru", "C. Memaksakan teman sekelas untuk memilih calon ketua kelas sesuai pilihan kita", "D. Merusak fasilitas sekolah apabila usulan kegiatan siswa tidak disetujui", "E. Tidak mau melaksanakan hasil keputusan rapat pengurus OSIS karena kalah suara"],
+                a: 0,
+                p: "Pemilihan ketua OSIS secara langsung dan sportif adalah latihan nyata demokrasi di sekolah."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Ciri utama Demokrasi Pancasila dalam mengambil keputusan adalah...", 
-                o: [
-                    "A. Mengutamakan mufakat lewat musyawarah kekeluargaan", 
-                    "B. Selalu ditentukan oleh suara terbanyak tanpa diskusi", 
-                    "C. Keputusan penuh ada di tangan pimpinan tertinggi", 
-                    "D. Mengharuskan voting dalam setiap pembahasan kecil", 
-                    "E. Mengabaikan pandangan dari pihak yang berseberangan"
-                ], 
-                a: 0, 
-                p: "Demokrasi Pancasila mengedepankan musyawarah mufakat atas dasar semangat kekeluargaan." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Alasan pentingnya membudayakan kehidupan yang demokratis dalam kehidupan bermasyarakat, berbangsa, dan bernegara adalah...",
+                o: ["A. Menjamin persamaan hak warga negara, mencegah kesewenang-wenangan, dan menyelesaikan konflik secara damai", "B. Membuat setiap warga negara bebas bertindak semaunya tanpa terikat aturan hukum", "C. Memudahkan kelompok tertentu untuk menguasai sumber daya ekonomi negara", "D. Menghilangkan kewajiban warga negara untuk membayar pajak kepada negara", "E. Menjadikan hukum hanya berlaku tajam kepada masyarakat kelas bawah saja"],
+                a: 0,
+                p: "Kehidupan demokratis menjamin partisipasi rakyat, perlindungan HAM, dan penyelesaian masalah secara damai."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Jika dalam musyawarah tidak tercapai mufakat setelah diskusi mendalam, langkah selanjutnya adalah...", 
-                o: [
-                    "A. Pemungutan suara atau voting secara jujur", 
-                    "B. Membatalkan seluruh rencana kegiatan organisasi", 
-                    "C. Ketua mengambil keputusan sendiri tanpa persetujuan", 
-                    "D. Mengeluarkan anggota yang berbeda pendapat", 
-                    "E. Menunda keputusan tanpa batas waktu yang jelas"
-                ], 
-                a: 0, 
-                p: "Pemungutan suara (voting) dilakukan sebagai opsi terakhir jika musyawarah mufakat tidak tercapai." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Tindakan berikut ini yang merupakan bentuk pelanggaran terhadap prinsip-prinsip demokrasi dalam kehidupan masyarakat adalah...",
+                o: ["A. Melakukan praktik politik uang (money politics) untuk membeli suara pemilih saat pemilu", "B. Menyampaikan aspirasi dan pendapat di muka umum secara tertib dan damai", "C. Menggunakan hak pilih di Tempat Pemungutan Suara (TPS) sesuai hati nurani", "D. Menghormati perbedaan pilihan politik antar anggota keluarga dan tetangga", "E. Mengikuti diskusi publik mengenai kebijakan pembangunan daerah setempat"],
+                a: 0,
+                p: "Politik uang mencederai kejujuran, keadilan, dan kemurnian kedaulatan rakyat dalam demokrasi."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Menjaga keseimbangan antara hak dan kewajiban merupakan perwujudan dari...", 
-                o: [
-                    "A. Sila Kelima Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Kedua Pancasila", 
-                    "D. Sila Ketiga Pancasila", 
-                    "E. Sila Keempat Pancasila"
-                ], 
-                a: 0, 
-                p: "Sila Kelima menuntut warga negara untuk menyeimbangkan pelaksanaan hak dan kewajiban." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Sikap bertanggung jawab dalam menggunakan hak kebebasan berpendapat di era demokrasi ditunjukkan dengan cara...",
+                o: ["A. Menyampaikan kritik secara santun, berbasis data, dan tidak melanggar hak orang lain", "B. Mengeluarkan kata-kata makian dan pencemaran nama baik di media sosial", "C. Melakukan unjuk rasa disertai perusakan fasilitas umum dan penutupan jalan tol", "D. Menyebarkan informasi rahasia negara kepada pihak asing secara sengaja", "E. Memaksa aparat penegak hukum untuk membebaskan pelaku tindak pidana"],
+                a: 0,
+                p: "Kebebasan berpendapat harus disertai tanggung jawab moral, hukum, dan penghormatan hak orang lain."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Sikap suka menghargai hasil karya orang lain merupakan nilai yang terkandung dalam...", 
-                o: [
-                    "A. Sila Kelima Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Kedua Pancasila", 
-                    "D. Sila Ketiga Pancasila", 
-                    "E. Sila Keempat Pancasila"
-                ], 
-                a: 0, 
-                p: "Menghargai hasil karya orang lain yang bermanfaat bagi kemajuan bersama adalah butir Sila Ke-5." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Dalam sistem negara hukum yang demokratis, supremasi hukum mengandung pengertian bahwa...",
+                o: ["A. Hukum memiliki kedudukan tertinggi di atas segala kekuasaan dan berlaku adil bagi semua warga", "B. Penguasa negara memiliki kekebalan hukum sehingga tidak dapat diadili", "C. Hukum dapat dibeli dan diatur sesuai keinginan pihak yang memiliki jabatan tinggi", "D. Keputusan aparat keamanan lebih tinggi kedudukannya daripada undang-undang", "E. Warga negara boleh mengabaikan putusan pengadilan apabila merasa tidak puas"],
+                a: 0,
+                p: "Supremasi hukum berarti hukum menjadi panglima tertinggi dan semua warga setara di hadapan hukum."
             },
-            { 
-                kategori: "C. Keadilan Sosial", 
-                q: "Tidak bersikap boros dan tidak bergaya hidup mewah di sekolah mencerminkan pengamalan...", 
-                o: [
-                    "A. Sila Kelima Pancasila", 
-                    "B. Sila Pertama Pancasila", 
-                    "C. Sila Kedua Pancasila", 
-                    "D. Sila Ketiga Pancasila", 
-                    "E. Sila Keempat Pancasila"
-                ], 
-                a: 0, 
-                p: "Hemat dan tidak bergaya hidup mewah adalah bentuk keadilan sosial dalam kehidupan sehari-hari." 
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Salah satu indikator atau ciri utama suatu negara dapat dikategorikan sebagai negara demokrasi adalah...",
+                o: ["A. Diselenggarakannya pemilihan umum yang bebas, jujur, dan adil secara berkala", "B. Kekuasaan kepala negara diwariskan secara turun-temurun tanpa batas waktu", "C. Hanya ada satu partai politik yang diperbolehkan berdiri di negara tersebut", "D. Kebebasan pers dan media massa dibungkam sepenuhnya oleh pemerintah", "E. Lembaga peradilan berada di bawah kendali penuh kekuasaan presiden"],
+                a: 0,
+                p: "Pemilu berkala yang luber jurdil merupakan pilar utama sirkulasi kekuasaan dalam negara demokrasi."
+            },
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Pilar demokrasi yang dikenal dengan konsep 'Trias Politica' membagi kekuasaan negara menjadi tiga cabang, yaitu...",
+                o: ["A. Kekuasaan legislatif, eksekutif, dan yudikatif", "B. Kekuasaan moneter, eksaminatif, dan konsultatif", "C. Kekuasaan pusat, provinsi, dan kabupaten/kota", "D. Kekuasaan militer, kepolisian, dan kejaksaan", "E. Kekuasaan politik, ekonomi, dan kebudayaan"],
+                a: 0,
+                p: "Trias Politica memisahkan kekuasaan pembuat UU (legislatif), pelaksana UU (eksekutif), dan pengadil (yudikatif)."
+            },
+            {
+                kategori: "3. Demokrasi Pancasila",
+                q: "Perwujudan nilai keadilan sosial dalam Demokrasi Pancasila di bidang ekonomi tercermin pada...",
+                o: ["A. Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan", "B. Monopoli seluruh cabang produksi penting oleh perusahaan swasta asing", "C. Kebebasan pasar mutlak tanpa campur tangan perlindungan dari pemerintah", "D. Penguasaan sumber daya alam hanya untuk kepentingan golongan elite tertentu", "E. Penghapusan koperasi dan badan usaha milik negara secara menyeluruh"],
+                a: 0,
+                p: "Sesuai Pasal 33 UUD 1945, demokrasi ekonomi Indonesia berasaskan kekeluargaan dan kemakmuran rakyat."
             },
 
-            // ==================== D. ERA DIGITAL & GLOBALISASI ====================
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Bentuk penerapan nilai Pancasila dalam bermedia sosial adalah...", 
-                o: [
-                    "A. Berbahasa santun, tidak menyebar hoaks dan bullying", 
-                    "B. Membagikan berita viral tanpa memeriksa kebenaran", 
-                    "C. Menghina karya orang lain secara bebas di komentar", 
-                    "D. Membuat konten provokatif demi meraih popularitas", 
-                    "E. Menggunakan akun palsu untuk menyerang akun lain"
-                ], 
-                a: 0, 
-                p: "Penerapan Pancasila di dunia digital menuntut etika, kesantunan, dan kecermatan informasi." 
+            // Bagian 4: Kedaulatan Rakyat, Pemilu & Sejarah Demokrasi Indonesia (Soal 38 - 50)
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Bunyi dan makna dari Pasal 1 ayat (2) UUD NRI Tahun 1945 setelah amandemen adalah...",
+                o: ["A. Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar", "B. Kedaulatan berada di tangan rakyat dan dilakukan sepenuhnya oleh Majelis Permusyawaratan Rakyat", "C. Negara Indonesia adalah negara kesatuan yang berbentuk republik dan berdaulat penuh", "D. Presiden memegang kekuasaan pemerintahan tertinggi menurut Undang-Undang Dasar", "E. Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan"],
+                a: 0,
+                p: "Pasal 1 ayat (2) menegaskan kedaulatan rakyat dijalankan berdasar ketentuan UUD NRI Tahun 1945."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Tindakan yang paling tepat sebelum membagikan informasi di medsos adalah...", 
-                o: [
-                    "A. Memeriksa kebenaran dan kejelasan sumber informasi", 
-                    "B. Membagikan langsung ke grup agar menjadi yang pertama", 
-                    "C. Mengubah judul berita agar terkesan lebih menarik", 
-                    "D. Menambahkan prasangka pribadi pada postingan", 
-                    "E. Meneruskan berita tanpa membaca isinya secara utuh"
-                ], 
-                a: 0, 
-                p: "Prinsip saring sebelum sharing wajib diterapkan untuk mencegah penyebaran berita hoaks." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Tujuan utama penyelenggaraan Pemilihan Umum (Pemilu) di Indonesia sebagai perwujudan kedaulatan rakyat adalah...",
+                o: ["A. Sarana bagi rakyat untuk memilih wakil-wakilnya di parlemen serta memilih pemimpin negara secara langsung", "B. Menghabiskan anggaran pendapatan dan belanja negara setiap lima tahun sekali", "C. Menciptakan perpecahan antar pendukung pasangan calon di berbagai daerah", "D. Membatasi hak warga negara untuk berpartisipasi dalam kegiatan politik nasional", "E. Mengukuhkan kekuasaan satu golongan agar menjabat seumur hidup tanpa batas"],
+                a: 0,
+                p: "Pemilu adalah mekanisme konstitusional rakyat dalam menentukan wakil rakyat dan pemimpin pemerintahan."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Berikut yang merupakan contoh tindakan sesuai nilai Pancasila adalah...", 
-                o: [
-                    "A. Bergotong royong membantu korban bencana alam", 
-                    "B. Melakukan perundungan secara daring kepada teman", 
-                    "C. Menyebarkan ajaran yang memicu konflik antarwarga", 
-                    "D. Membeda-bedakan perlakuan berdasarkan status sosial", 
-                    "E. Mementingkan diri sendiri dan merusak fasilitas umum"
-                ], 
-                a: 0, 
-                p: "Gotong royong membantu sesama merupakan cerminan nilai luhur Pancasila." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Asas pelaksanaan Pemilihan Umum di Indonesia dikenal dengan singkatan LUBER JURDIL, yang merupakan kepanjangan dari...",
+                o: ["A. Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil", "B. Lugas, Utama, Benar, Rapi, Jelas, dan Aman", "C. Lancar, Umum, Bersama, Resmi, Jujur, dan Damai", "D. Langsung, Untuk, Bangsa, Rakyat, Jaya, dan Adil", "E. Luhur, Utama, Bebas, Rahasia, Jelas, dan Lugas"],
+                a: 0,
+                p: "Asas Pemilu sesuai Pasal 22E UUD NRI 1945 adalah Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Salah satu tantangan penerapan Pancasila di era globalisasi adalah...", 
-                o: [
-                    "A. Maraknya sikap individualisme dan penyebaran hoaks", 
-                    "B. Meningkatnya kerja sama antarnegara di bidang sains", 
-                    "C. Kemudahan mendapatkan sumber belajar secara daring", 
-                    "D. Banyaknya pemuda yang menguasai bahasa asing", 
-                    "E. Perkembangan sarana transportasi modern di daerah"
-                ], 
-                a: 0, 
-                p: "Globalisasi membawa tantangan berupa pergeseran moral, sikap individualistis, dan disinformasi." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Makna asas 'Langsung' dalam pelaksanaan pemilihan umum di Indonesia adalah...",
+                o: ["A. Pemilih memberikan suaranya secara langsung tanpa perantara orang lain", "B. Hasil penghitungan suara langsung diumumkan pada detik itu juga", "C. Seluruh warga negara wajib langsung mendaftar menjadi calon anggota legislatif", "D. Kampanye pemilihan umum dilakukan secara langsung di lapangan terbuka saja", "E. Pelantikan presiden terpilih dilaksanakan langsung di tempat pemungutan suara"],
+                a: 0,
+                p: "Asas langsung berarti rakyat pemilih tidak boleh mewakilkan hak suaranya kepada pihak lain."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Sikap selektif terhadap masuknya budaya asing diwujudkan dengan...", 
-                o: [
-                    "A. Menyaring budaya asing yang sesuai dengan Pancasila", 
-                    "B. Menolak seluruh kemajuan teknologi dari luar negeri", 
-                    "C. Meniru semua gaya hidup asing agar tampak modern", 
-                    "D. Mengganti budaya lokal dengan budaya asing populer", 
-                    "E. Menutup diri dari pergaulan dan hubungan internasional"
-                ], 
-                a: 0, 
-                p: "Sikap selektif berarti menyaring kebudayaan luar yang membawa manfaat positif." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Makna asas 'Rahasia' dalam penyelenggaraan pemilihan umum menjamin bahwa...",
+                o: ["A. Pilihan pemilih di bilik suara dijamin tidak akan diketahui oleh pihak mana pun", "B. Jumlah perolehan suara masing-masing calon dirahasiakan dari masyarakat luas", "C. Identitas penyelenggara pemilu tidak boleh dipublikasikan kepada publik", "D. Lokasi Tempat Pemungutan Suara (TPS) disembunyikan dari pemilih", "E. Jadwal pelaksanaan hari pemungutan suara tidak diumumkan secara resmi"],
+                a: 0,
+                p: "Asas rahasia melindungi pemilih dari tekanan atau intimidasi karena pilihannya terjaga kerahasiaannya."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Fungsi Pancasila dalam menghadapi pengaruh globalisasi adalah...", 
-                o: [
-                    "A. Sebagai penyaring budaya asing agar jati diri terjaga", 
-                    "B. Sebagai penghambat masuknya kemajuan teknologi", 
-                    "C. Sebagai alasan mengisolasi diri dari negara tetangga", 
-                    "D. Sebagai penolak investasi asing dalam pembangunan", 
-                    "E. Sebagai pendorong adopsi gaya hidup bebas tanpa norma"
-                ], 
-                a: 0, 
-                p: "Pancasila berperan sebagai benteng dan filter budaya agar kepribadian bangsa tetap terjaga." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Penggunaan hak pilih oleh warga negara yang telah memenuhi syarat dalam pemilihan umum merupakan wujud dari...",
+                o: ["A. Partisipasi politik aktif warga negara dalam kehidupan berdemokrasi", "B. Kewajiban militer wajib bagi seluruh pemuda pemudi Indonesia", "C. Pelanggaran terhadap netralitas warga negara di lingkungan masyarakat", "D. Sikap apatis atau masa bodoh terhadap masa depan kepemimpinan bangsa", "E. Upaya menghambat proses pergantian kepemimpinan nasional secara sah"],
+                a: 0,
+                p: "Menggunakan hak pilih adalah bentuk partisipasi politik warga negara yang konstruktif."
             },
-            { 
-                kategori: "A. Kedudukan & Nilai", 
-                q: "Sikap yang menjiwai sila Ketuhanan dan Kemanusiaan sekaligus adalah...", 
-                o: [
-                    "A. Membantu sesama sebagai wujud rasa syukur pada Tuhan", 
-                    "B. Mengabaikan orang lain yang tertimpa musibah", 
-                    "C. Menuntut hak tanpa mau menjalankan kewajiban", 
-                    "D. Rajin beribadah tetapi bersikap kasar pada tetangga", 
-                    "E. Mengutamakan keuntungan kelompok dibanding hukum"
-                ], 
-                a: 0, 
-                p: "Sila 1 dan Sila 2 saling berkaitan dalam mengasihi sesama ciptaan Tuhan." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Lembaga negara yang bersifat nasional, tetap, dan mandiri yang bertugas menyelenggarakan pemilihan umum di Indonesia adalah...",
+                o: ["A. Komisi Pemilihan Umum (KPU)", "B. Mahkamah Konstitusi (MK)", "C. Dewan Perwakilan Rakyat (DPR)", "D. Komisi Pemberantasan Korupsi (KPK)", "E. Badan Pemeriksa Keuangan (BPK)"],
+                a: 0,
+                p: "KPU adalah lembaga penyelenggara pemilu yang diamanatkan oleh Pasal 22E ayat (5) UUD 1945."
             },
-            { 
-                kategori: "C. Demokrasi & Musyawarah", 
-                q: "Jika hasil musyawarah tidak sesuai harapan pribadi, kita harus...", 
-                o: [
-                    "A. Menghormati dan melaksanakannya dengan lapang dada", 
-                    "B. Mengkritik panitia secara kasar di media sosial", 
-                    "C. Menolak ikut serta dalam seluruh kegiatan sekolah", 
-                    "D. Memaksa pengurus melakukan pemungutan suara ulang", 
-                    "E. Memprovokasi teman untuk menolak hasil rapat"
-                ], 
-                a: 0, 
-                p: "Sikap lapang dada menerima keputusan bersama adalah bentuk kedewasaan Pancasilais." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Latar belakang dikeluarkannya Dekrit Presiden pada tanggal 5 Juli 1959 oleh Presiden Soekarno adalah...",
+                o: ["A. Kegagalan Badan Konstituante dalam menyusun Undang-Undang Dasar baru pengganti UUDS 1950", "B. Keberhasilan kabinet parlementer dalam mewujudkan stabilitas ekonomi nasional", "C. Permintaan dari negara-negara sekutu untuk membubarkan Negara Kesatuan Republik Indonesia", "D. Berakhirnya masa jabatan seluruh anggota Dewan Perwakilan Rakyat hasil Pemilu 1955", "E. Terjadinya krisis moneter global yang melanda kawasan Asia Tenggara pada tahun 1959"],
+                a: 0,
+                p: "Konstituante gagal menetapkan UUD baru sehingga menimbulkan krisis politik dan ancaman perpecahan."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Penggunaan internet yang sesuai dengan Sila Ketiga adalah...", 
-                o: [
-                    "A. Memanfaatkan medsos untuk mempererat persatuan", 
-                    "B. Menyebarkan ujaran kebencian antar suku di komentar", 
-                    "C. Mengunggah konten yang memecah belah masyarakat", 
-                    "D. Melakukan plagiarisme terhadap karya orang lain", 
-                    "E. Menggunakan internet hanya untuk bermain gim seharian"
-                ], 
-                a: 0, 
-                p: "Teknologi dimanfaatkan untuk mempererat persatuan dan kesatuan bangsa." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Salah satu isi pokok dari Dekrit Presiden 5 Juli 1959 yang menandai berakhirnya masa Demokrasi Liberal adalah...",
+                o: ["A. Pembubaran Konstituante dan berlakunya kembali UUD 1945 serta tidak berlakunya UUDS 1950", "B. Pembentukan negara serikat dengan sistem pemerintahan parlementer penuh", "C. Penetapan Undang-Undang Dasar Sementara Tahun 1950 sebagai hukum dasar tetap", "D. Penghapusan lembaga Majelis Permusyawaratan Rakyat dan Dewan Pertimbangan Agung", "E. Penyerahan seluruh kedaulatan negara kepada pemerintahan kerajaan Belanda"],
+                a: 0,
+                p: "Dekrit 5 Juli 1959 membubarkan Konstituante, memberlakukan kembali UUD 1945, dan membentuk MPRS serta DPAS."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Menolak ujaran kebencian (hate speech) di ruang digital merupakan cerminan pengamalan Pancasila, khususnya...", 
-                o: [
-                    "A. Sila Kedua dan Sila Ketiga Pancasila", 
-                    "B. Sila Pertama Pancasila saja", 
-                    "C. Peraturan internal platform digital", 
-                    "D. Kebiasaan pengguna internet asing", 
-                    "E. Sila Kelima Pancasila saja"
-                ], 
-                a: 0, 
-                p: "Menolak ujaran kebencian menjaga kemanusiaan yang beradab dan merawat persatuan." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Ciri utama pelaksanaan demokrasi pada masa Orde Lama (Demokrasi Terpimpin tahun 1959-1965) yang menyimpang dari UUD 1945 adalah...",
+                o: ["A. Pemusatan kekuasaan yang sangat besar di tangan presiden serta pengangkatan presiden seumur hidup", "B. Kebebasan pers dan partai politik yang berjalan sangat terbuka tanpa batas", "C. Pelaksanaan pemilihan umum secara rutin setiap lima tahun sekali dengan jujur", "D. Lembaga legislatif dan yudikatif memiliki kekuasaan jauh lebih tinggi dari presiden", "E. Diterapkannya otonomi daerah seluas-luasnya bagi seluruh provinsi di Indonesia"],
+                a: 0,
+                p: "Pada masa Demokrasi Terpimpin terjadi sentralisasi kekuasaan pada presiden yang menyimpang dari UUD 1945."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Pengadaan galang dana daring (crowdfunding) untuk korban bencana nasional mengamalkan nilai...", 
-                o: [
-                    "A. Sila Kedua dan Sila Kelima Pancasila", 
-                    "B. Sila Pertama Pancasila secara penuh", 
-                    "C. Sila Keempat Pancasila saja", 
-                    "D. Aturan transaksi perbankan", 
-                    "E. Kebijakan media sosial"
-                ], 
-                a: 0, 
-                p: "Aksi solidaritas kemanusiaan berbasis teknologi mencerminkan nilai kepedulian dan keadilan sosial." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Harapan besar bangsa Indonesia ketika memasuki era Reformasi pada tahun 1998 dalam bidang demokrasi adalah...",
+                o: ["A. Terwujudnya pemerintahan yang bersih dari KKN, penegakan supremasi hukum, dan kebebasan berdemokrasi", "B. Kembalinya sistem pemerintahan otoriter dengan pembatasan kebebasan berpendapat", "C. Penghapusan pemilihan presiden secara langsung oleh rakyat Indonesia", "D. Pemusatan kembali seluruh kewenangan daerah ke tangan pemerintah pusat", "E. Pembubaran seluruh partai politik peserta pemilihan umum di Indonesia"],
+                a: 0,
+                p: "Agenda reformasi menuntut pemberantasan KKN, amandemen UUD 1945, otonomi daerah, dan penegakan HAM."
             },
-            { 
-                kategori: "D. Era Digital & Global", 
-                q: "Sikap bijak pelajar Indonesia di era digital dalam menjaga keutuhan NKRI adalah...", 
-                o: [
-                    "A. Memanfaatkan teknologi untuk inovasi dan persatuan bangsa", 
-                    "B. Mengikuti tren konten negatif agar tetap populer", 
-                    "C. Menyebarkan rumor yang belum pasti kebenarannya", 
-                    "D. Mengisolasi diri dari perkembangan teknologi terkini", 
-                    "E. Mengutamakan kepentingan pribadi di atas kepentingan bersama"
-                ], 
-                a: 0, 
-                p: "Pelajar Pancasila menggunakan kemajuan teknologi untuk memperkuat keutuhan dan kemajuan bangsa." 
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Perubahan mendasar dalam sistem ketatanegaraan Indonesia setelah amandemen UUD NRI Tahun 1945 di era Reformasi adalah...",
+                o: ["A. Presiden dan Wakil Presiden dipilih secara langsung oleh rakyat melalui pemilihan umum", "B. Presiden dan Wakil Presiden dipilih dan diangkat sepenuhnya oleh MPR", "C. Masa jabatan presiden tidak dibatasi selama masih mendapat dukungan parlemen", "D. Dewan Perwakilan Rakyat tidak lagi memiliki fungsi pengawasan terhadap pemerintah", "E. Mahkamah Konstitusi dibubarkan karena dianggap tidak sesuai dengan sistem demokrasi"],
+                a: 0,
+                p: "Sejak Pemilu 2004, rakyat memilih Presiden dan Wakil Presiden secara langsung sesuai Pasal 6A UUD 1945."
+            },
+            {
+                kategori: "4. Kedaulatan Rakyat & Pemilu",
+                q: "Apabila terjadi perselisihan mengenai hasil pemilihan umum di Indonesia, lembaga negara yang berwenang memutus sengketa tersebut adalah...",
+                o: ["A. Mahkamah Konstitusi (MK)", "B. Mahkamah Agung (MA)", "C. Komisi Yudisial (KY)", "D. Komisi Pemilihan Umum (KPU)", "E. Badan Pengawas Pemilu (Bawaslu)"],
+                a: 0,
+                p: "Sesuai Pasal 24C UUD NRI 1945, Mahkamah Konstitusi berwenang memutus perselisihan tentang hasil pemilu."
             }
         ];
 
@@ -781,7 +481,7 @@
         let answersState = [];
         let tempSelectedIdx = null;
 
-        // TEMA GELAP / TERANG
+        // MANAJEMEN TEMA (DARK / LIGHT)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeToggleIcon = document.getElementById('themeToggleIcon');
         const themeToggleText = document.getElementById('themeToggleText');
@@ -812,7 +512,7 @@
             }
         }
 
-        // ENGINE FUNGSI PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -821,18 +521,13 @@
             return array;
         }
 
-        // FUNGSI PENGACAK PILIHAN JAWABAN (A, B, C, D, E) & PEMBARUAN KUNCI JAWABAN
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
         function randomizeQuestionOptions(question) {
             const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
             const correctText = rawOptions[question.a];
 
-            // Acak urutan teks pilihan
             const shuffledRaw = shuffleArray([...rawOptions]);
-            
-            // Pasang ulang label A., B., C., D., E.
             const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
-            
-            // Cari lokasi index kunci jawaban baru
             const newCorrectIndex = shuffledRaw.indexOf(correctText);
 
             return {
@@ -845,14 +540,12 @@
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
-            // 1. Acak urutan soal
             const shuffledSoal = shuffleArray([...bankSoal]);
             const selectedSoal = shuffledSoal.slice(0, maxCount);
             
-            // 2. Acak urutan opsi jawaban A-E secara dinamis
             quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
             
             currentIdx = 0;
@@ -872,8 +565,8 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Pendidikan Pancasila";
-            document.getElementById('questionText').textContent = activeQuestion.q;
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Pendidikan Pancasila SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
@@ -911,7 +604,7 @@
                 badge.textContent = String.fromCharCode(65 + optIdx);
 
                 const textSpan = document.createElement('span');
-                textSpan.textContent = optStr.substring(3);
+                textSpan.innerHTML = optStr.substring(3);
 
                 btn.appendChild(badge);
                 btn.appendChild(textSpan);

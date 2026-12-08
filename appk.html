@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis APPK - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis APPK (Microsoft Office) - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Modular Eksternal -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,20 +35,20 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: APPK</h2>
-                <p class="setup-subtitle">Atur jumlah soal yang ingin kamu kerjakan berdasarkan kisi-kisi Microsoft Word, Pengolahan Teks, Tata Letak & Daftar Isi Otomatis.</p>
+                <h2 class="setup-title">Simulasi Kuis: APPK (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi: Microsoft PowerPoint, Dasar Excel, Rumus Dasar (SUM/AVG/MAX/MIN), Rumus Perhitungan (COUNTIF dll), dan Penerapan Excel[span_2](start_span)[span_2](end_span).</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="10" min="1" max="50">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan pilihan jawaban diacak secara dinamis setiap kali kuis dimulai.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ A. Dasar & Shortcut Microsoft Word</div>
-                        <div>✓ B. Pengaturan Format Teks & Paragraf</div>
-                        <div>✓ C. Tata Letak Halaman & Sisipan Tabel/Objek</div>
-                        <div>✓ D. Pembuatan & Pembaruan Daftar Isi Otomatis, Referensi & Mail Merge</div>
+                        <div>✓ 1. Microsoft PowerPoint (Slide, Transition, Animation)</div>
+                        <div>✓ 2. Dasar Excel (Workbook, Worksheet, Cell, Range)</div>
+                        <div>✓ 3. Rumus Dasar (SUM, AVERAGE, MAX, MIN)</div>
+                        <div>✓ 4-5. Rumus Statistik & Penerapan Pengolahan Data</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -60,8 +60,8 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: APPK</span>
-                    <span id="progressText">Soal 1 dari 10</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: APPK (SAS Ganjil)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
@@ -83,7 +83,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Aplikasi Pengolahan Kata (APPK).</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Microsoft PowerPoint & Excel.</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -114,658 +114,367 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA APPK (50 SOAL SESUAI KISI-KISI) -->
+    <!-- BANK DATA 50 SOAL APPK (POWERPOINT & EXCEL) -->
     <script>
         const bankSoal = [
-            { 
-                kategori: "Dasar MS Word", 
-                q: "Fungsi utama dari aplikasi Microsoft Word dalam pengolahan dokumen adalah...", 
-                o: [
-                    "A. Mengolah dokumen berbasis teks dan surat-menyurat", 
-                    "B. Mengolah data angka dan tabel perhitungan kuantitatif", 
-                    "C. Membuat presentasi multimedia interaktif berpindah slide", 
-                    "D. Mengedit video dan manipulasi gambar grafis vektor", 
-                    "E. Mengelola basis data serta jaringan komputer lokal"
-                ], 
-                a: 0, 
-                p: "Microsoft Word merupakan program word processor untuk membuat, mengedit, dan memformat dokumen berbasis teks." 
+            // Bagian 1: Microsoft PowerPoint (Soal 1 - 10)
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Fungsi utama dari aplikasi perangkat lunak Microsoft PowerPoint adalah...",
+                o: ["A. Membuat presentasi multimedia", "B. Mengolah data angka tabel", "C. Mengetik surat dokumen resmi", "D. Mengedit gambar foto raster", "E. Mengelola basis data besar"],
+                a: 0,
+                p: "Microsoft PowerPoint adalah program aplikasi untuk merancang bahan presentasi visual[span_3](start_span)[span_3](end_span)."
             },
-            { 
-                kategori: "Dasar MS Word", 
-                q: "Format ekstensi file standar untuk menyimpan dokumen pada Microsoft Word versi modern adalah...", 
-                o: [
-                    "A. .docx secara otomatis", 
-                    "B. .xlsx untuk lembar kerja", 
-                    "C. .pptx untuk slide presentasi", 
-                    "D. .pdf untuk dokumen terkunci", 
-                    "E. .txt untuk teks polos tanpa format"
-                ], 
-                a: 0, 
-                p: "Sejak versi 2007 hingga sekarang, format bawaan penyimpanan Microsoft Word adalah .docx." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Ekstensi standar format penyimpanan file dokumen presentasi pada Microsoft PowerPoint modern adalah...",
+                o: ["A. .pptx", "B. .xlsx", "C. .docx", "D. .accdb", "E. .html"],
+                a: 0,
+                p: "File presentasi PowerPoint disimpan dengan ekstensi default .pptx[span_4](start_span)[span_4](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Kombinasi tombol pintas (shortcut) yang digunakan untuk membuat dokumen baru pada Microsoft Word adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + N", 
-                    "B. Menekan tombol Ctrl + S", 
-                    "C. Menekan tombol Ctrl + O", 
-                    "D. Menekan tombol Ctrl + P", 
-                    "E. Menekan tombol Ctrl + A"
-                ], 
-                a: 0, 
-                p: "Pintasan Ctrl + N berfungsi untuk membuka lembar kerja dokumen baru (New Document)." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Perintah atau tombol pintas (shortcut) keyboard yang digunakan untuk menambah lembar slide baru adalah...",
+                o: ["A. Ctrl + M", "B. Ctrl + N", "C. Ctrl + S", "D. Ctrl + P", "E. Ctrl + C"],
+                a: 0,
+                p: "Kombinasi tombol Ctrl + M berfungsi menyisipkan New Slide pada PowerPoint[span_5](start_span)[span_5](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Fungsi utama dari kombinasi tombol shortcut Ctrl + S pada aplikasi Microsoft Word adalah...", 
-                o: [
-                    "A. Menyimpan perubahan dokumen", 
-                    "B. Membuka lembar kerja dokumen baru", 
-                    "C. Mencetak dokumen ke mesin printer", 
-                    "D. Memilih seluruh isi teks lembaran", 
-                    "E. Mengubah bentuk huruf menjadi tebal"
-                ], 
-                a: 0, 
-                p: "Ctrl + S (Save) digunakan untuk menyimpan berkas atau dokumen yang sedang dikerjakan." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Efek perpindahan visual saat berganti dari satu slide ke slide berikutnya dalam presentasi disebut...",
+                o: ["A. Transition", "B. Animation", "C. Slide Show", "D. Hyperlink", "E. Template"],
+                a: 0,
+                p: "Transition mengatur efek transisi perpindahan antar slide[span_6](start_span)[span_6](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Fitur yang digunakan untuk mengatur dan memilih gaya jenis huruf pada teks dokumen adalah...", 
-                o: [
-                    "A. Menu pilihan Font Family", 
-                    "B. Fitur pengatur Font Size", 
-                    "C. Pilihan opsi Line Spacing", 
-                    "D. Ikon perintah Text Highlight", 
-                    "E. Menu opsi Page Alignment"
-                ], 
-                a: 0, 
-                p: "Font Family / Font Name berguna untuk mengganti jenis gaya huruf seperti Calibri, Times New Roman, atau Arial." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Fitur dalam PowerPoint yang digunakan untuk memberikan efek gerak pada objek teks atau gambar di dalam slide dinamakan...",
+                o: ["A. Animation", "B. Transition", "C. Slide Show", "D. Master Slide", "E. Design Theme"],
+                a: 0,
+                p: "Animation memberikan efek pergerakan objek teks atau gambar di dalam satu slide[span_7](start_span)[span_7](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Fungsi berturut-turut dari kombinasi shortcut Ctrl + B, Ctrl + I, dan Ctrl + U secara berurutan adalah...", 
-                o: [
-                    "A. Cetak tebal, miring, dan garis bawah", 
-                    "B. Cetak miring, tebal, dan rata tengah", 
-                    "C. Garis bawah, cetak miring, dan tebal", 
-                    "D. Rata kanan, rata kiri, dan rata tengah", 
-                    "E. Ukuran besar, huruf kecil, dan kapital"
-                ], 
-                a: 0, 
-                p: "Ctrl+B (Bold) untuk cetak tebal, Ctrl+I (Italic) untuk cetak miring, dan Ctrl+U (Underline) untuk garis bawah." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Mode tampilan layar penuh untuk menjalankan presentasi di depan penonton disebut...",
+                o: ["A. Slide Show", "B. Normal View", "C. Reading View", "D. Slide Sorter", "E. Outline View"],
+                a: 0,
+                p: "Slide Show (F5) menampilkan presentasi secara penuh di layar utama[span_8](start_span)[span_8](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Perintah atau tombol pintas yang digunakan untuk mengatur posisi teks agar rata di tengah lembaran adalah...", 
-                o: [
-                    "A. Align Center atau Ctrl + E", 
-                    "B. Align Left atau Ctrl + L", 
-                    "C. Align Right atau Ctrl + R", 
-                    "D. Justify atau tombol Ctrl + J", 
-                    "E. Line Spacing atau Ctrl + 5"
-                ], 
-                a: 0, 
-                p: "Align Center (Ctrl + E) berfungsi untuk menempatkan paragraf atau teks tepat di tengah-tengah dokumen." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Tombol pada keyboard yang berfungsi cepat untuk langsung memulai menjalankan Slide Show dari awal adalah...",
+                o: ["A. Tombol F5", "B. Tombol F1", "C. Tombol F12", "D. Tombol Esc", "E. Tombol Enter"],
+                a: 0,
+                p: "Menekan tombol F5 di keyboard langsung menjalankan tayangan slide dari awal[span_9](start_span)[span_9](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Fungsi utama dari penerapan perataan paragraf Justify (Ctrl + J) pada Microsoft Word adalah...", 
-                o: [
-                    "A. Meratakan teks batas kanan dan kiri", 
-                    "B. Menjadikan posisi teks tepat di tengah", 
-                    "C. Meratakan teks hanya pada batas kiri", 
-                    "D. Meratakan teks hanya pada batas kanan", 
-                    "E. Memberi jarak renggang antar paragraf"
-                ], 
-                a: 0, 
-                p: "Justify berguna membuat perataan teks sejajar dan rapi di kedua tepi kanan maupun kiri." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Layout bawaan pada saat kita membuat lembar slide baru biasanya terdiri dari bagian...",
+                o: ["A. Title dan Content", "B. Header dan Footer", "C. Margin dan Kolom", "D. Cell dan Range", "E. Formula dan Value"],
+                a: 0,
+                p: "Layout standar menyedikan kotak Title (Judul) dan Content (Isi)[span_10](start_span)[span_10](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Fitur yang digunakan untuk mengatur jarak kerenggangan spasi antar baris kalimat dalam satu paragraf adalah...", 
-                o: [
-                    "A. Fitur pengaturan Line Spacing", 
-                    "B. Fitur pengatur Text Indentation", 
-                    "C. Pilihan ukuran margin halaman", 
-                    "D. Gaya tampilan heading dokumen", 
-                    "E. Pengaturan orientasi kertas lembaran"
-                ], 
-                a: 0, 
-                p: "Line Spacing menentukan besarnya jarak spasi antar baris kalimat secara vertikal." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Fitur untuk mengatur format dan latar belakang seragam pada seluruh slide presentasi sekaligus dinamakan...",
+                o: ["A. Slide Master", "B. Custom Animation", "C. Slide Transition", "D. Package for CD", "E. Record Slide"],
+                a: 0,
+                p: "Slide Master mengatur kerangka format global seluruh slide secara otomatis[span_11](start_span)[span_11](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Menu atau tab yang digunakan untuk memilih dan merubah ukuran standar kertas (seperti A4) adalah...", 
-                o: [
-                    "A. Submenu Size pada tab Layout", 
-                    "B. Menu Margins pada tab Home", 
-                    "C. Fitur Columns pada tab Insert", 
-                    "D. Opsi Orientation pada tab View", 
-                    "E. Pilihan Watermark pada tab Design"
-                ], 
-                a: 0, 
-                p: "Ukuran dimensi kertas diatur melalui ikon Size yang terdapat pada tab Layout / Page Layout." 
+            {
+                kategori: "1. Microsoft PowerPoint",
+                q: "Format ekstensi file PowerPoint apabila disimpan dalam bentuk paket tayangan otomatis tanpa harus membuka aplikasi adalah...",
+                o: ["A. .ppsx", "B. .pptx", "C. .pdf", "D. .mp4", "E. .jpg"],
+                a: 0,
+                p: "Ekstensi .ppsx (PowerPoint Show) langsung membuka mode tayang slide begitu diklik[span_12](start_span)[span_12](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Jenis ukuran kertas yang paling sering dan umum digunakan dalam penyusunan dokumen standar sekolah adalah...", 
-                o: [
-                    "A. Kertas berukuran standar A4", 
-                    "B. Kertas berukuran standar A3", 
-                    "C. Kertas dengan tipe Envelope", 
-                    "D. Kertas tipe Executive ukuran kecil", 
-                    "E. Kertas berukuran khusus Tabloid"
-                ], 
-                a: 0, 
-                p: "Kertas ukuran A4 (21 x 29.7 cm) merupakan standar paling umum untuk pembuatan laporan dan tugas sekolah." 
+
+            // Bagian 2: Dasar Microsoft Excel (Soal 11 - 20)
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Program aplikasi lembar kerja sebar (spreadsheet) keluaran Microsoft Corporation dinamakan...",
+                o: ["A. Microsoft Excel", "B. Microsoft Word", "C. Microsoft Access", "D. Microsoft Visio", "E. Microsoft Outlook"],
+                a: 0,
+                p: "Microsoft Excel adalah aplikasi spreadsheet standar pengolah data angka[span_13](start_span)[span_13](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Fungsi utama dari fitur pengaturan margin pada Microsoft Word adalah...", 
-                o: [
-                    "A. Mengatur jarak batas tepi kertas", 
-                    "B. Menentukan jumlah halaman dokumen", 
-                    "C. Menambahkan gambar latar belakang", 
-                    "D. Mengubah tipe jenis huruf kalimat", 
-                    "E. Membuat penomoran otomatis bab"
-                ], 
-                a: 0, 
-                p: "Margin menentukan batas jarak antara tepi fisik kertas dengan area tempat teks ditulis (Top, Bottom, Left, Right)." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "File dokumen lembar kerja yang sedang dikerjakan dalam Microsoft Excel secara keseluruhan disebut...",
+                o: ["A. Workbook", "B. Worksheet", "C. Cell Range", "D. Database", "E. Document"],
+                a: 0,
+                p: "Workbook adalah file buku kerja utama yang menampung lembar-lembar kerja[span_14](start_span)[span_14](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Fitur yang digunakan untuk menentukan posisi arah lembar kertas tercetak tegak (Portrait) atau mendatar (Landscape) adalah...", 
-                o: [
-                    "A. Fitur pengaturan Orientation", 
-                    "B. Fitur pemilihan Page Size", 
-                    "C. Ikon penentu Page Margins", 
-                    "D. Opsi pembuat Page Break", 
-                    "E. Pilihan tata letak Columns"
-                ], 
-                a: 0, 
-                p: "Orientation berfungsi menentukan arah bidang dokumen: Portrait (vertikal/tegak) atau Landscape (horisontal/mendatar)." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Lembar tabel kerja berpetak-petak tempat menginput data di dalam file Excel disebut...",
+                o: ["A. Worksheet", "B. Workbook", "C. Chart Sheet", "D. Header File", "E. Slide Area"],
+                a: 0,
+                p: "Worksheet adalah lembar kerja aktif berupa tabel baris dan kolom[span_15](start_span)[span_15](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Menu utama yang diakses untuk menyisipkan daftar isi otomatis pada Microsoft Word adalah...", 
-                o: [
-                    "A. Table of Contents di tab References", 
-                    "B. Fitur Table pada tab Insert", 
-                    "C. Menu Navigation Pane di tab View", 
-                    "D. Opsi Page Number pada tab Insert", 
-                    "E. Gaya Styles pada tab Home"
-                ], 
-                a: 0, 
-                p: "Fitur pembuatan daftar isi otomatis berada pada grup 'Table of Contents' di dalam tab 'References'." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Kotak kecil perpotongan antara baris (row) dan kolom (column) pada lembar kerja Excel dinamakan...",
+                o: ["A. Cell", "B. Range", "C. Formula", "D. Tab", "E. Ribbon"],
+                a: 0,
+                p: "Cell adalah kotak perpotongan baris dan kolom tempat memasukkan data[span_16](start_span)[span_16](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Langkah format awal yang wajib dilakukan pada judul dan subjudul sebelum daftar isi otomatis dibuat adalah...", 
-                o: [
-                    "A. Menerapkan format Heading Styles", 
-                    "B. Mewarnai teks menjadi tebal bergaris", 
-                    "C. Mengubah jenis ukuran huruf paragraf", 
-                    "D. Memberikan penomoran halaman manual", 
-                    "E. Meratakan seluruh teks ke posisi tengah"
-                ], 
-                a: 0, 
-                p: "Microsoft Word membaca struktur judul dan subjudul berdasarkan penerapan format Heading (Heading 1, Heading 2, dst)." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Sekumpulan beberapa sel yang saling berdampingan dan dipilih dalam lembar kerja disebut...",
+                o: ["A. Range", "B. Cell", "C. Sheet", "D. Row", "E. Column"],
+                a: 0,
+                p: "Range adalah sekelompok sel yang diblok, contohnya A1:C5[span_17](start_span)[span_17](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Fungsi utama dari penggunaan Heading 1 (H1) dan Heading 2 (H2) dalam dokumen adalah...", 
-                o: [
-                    "A. Menentukan struktur bab dan sub-bab", 
-                    "B. Mengubah warna teks secara acak", 
-                    "C. Mengatur spasi antar huruf kalimat", 
-                    "D. Menghapus teks yang salah ketik", 
-                    "E. Menyimpan file secara cepat otomatis"
-                ], 
-                a: 0, 
-                p: "Heading 1 digunakan untuk judul bab utama, sedangkan Heading 2 digunakan untuk tingkatan sub-bab di bawahnya." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Kolom pada lembar kerja Microsoft Excel diidentifikasikan menggunakan simbol...",
+                o: ["A. Huruf alfabet (A, B, C...)", "B. Angka numerik (1, 2, 3...)", "C. Simbol khusus (!, @, #)", "D. Tanda kurung siku", "E. Tanda dolar ($)"],
+                a: 0,
+                p: "Kolom ditandai dengan huruf abjad dari A sampai XFD[span_18](start_span)[span_18](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Langkah selanjutnya untuk memunculkan daftar isi setelah seluruh bab dan sub-bab diberi Heading adalah...", 
-                o: [
-                    "A. Klik References > Table of Contents", 
-                    "B. Klik File > Print > Preview Document", 
-                    "C. Klik Insert > Blank Page > Save", 
-                    "D. Klik Layout > Spacing > Auto Update", 
-                    "E. Klik View > Zoom > Page Width"
-                ], 
-                a: 0, 
-                p: "Setelah heading disesuaikan, tinggal mengeklik tab References lalu memilih style dari 'Table of Contents'." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Baris (row) pada lembar kerja Microsoft Excel diidentifikasikan menggunakan simbol...",
+                o: ["A. Angka numerik (1, 2, 3...)", "B. Huruf alfabet (A, B, C...)", "C. Simbol mata uang", "D. Tanda titik koma", "E. Huruf Romawi"],
+                a: 0,
+                p: "Baris ditandai dengan nomor urut angka ke bawah[span_19](start_span)[span_19](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Salah satu keuntungan utama menggunakan fitur daftar isi otomatis dibandingkan buatan manual adalah...", 
-                o: [
-                    "A. Nomor halaman ter-update akurat", 
-                    "B. Jenis file otomatis berubah PDF", 
-                    "C. Teks dokumen tidak bisa dihapus", 
-                    "D. Ukuran berkas menjadi lebih kecil", 
-                    "E. Menghemat penggunaan tinta cetak"
-                ], 
-                a: 0, 
-                p: "Daftar isi otomatis menjamin nomor halaman terhubung tepat dan bisa diperbarui cepat tanpa perlu penataan ulang manual." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Setiap penulisan rumus atau fungsi matematika di dalam sel Excel wajib diawali dengan simbol...",
+                o: ["A. Tanda sama dengan (=)", "B. Tanda plus (+)", "C. Tanda bintang (*)", "D. Tanda seru (!)", "E. Tanda dolar ($)"],
+                a: 0,
+                p: "Excel mewajibkan awalan tanda sama dengan (=) untuk mengeksekusi rumus[span_20](start_span)[span_20](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Fitur yang digunakan untuk memperbarui perubahan judul bab atau penomoran halaman pada daftar isi adalah...", 
-                o: [
-                    "A. Tombol perintah Update Table", 
-                    "B. Ikon pilihan Replace Text", 
-                    "C. Tombol kombinasi Ctrl + Z", 
-                    "D. Perintah Refresh Window", 
-                    "E. Opsi pilihan Format Painter"
-                ], 
-                a: 0, 
-                p: "Tombol 'Update Table' pada daftar isi akan menyelaraskan kembali perubahan nomor halaman dan judul bab secara otomatis." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Ekstensi standar default penyimpanan file dokumen lembar kerja Microsoft Excel adalah...",
+                o: ["A. .xlsx", "B. .docx", "C. .pptx", "D. .accdb", "E. .txt"],
+                a: 0,
+                p: "File Excel disimpan menggunakan ekstensi default .xlsx[span_21](start_span)[span_21](end_span)."
             },
-            { 
-                kategori: "Daftar Isi Otomatis", 
-                q: "Opsi 'Update entire table' pada saat memperbarui daftar isi berfungsi untuk...", 
-                o: [
-                    "A. Memperbarui nomor halaman dan judul", 
-                    "B. Hanya memperbarui angka nomor halaman", 
-                    "C. Menghapus seluruh tabel daftar isi", 
-                    "D. Mengubah gaya tampilan warna lembaran", 
-                    "E. Mengunci tabel agar tidak bisa diedit"
-                ], 
-                a: 0, 
-                p: "Pilihan 'Update entire table' memperbarui keseluruhan struktur, mencakup teks judul yang berubah beserta angka halamannya." 
+            {
+                kategori: "2. Dasar Microsoft Excel",
+                q: "Baris tempat mengetik dan menampilkan isi rumus atau data pada sel aktif di Excel disebut...",
+                o: ["A. Formula Bar", "B. Status Bar", "C. Title Bar", "D. Quick Access", "E. Ribbon Tab"],
+                a: 0,
+                p: "Formula bar menampilkan isi atau rumus yang sedang aktif pada sebuah sel[span_22](start_span)[span_22](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Kombinasi tombol pintas untuk membatalkan perintah atau tindakan terakhir (Undo) di Microsoft Word adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + Z", 
-                    "B. Menekan tombol Ctrl + Y", 
-                    "C. Menekan tombol Ctrl + X", 
-                    "D. Menekan tombol Ctrl + C", 
-                    "E. Menekan tombol Ctrl + V"
-                ], 
-                a: 0, 
-                p: "Ctrl + Z digunakan untuk membatalkan perintah terakhir (Undo), sedangkan Ctrl + Y digunakan untuk Redo." 
+
+            // Bagian 3: Rumus Dasar Excel (SUM, AVERAGE, MAX, MIN) (Soal 21 - 30)
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Fungsi rumus Excel yang digunakan untuk menjumlahkan sekumpulan data angka adalah...",
+                o: ["A. SUM", "B. AVERAGE", "C. MAX", "D. MIN", "E. COUNT"],
+                a: 0,
+                p: "Fungsi SUM dipakai untuk menghitung total penjumlahan data angka[span_23](start_span)[span_23](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Tombol shortcut yang digunakan untuk mengulang kembali tindakan yang baru saja dibatalkan (Redo/Repeat) adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + Y", 
-                    "B. Menekan tombol Ctrl + Z", 
-                    "C. Menekan tombol Ctrl + R", 
-                    "D. Menekan tombol Ctrl + Shift + Z", 
-                    "E. Menekan tombol Ctrl + W"
-                ], 
-                a: 0, 
-                p: "Ctrl + Y berfungsi melakukan Redo atau mengulang kembali perintah terakhir yang dibatalkan oleh Undo." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai rata-rata dari suatu rentang data adalah...",
+                o: ["A. AVERAGE", "B. SUM", "C. MAX", "D. MIN", "E. COUNT"],
+                a: 0,
+                p: "Fungsi AVERAGE menghitung nilai rata-rata aritmatika sekumpulan data[span_24](start_span)[span_24](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Kombinasi tombol yang digunakan untuk memilih dan menandai seluruh isi teks dokumen secara instan adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + A", 
-                    "B. Menekan tombol Ctrl + S", 
-                    "C. Menekan tombol Ctrl + F", 
-                    "D. Menekan tombol Ctrl + Shift + A", 
-                    "E. Menekan tombol Alt + A"
-                ], 
-                a: 0, 
-                p: "Ctrl + A (Select All) menandai seluruh isi teks dan objek di lembar kerja dokumen." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai angka tertinggi (maksimum) adalah...",
+                o: ["A. MAX", "B. MIN", "C. SUM", "D. AVERAGE", "E. LARGE"],
+                a: 0,
+                p: "Fungsi MAX menyaring angka terbesar dari sekumpulan sel[span_25](start_span)[span_25](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Untuk menggandakan teks yang disorot ke memori clipboard tanpa menghapus teks aslinya, digunakan shortcut...", 
-                o: [
-                    "A. Menekan tombol Ctrl + C", 
-                    "B. Menekan tombol Ctrl + X", 
-                    "C. Menekan tombol Ctrl + V", 
-                    "D. Menekan tombol Ctrl + P", 
-                    "E. Menekan tombol Ctrl + D"
-                ], 
-                a: 0, 
-                p: "Ctrl + C (Copy) menyalin teks terpilih ke memori sementara (clipboard)." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai angka terendah (minimum) adalah...",
+                o: ["A. MIN", "B. MAX", "C. SUM", "D. AVERAGE", "E. SMALL"],
+                a: 0,
+                p: "Fungsi MIN menyaring angka terkecil dari sekumpulan sel[span_26](start_span)[span_26](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Shortcut yang berfungsi untuk memotong/memindahkan teks terpilih (Cut) dari posisi semula adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + X", 
-                    "B. Menekan tombol Ctrl + C", 
-                    "C. Menekan tombol Ctrl + V", 
-                    "D. Menekan tombol Ctrl + Shift + C", 
-                    "E. Menekan tombol Alt + X"
-                ], 
-                a: 0, 
-                p: "Ctrl + X (Cut) menghapus teks terpilih dari posisi awal dan menyimpannya di clipboard untuk ditempelkan." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Penulisan rumus yang benar untuk menjumlahkan data angka dari sel A1 sampai dengan A10 adalah...",
+                o: ["A. =SUM(A1:A10)", "B. =TOTAL(A1-A10)", "C. =ADD(A1..A10)", "D. =SUM(A1,A10)", "E. =PLUS(A1:A10)"],
+                a: 0,
+                p: "Format penulisan fungsi yang benar adalah =SUM(A1:A10)[span_27](start_span)[span_27](end_span)."
             },
-            { 
-                kategori: "Shortcut MS Word", 
-                q: "Tombol pintas yang digunakan untuk menempelkan (Paste) hasil salinan teks dari clipboard ke dokumen adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + V", 
-                    "B. Menekan tombol Ctrl + C", 
-                    "C. Menekan tombol Ctrl + X", 
-                    "D. Menekan tombol Ctrl + P", 
-                    "E. Menekan tombol Ctrl + Insert"
-                ], 
-                a: 0, 
-                p: "Ctrl + V (Paste) menempelkan konten yang tersimpan di dalam clipboard ke posisi kursor." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Penulisan rumus untuk mencari nilai rata-rata dari sel B1 sampai B20 yang tepat adalah...",
+                o: ["A. =AVERAGE(B1:B20)", "B. =RATA(B1:B20)", "C. =MEAN(B1:B20)", "D. =AVERAGE(B1,B20)", "E. =AVG(B1:B20)"],
+                a: 0,
+                p: "Fungsi rata-rata di Excel menggunakan sintaks =AVERAGE(range)[span_28](start_span)[span_28](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Fitur pencetakan huruf yang membuat angka atau teks terpilih berada kecil di atas garis teks utama (seperti x²) dinamakan...", 
-                o: [
-                    "A. Opsi efek Superscript", 
-                    "B. Opsi efek Subscript", 
-                    "C. Efek penulisan Strikethrough", 
-                    "D. Format huruf Small Caps", 
-                    "E. Format huruf All Caps"
-                ], 
-                a: 0, 
-                p: "Superscript (Ctrl + Shift + +) mencetak karakter lebih kecil di sebelah atas garis posisi teks normal." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Jika kita menuliskan rumus =MAX(C1:C15), maka hasil yang akan ditampilkan pada sel adalah...",
+                o: ["A. Nilai angka terbesar dalam rentang C1 sampai C15", "B. Nilai angka terkecil dalam rentang C1 sampai C15", "C. Jumlah total seluruh sel C1 sampai C15", "D. Rata-rata dari data sel C1 sampai C15", "E. Jumlah sel yang terisi angka"],
+                a: 0,
+                p: "Fungsi MAX menghasilkan angka paling tinggi dari data yang diseleksi[span_29](start_span)[span_29](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Fitur yang digunakan untuk membuat teks atau angka kecil di bawah garis dasar teks utama (seperti rumus kimia H₂O) adalah...", 
-                o: [
-                    "A. Opsi efek Subscript", 
-                    "B. Opsi efek Superscript", 
-                    "C. Efek penulisan Strikethrough", 
-                    "D. Efek Double Strikethrough", 
-                    "E. Format teks Lowercase"
-                ], 
-                a: 0, 
-                p: "Subscript (Ctrl + =) mencetak karakter lebih kecil di sebelah bawah garis posisi teks normal." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Simbol operator aritmatika perkalian yang digunakan di dalam rumus Excel adalah...",
+                o: ["A. Tanda bintang (*)", "B. Tanda garis miring (/)", "C. Tanda plus (+)", "D. Tanda minus (-)", "E. Tanda x huruf"],
+                a: 0,
+                p: "Operator perkalian di Excel menggunakan tanda asterisk (*)[span_30](start_span)[span_30](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Fitur 'Change Case' pada pilihan perintah 'UPPERCASE' berfungsi untuk...", 
-                o: [
-                    "A. Mengubah semua huruf menjadi kapital", 
-                    "B. Mengubah semua huruf menjadi kecil", 
-                    "C. Mengubah huruf awal kata jadi kapital", 
-                    "D. Mengubah huruf pertama kalimat saja", 
-                    "E. Membalikkan variasi kapital dan kecil"
-                ], 
-                a: 0, 
-                p: "UPPERCASE mengubah seluruh karakter huruf terpilih menjadi kapital/besar." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Simbol operator aritmatika pembagian yang digunakan di dalam rumus Excel adalah...",
+                o: ["A. Tanda garis miring (/)", "B. Tanda titik dua (:)", "C. Tanda garis mendatar (-)", "D. Tanda persen (%)", "E. Tanda garis miring terbalik (\\)"],
+                a: 0,
+                p: "Operator pembagian di Excel menggunakan tanda slash (/)[span_31](start_span)[span_31](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Kombinasi shortcut untuk mengatur jarak spasi baris ganda (2.0 spasi) pada paragraf terpilih secara cepat adalah...", 
-                o: [
-                    "A. Menekan tombol Ctrl + 2", 
-                    "B. Menekan tombol Ctrl + 1", 
-                    "C. Menekan tombol Ctrl + 5", 
-                    "D. Menekan tombol Ctrl + Shift + D", 
-                    "E. Menekan tombol Alt + 2"
-                ], 
-                a: 0, 
-                p: "Ctrl + 1 untuk spasi 1.0, Ctrl + 2 untuk spasi 2.0 (ganda), dan Ctrl + 5 untuk spasi 1.5." 
+            {
+                kategori: "3. Rumus Dasar Excel",
+                q: "Jika sel A1 bernilai 10 dan B1 bernilai 5, hasil dari rumus =A1^2 di Excel adalah...",
+                o: ["A. 100", "B. 20", "C. 50", "D. 15", "E. 25"],
+                a: 0,
+                p: "Operator pangkat (^) menghitung 10 pangkat 2 yaitu 100[span_32](start_span)[span_32](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Ikon perintah 'Bullets' pada grup Paragraph di menu Home berfungsi untuk...", 
-                o: [
-                    "A. Membuat daftar urutan berbasis simbol", 
-                    "B. Membuat daftar urutan berupa nomor/huruf", 
-                    "C. Mengurutkan data paragraf sesuai abjad", 
-                    "D. Memberikan bingkai di sekeliling paragraf", 
-                    "E. Mewarnai latar belakang blok paragraf"
-                ], 
-                a: 0, 
-                p: "Bullets digunakan untuk membuat penomoran daftar berpoin simbol seperti titik, lingkaran, atau tanda centang." 
+
+            // Bagian 4: Rumus Perhitungan Data (COUNT, COUNTA, COUNTIF, COUNTBLANK) (Soal 31 - 40)
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang berisi data ANGKA adalah...",
+                o: ["A. COUNT", "B. COUNTA", "C. COUNTIF", "D. COUNTBLANK", "E. SUM"],
+                a: 0,
+                p: "Fungsi COUNT menghitung banyaknya sel yang berisikan angka numerik[span_33](start_span)[span_33](end_span)."
             },
-            { 
-                kategori: "Format Paragraf", 
-                q: "Fitur yang berfungsi menyalin gaya format teks dari suatu bagian lalu menerapkannya langsung ke teks lain adalah...", 
-                o: [
-                    "A. Ikon perintah Format Painter", 
-                    "B. Perintah kombinasi Copy-Paste", 
-                    "C. Galeri pilihan Styles", 
-                    "D. Tombol Clear Formatting", 
-                    "E. Ikon warna Text Highlight"
-                ], 
-                a: 0, 
-                p: "Format Painter (berbentuk kuas) mengambil seluruh atribut format teks dan menyalinnya ke tempat baru." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang terisi data (baik angka maupun teks) adalah...",
+                o: ["A. COUNTA", "B. COUNT", "C. COUNTIF", "D. COUNTBLANK", "E. SUMIF"],
+                a: 0,
+                p: "Fungsi COUNTA menghitung seluruh sel yang tidak kosong[span_34](start_span)[span_34](end_span)."
             },
-            { 
-                kategori: "Sisipan Tabel & Objek", 
-                q: "Untuk menggabungkan beberapa sel tabel menjadi satu sel utuh yang lebih besar digunakan perintah...", 
-                o: [
-                    "A. Pilihan Merge Cells", 
-                    "B. Perintah Split Cells", 
-                    "C. Fitur AutoFit Window", 
-                    "D. Perintah Distribute Rows", 
-                    "E. Opsi Insert Above"
-                ], 
-                a: 0, 
-                p: "Merge Cells menyatukan dua atau lebih sel dalam tabel yang sedang disorot." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang KOSONG (tidak ada isinya) adalah...",
+                o: ["A. COUNTBLANK", "B. COUNTIF", "C. COUNTA", "D. COUNT", "E. CLEAR"],
+                a: 0,
+                p: "Fungsi COUNTBLANK menghitung sel kosong dalam suatu rentang[span_35](start_span)[span_35](end_span)."
             },
-            { 
-                kategori: "Sisipan Tabel & Objek", 
-                q: "Perintah yang digunakan untuk membagi satu sel tabel menjadi beberapa baris atau kolom baru adalah...", 
-                o: [
-                    "A. Perintah Split Cells", 
-                    "B. Perintah Merge Cells", 
-                    "C. Perintah Split Table", 
-                    "D. Fitur Insert Columns", 
-                    "E. Pengaturan Cell Margins"
-                ], 
-                a: 0, 
-                p: "Split Cells membagi sel tabel tunggal menjadi beberapa bagian sel vertikal/horisontal." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi Excel yang digunakan untuk menghitung jumlah sel berdasarkanKRITERIA / SYARAT tertentu adalah...",
+                o: ["A. COUNTIF", "B. COUNTA", "C. COUNT", "D. SUM", "E. AVERAGEIF"],
+                a: 0,
+                p: "Fungsi COUNTIF menghitung data sel yang memenuhi syarat kriteria tertentu[span_36](start_span)[span_36](end_span)."
             },
-            { 
-                kategori: "Sisipan Tabel & Objek", 
-                q: "Pengaturan 'Text Wrapping' pada gambar dengan opsi 'In Front of Text' mengakibatkan...", 
-                o: [
-                    "A. Gambar melayang di atas penulisan teks", 
-                    "B. Teks mengalir mengikuti batas gambar", 
-                    "C. Gambar berada di belakang teks latar", 
-                    "D. Teks terpisah di atas dan bawah gambar", 
-                    "E. Gambar berada sebaris di dalam teks"
-                ], 
-                a: 0, 
-                p: "'In Front of Text' menempatkan gambar pada lapisan atas sehingga dapat menutupi teks dokumen." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Penulisan sintaks rumus COUNTIF yang benar untuk menghitung jumlah sel bernilai 'Lulus' pada rentang A1:A10 adalah...",
+                o: ["A. =COUNTIF(A1:A10, \"Lulus\")", "B. =COUNT(A1:A10, 'Lulus')", "C. =COUNTAIF(A1:A10=\"Lulus\")", "D. =COUNTIF(\"Lulus\", A1:A10)", "E. =COUNT.IF(A1:A10)"],
+                a: 0,
+                p: "Sintaks COUNTIF adalah =COUNTIF(range, kriteria)[span_37](start_span)[span_37](end_span)."
             },
-            { 
-                kategori: "Sisipan Tabel & Objek", 
-                q: "Fitur untuk menyisipkan diagram visual terstruktur seperti struktur organisasi atau aliran proses adalah...", 
-                o: [
-                    "A. Pilihan elemen SmartArt", 
-                    "B. Pilihan diagram Chart", 
-                    "C. Fitur teks artistik WordArt", 
-                    "D. Sisipan bentuk Shapes", 
-                    "E. Galeri gambar ClipArt"
-                ], 
-                a: 0, 
-                p: "SmartArt menyediakan diagram grafis seperti hirarki organisasi, proses, dan siklus." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Jika terdapat 5 sel berisikan teks dan 3 sel berisi angka dalam rentang A1:A8, hasil rumus =COUNT(A1:A8) adalah...",
+                o: ["A. 3", "B. 5", "C. 8", "D. 2", "E. 0"],
+                a: 0,
+                p: "Fungsi COUNT hanya menghitung sel yang berisikan angka saja (yaitu 3 sel)[span_38](start_span)[span_38](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Fitur untuk menambahkan tulisan latar atau gambar transparan samar di halaman (seperti 'DRAFT' atau logo) dinamakan...", 
-                o: [
-                    "A. Fitur gambar Watermark", 
-                    "B. Bingkai halaman Page Border", 
-                    "C. Warna latar Page Color", 
-                    "D. Catatan atas Header", 
-                    "E. Catatan bawah Footer"
-                ], 
-                a: 0, 
-                p: "Watermark menambahkan teks atau gambar transparan di belakang teks utama halaman dokumen." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Berdasarkan soal sebelumnya (5 sel teks dan 3 sel angka pada A1:A8), hasil rumus =COUNTA(A1:A8) adalah...",
+                o: ["A. 8", "B. 3", "C. 5", "D. 0", "E. 2"],
+                a: 0,
+                p: "Fungsi COUNTA menghitung seluruh sel terisi (5 + 3 = 8 sel)[span_39](start_span)[span_39](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Langkah yang tepat untuk menambahkan penomoran halaman otomatis di bagian bawah lembar dokumen adalah...", 
-                o: [
-                    "A. Klik Insert > Page Number > Bottom of Page", 
-                    "B. Klik Insert > Header > Top of Page", 
-                    "C. Klik References > Insert Footnote", 
-                    "D. Klik Layout > Breaks > Page", 
-                    "E. Klik View > Page Layout > Number"
-                ], 
-                a: 0, 
-                p: "Penomoran halaman di bagian bawah diatur lewat menu Insert > Page Number > Bottom of Page." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi logika di Excel yang digunakan untuk menguji kondisi benar atau salah (syarat bersyarat) adalah...",
+                o: ["A. IF", "B. AND", "C. OR", "D. LOOKUP", "E. VLOOKUP"],
+                a: 0,
+                p: "Fungsi IF mengeksekusi pengujian logika bersyarat benar atau salah[span_40](start_span)[span_40](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Perintah yang digunakan untuk memaksa pemutusan halaman agar kursor langsung pindah ke halaman baru adalah...", 
-                o: [
-                    "A. Page Break (Ctrl + Enter)", 
-                    "B. Section Break Next Page", 
-                    "C. Line Break (Shift + Enter)", 
-                    "D. Fitur Column Break", 
-                    "E. Text Wrapping Break"
-                ], 
-                a: 0, 
-                p: "Page Break (Ctrl + Enter) memindahkan posisi awal penulisan ke halaman berikutnya secara instan." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi Excel yang digunakan untuk membaca data dari tabel secara VERTICAL (tegak) adalah...",
+                o: ["A. VLOOKUP", "B. HLOOKUP", "C. LOOKUP", "D. INDEX", "E. MATCH"],
+                a: 0,
+                p: "VLOOKUP membaca tabel referensi vertikal[span_41](start_span)[span_41](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Perbedaan posisi dasar antara Header dan Footer pada lembar dokumen Microsoft Word terletak pada...", 
-                o: [
-                    "A. Header di margin atas, Footer di margin bawah", 
-                    "B. Header di margin kiri, Footer di margin kanan", 
-                    "C. Header hanya untuk angka, Footer hanya teks", 
-                    "D. Header untuk halaman ganjil, Footer genap", 
-                    "E. Header bersifat otomatis, Footer manual"
-                ], 
-                a: 0, 
-                p: "Header dicetak berulang di area margin atas, sedangkan Footer dicetak di area margin bawah halaman." 
+            {
+                kategori: "4. Rumus Perhitungan Data",
+                q: "Fungsi Excel yang digunakan untuk membaca data dari tabel secara HORIZONTAL (mendatar) adalah...",
+                o: ["A. HLOOKUP", "B. VLOOKUP", "C. LOOKUP", "D. CHOOSE", "E. FIND"],
+                a: 0,
+                p: "HLOOKUP membaca tabel referensi mendatar[span_42](start_span)[span_42](end_span)."
             },
-            { 
-                kategori: "Referensi & Citasi", 
-                q: "Catatan kaki atau keterangan sumber yang dicetak di bagian dasar/bawah pada halaman yang sama dinamakan...", 
-                o: [
-                    "A. Catatan kaki Footnote", 
-                    "B. Catatan akhir Endnote", 
-                    "C. Kutipan teks Citation", 
-                    "D. Judul objek Caption", 
-                    "E. Daftar pustaka Bibliography"
-                ], 
-                a: 0, 
-                p: "Footnote muncul di bawah halaman tempat kutipan ditulis, sedangkan Endnote terletak di akhir dokumen." 
+
+            // Bagian 5: Penerapan Excel (Pengolahan Nilai Siswa, Data Barang, Analisis Penjualan) (Soal 41 - 50)
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Dalam pengolahan nilai siswa di rapor, rumus untuk mencari nilai rata-rata seluruh mata pelajaran siswa pada sel F5 sampai J5 adalah...",
+                o: ["A. =AVERAGE(F5:J5)", "B. =SUM(F5:J5)", "C. =MAX(F5:J5)", "D. =COUNT(F5:J5)", "E. =MIN(F5:J5)"],
+                a: 0,
+                p: "Rata-rata nilai rapor siswa dihitung menggunakan fungsi AVERAGE[span_43](start_span)[span_43](end_span)."
             },
-            { 
-                kategori: "Surat Menyurat (Mail Merge)", 
-                q: "Fitur yang digunakan untuk membuat satu master surat atau sertifikat yang ditujukan ke banyak penerima secara otomatis adalah...", 
-                o: [
-                    "A. Fitur pembuatan Mail Merge", 
-                    "B. Pelacak revisi Track Changes", 
-                    "C. Fitur Envelopes and Labels", 
-                    "D. Otomatisasi perintah Macro", 
-                    "E. Penggabungan Combine Documents"
-                ], 
-                a: 0, 
-                p: "Mail Merge menggabungkan dokumen utama dengan sumber data penerima untuk mencetak surat masal." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Untuk menentukan predikat kelulusan siswa secara otomatis (misal: jika nilai >= 75 maka 'Lulus', jika tidak 'Remedial'), rumus IF yang tepat adalah...",
+                o: ["A. =IF(A1>=75, \"Lulus\", \"Remedial\")", "B. =IF(75>=A1, \"Remedial\", \"Lulus\")", "C. =IF(A1=\"Lulus\", 75, 0)", "D. =IF(AND(A1>=75), Lulus)", "E. =IF(A1<=75, Lulus, Remedial)"],
+                a: 0,
+                p: "Format uji logika IF menggunakan pengujian kondisi, nilai benar, dan nilai salah[span_44](start_span)[span_44](end_span)."
             },
-            { 
-                kategori: "Surat Menyurat (Mail Merge)", 
-                q: "Dua berkas utama yang wajib disiapkan sebelum menjalankan proses Mail Merge adalah...", 
-                o: [
-                    "A. Main Document dan Data Source", 
-                    "B. Header dan lembaran Footer", 
-                    "C. Heading 1 dan Table of Contents", 
-                    "D. Master Slide dan Lembar Kerja", 
-                    "E. File Template dan Berkas PDF"
-                ], 
-                a: 0, 
-                p: "Mail Merge membutuhkan 'Main Document' (naskah master) dan 'Data Source' (tabel daftar nama/alamat penerima)." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Dalam analisis data penjualan barang toko, rumus untuk mencari total keseluruhan pendapatan dari kolom harga dikali jumlah terjual adalah...",
+                o: ["A. Menggunakan operator perkalian (*) dan SUM", "B. Menggunakan fungsi AVERAGE", "C. Menggunakan fungsi COUNTBLANK", "D. Menggunakan fungsi HLOOKUP", "E. Menggunakan fungsi COUNTA"],
+                a: 0,
+                p: "Total pendapatan diperoleh dari perkalian harga dengan kuantitas lalu dijumlahkan dengan SUM[span_45](start_span)[span_45](end_span)."
             },
-            { 
-                kategori: "Fitur Lanjutan", 
-                q: "Fitur yang berfungsi mencari teks tertentu dan menggantinya dengan kata baru secara sekaligus di seluruh dokumen adalah...", 
-                o: [
-                    "A. Find and Replace (Ctrl + H)", 
-                    "B. Navigation Pane (Ctrl + F)", 
-                    "C. Perintah Go To (Ctrl + G)", 
-                    "D. Spelling and Grammar (F7)", 
-                    "E. Kamus kata Thesaurus"
-                ], 
-                a: 0, 
-                p: "Find and Replace (Ctrl + H) mempermudah penggantian kata/frasa secara otomatis di seluruh isi berkas." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Fitur pada Excel yang digunakan untuk menyaring (memfilter) data tabel sesuai kriteria tertentu dinamakan...",
+                o: ["A. Filter / AutoFilter", "B. Sort Ascending", "C. Conditional Formatting", "D. Flash Fill", "E. Data Validation"],
+                a: 0,
+                p: "Fitur Filter menyembunyikan data sementara yang tidak sesuai kriteria[span_46](start_span)[span_46](end_span)."
             },
-            { 
-                kategori: "Fitur Lanjutan", 
-                q: "Fitur pada tab Review yang berfungsi mencatat dan menandai seluruh riwayat penyuntingan/revisi dokumen dinamakan...", 
-                o: [
-                    "A. Penanda revisi Track Changes", 
-                    "B. Perbandingan Compare Documents", 
-                    "C. Fitur Restrict Editing", 
-                    "D. Perbaikan teks AutoCorrect", 
-                    "E. Penghitung kata Word Count"
-                ], 
-                a: 0, 
-                p: "Track Changes menandai setiap penambahan, penghapusan, atau perubahan format yang dilakukan penyunting." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Fitur pada Excel yang berfungsi mengurutkan data dari nilai terkecil ke terbesar (A ke Z) disebut...",
+                o: ["A. Sort Ascending (A to Z)", "B. Sort Descending (Z to A)", "C. Filter Data", "D. Freeze Panes", "E. Text to Columns"],
+                a: 0,
+                p: "Sort Ascending mengurutkan data secara menaik (terkecil ke terbesar)[span_47](start_span)[span_47](end_span)."
             },
-            { 
-                kategori: "Fitur Lanjutan", 
-                q: "Tombol fungsi pada keyboard (Function Key) yang digunakan untuk menjalankan pemeriksaan ejaan dan tata bahasa adalah...", 
-                o: [
-                    "A. Menekan tombol F7", 
-                    "B. Menekan tombol F1", 
-                    "C. Menekan tombol F5", 
-                    "D. Menekan tombol F12", 
-                    "E. Menekan tombol Alt + F8"
-                ], 
-                a: 0, 
-                p: "Tombol F7 berfungsi membuka jendela Spelling & Grammar untuk memeriksa kesalahan penulisan kata." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Fitur pada Excel yang berfungsi mengurutkan data dari nilai terbesar ke terkecil (Z ke A) disebut...",
+                o: ["A. Sort Descending (Z to A)", "B. Sort Ascending (A to Z)", "C. Conditional Formatting", "D. AutoSum", "E. Pivot Table"],
+                a: 0,
+                p: "Sort Descending mengurutkan data secara menurun (terbesar ke terkecil)[span_48](start_span)[span_48](end_span)."
             },
-            { 
-                kategori: "Fitur Lanjutan", 
-                q: "Tombol pintas fungsi pada keyboard yang berguna untuk membuka jendela dialog 'Save As' secara langsung adalah...", 
-                o: [
-                    "A. Menekan tombol F12", 
-                    "B. Menekan tombol F2", 
-                    "C. Menekan tombol Ctrl + S", 
-                    "D. Menekan tombol Shift + F12", 
-                    "E. Menekan tombol Alt + F12"
-                ], 
-                a: 0, 
-                p: "Tombol F12 langsung memunculkan perintah Save As untuk menyimpan dokumen dengan nama atau direktori baru." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Untuk mengunci posisi sel tertentu agar tidak berubah saat rumus disalin (misalnya sel $A$1), teknik ini dinamakan...",
+                o: ["A. Absolute Cell Reference (Referensi Mutlak)", "B. Relative Cell Reference", "C. Mixed Reference", "D. Dynamic Range", "E. Formula Linking"],
+                a: 0,
+                p: "Tanda dolar ($) menciptakan referensi sel mutlak (absolute reference)[span_49](start_span)[span_49](end_span)."
             },
-            { 
-                kategori: "Tata Letak Halaman", 
-                q: "Fitur 'Columns' pada tab Layout digunakan untuk membagi susunan paragraf teks menjadi bentuk koran atau...", 
-                o: [
-                    "A. Tampilan majalah / buletin berkolom", 
-                    "B. Tampilan buku saku berbentuk persegi", 
-                    "C. Format resmi kedinasan pemerintah", 
-                    "D. Tabel perhitungan kuantitatif", 
-                    "E. Format cetak label undangan"
-                ], 
-                a: 0, 
-                p: "Columns membagi naskah menjadi beberapa kolom vertikal sejajar seperti pada surat kabar atau majalah." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Tabel ringkasan interaktif di Excel yang sangat handal untuk analisis data penjualan berskala besar dinamakan...",
+                o: ["A. Pivot Table", "B. Chart Grafik", "C. Data Validation", "D. Macro VBA", "E. Sparklines"],
+                a: 0,
+                p: "Pivot Table adalah alat analisis tingkat lanjut untuk merangkum data besar[span_50](start_span)[span_50](end_span)."
             },
-            { 
-                kategori: "Format Teks", 
-                q: "Kombinasi tombol pintas Shift + F3 pada Microsoft Word memiliki fungsi untuk...", 
-                o: [
-                    "A. Mengubah variasi kapitalisasi (Change Case)", 
-                    "B. Membuka panel pencarian kata", 
-                    "C. Mengulangi pengetikan huruf terakhir", 
-                    "D. Menghapus kata di sebelah kanan kursor", 
-                    "E. Membuka direktori penyimpanan file"
-                ], 
-                a: 0, 
-                p: "Shift + F3 secara bergantian mengubah teks terpilih ke UPPERCASE, lowercase, atau Title Case." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Fasilitas grafik visual di dalam Excel yang merepresentasikan perbandingan data angka secara proporsional berbentuk lingkaran adalah...",
+                o: ["A. Pie Chart (Grafik Lingkaran)", "B. Column Chart (Grafik Batang)", "C. Line Chart (Grafik Garis)", "D. Area Chart", "E. Scatter Plot"],
+                a: 0,
+                p: "Pie chart menampilkan perbandingan proporsi data dalam bentuk lingkaran[span_51](start_span)[span_51](end_span)."
             },
-            { 
-                kategori: "Fitur Lanjutan", 
-                q: "Cara tercepat untuk menyimpan dokumen Microsoft Word (.docx) menjadi berkas berformat PDF tanpa software tambahan adalah...", 
-                o: [
-                    "A. Pilih menu File > Save As / Export > PDF", 
-                    "B. Pilih menu File > Print ke mesin fisik", 
-                    "C. Salin teks lalu tempelkan ke web browser", 
-                    "D. Mengubah ekstensi file secara manual", 
-                    "E. Klik tab References > Convert PDF"
-                ], 
-                a: 0, 
-                p: "Microsoft Word menyediakan fitur bawaan Export/Save As ke format PDF secara instan." 
+            {
+                kategori: "5. Penerapan Excel",
+                q: "Manfaat utama dari penerapan Microsoft Excel dalam bidang perkantoran dan bisnis adalah...",
+                o: ["A. Mengolah angka dan laporan keuangan secara cepat & akurat", "B. Membuat desain poster promosi produk cetak", "C. Merekam video presentasi perusahaan secara online", "D. Mengirimkan surat dinas massal ke luar negeri", "E. Mengamankan jaringan internet server kantor"],
+                a: 0,
+                p: "Excel mempermudah pengolahan angka, tabel, dan laporan finansial bisnis secara otomatis[span_52](start_span)[span_52](end_span)."
             }
         ];
 
@@ -774,7 +483,7 @@
         let answersState = [];
         let tempSelectedIdx = null;
 
-        // TEMA GELAP / TERANG
+        // MANAJEMEN TEMA (DARK / LIGHT)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeToggleIcon = document.getElementById('themeToggleIcon');
         const themeToggleText = document.getElementById('themeToggleText');
@@ -805,7 +514,7 @@
             }
         }
 
-        // ENGINE FUNGSI PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -814,18 +523,13 @@
             return array;
         }
 
-        // FUNGSI PENGACAK PILIHAN JAWABAN (A, B, C, D, E) & PEMBARUAN KUNCI JAWABAN
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
         function randomizeQuestionOptions(question) {
             const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
             const correctText = rawOptions[question.a];
 
-            // Acak urutan teks pilihan
             const shuffledRaw = shuffleArray([...rawOptions]);
-            
-            // Pasang ulang label A., B., C., D., E.
             const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
-            
-            // Cari lokasi index kunci jawaban baru
             const newCorrectIndex = shuffledRaw.indexOf(correctText);
 
             return {
@@ -838,14 +542,12 @@
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
-            // 1. Acak urutan soal
             const shuffledSoal = shuffleArray([...bankSoal]);
             const selectedSoal = shuffledSoal.slice(0, maxCount);
             
-            // 2. Acak urutan opsi jawaban A-E secara dinamis
             quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
             
             currentIdx = 0;
@@ -865,8 +567,8 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "APPK";
-            document.getElementById('questionText').textContent = activeQuestion.q;
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "APPK SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
@@ -904,7 +606,7 @@
                 badge.textContent = String.fromCharCode(65 + optIdx);
 
                 const textSpan = document.createElement('span');
-                textSpan.textContent = optStr.substring(3);
+                textSpan.innerHTML = optStr.substring(3);
 
                 btn.appendChild(badge);
                 btn.appendChild(textSpan);
