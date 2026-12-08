@@ -35,8 +35,8 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: Bahasa Inggris (SAS Ganjil)</h2>
-                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai materi buku: Digital Literacies and My Identities, Love Your Environment, dan Healthy Life for a Healthy Living.</p>
+                <h2 class="setup-title">Simulasi Kuis: Bahasa Inggris Kelas XI</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi terbaru: Caption on Social Media Posts, Using Five Sense, Synonym, Giving and Defending Opinion, dan Descriptive Text.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
@@ -45,10 +45,10 @@
                         <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ Unit 1: Digital Literacies and My Identities (Opinions & Netiquette)</div>
-                        <div>✓ Unit 2: Love Your Environment (Descriptive & Exposition Text)</div>
-                        <div>✓ Unit 3: Healthy Life for a Healthy Living (Procedure & Imperatives)</div>
-                        <div>✓ Reading Comprehension, Vocabulary & Grammar Practice</div>
+                        <div>✓ Caption on Social Media Posts (Definition, Purpose & Analysis)</div>
+                        <div>✓ Using Five Sense (5 Panca Indra dalam Kehidupan Sehari-hari)</div>
+                        <div>✓ Synonym & Vocabulary Completion</div>
+                        <div>✓ Giving and Defending Opinion & Descriptive Text</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -60,7 +60,7 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: Bahasa Inggris (SAS Ganjil)</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: Bahasa Inggris Kelas XI</span>
                     <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
@@ -83,7 +83,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Bahasa Inggris.</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Bahasa Inggris Kelas XI.</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -114,363 +114,367 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA 50 SOAL BAHASA INGGRIS (UNIT 1, 2, & 3) -->
+    <!-- BANK DATA 50 SOAL BAHASA INGGRIS (REVISI KISI-KISI KELAS XI) -->
     <script>
         const bankSoal = [
-            // Unit 1: Digital Literacies and My Identities (Soal 1 - 17)
+            // Bagian 1: Caption on Social Media Posts (Soal 1 - 12)
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "What is the best definition of 'digital literacy' in today's modern communication?",
-                o: ["A. The ability to find, evaluate, create, and communicate information responsibly using digital technologies", "B. The skill of repairing broken computer hardware components without using any special tools", "C. The habit of spending entire days playing online video games with anonymous strangers", "D. The process of buying expensive smartphones and tablets every single year without reason", "E. The activity of printing thousands of paper documents from an old office printer machine"],
+                kategori: "Caption on Social Media Posts",
+                q: "What is the best definition of a 'caption' on a social media post?",
+                o: ["A. A short text accompanying a photo, video, or post to explain context or add meaning", "B. A long printed book chapter containing historical biographies of famous leaders", "C. A secret password used to unlock private folders on a personal computer", "D. A technical spreadsheet formula used to calculate monthly company expenses", "E. A legal contract signed by two business companies before starting a project"],
                 a: 0,
-                p: "Digital literacy adalah kemampuan menemukan, mengevaluasi, membuat, dan mengomunikasikan informasi secara bijak melalui teknologi digital."
+                p: "Caption adalah teks singkat yang menyertai gambar, foto, atau unggahan di media sosial untuk memberi konteks, makna, atau pesan tambahan."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Rina: 'What do you think about sharing personal home addresses on public social media profiles?'<br>Dika: '_____. It can put our safety and privacy at serious risk.'",
-                o: ["A. In my opinion, we should never post sensitive personal details publicly", "B. I completely agree that sharing our passwords is a very smart idea", "C. Congratulations on winning the national digital photography competition", "D. Would you mind lending me your charger for a couple of minutes?", "E. Let's meet at the school library tomorrow morning before the first bell"],
+                kategori: "Caption on Social Media Posts",
+                q: "What is the main communicative purpose of writing a caption on a social media post?",
+                o: ["A. To clarify the visual content, share feelings or messages, and engage the audience", "B. To hide the picture completely so followers cannot see what is inside the post", "C. To replace every textbook used by students during classroom lessons", "D. To permanently delete old photos stored in cloud photo galleries", "E. To slow down internet connection speeds when opening social media apps"],
                 a: 0,
-                p: "Ungkapan 'In my opinion...' digunakan untuk menyatakan pendapat (stating opinion) yang sesuai dengan konteks keamanan privasi."
+                p: "Tujuan utama caption adalah memperjelas makna gambar/video, menyampaikan pesan atau perasaan penulis, serta menarik interaksi pembaca."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Which of the following practices shows good 'netiquette' (internet etiquette) when commenting on someone's post?",
-                o: ["A. Using polite, respectful language even when you disagree with the creator's opinion", "B. Writing all words in capital letters to show anger and dominance in the comment section", "C. Spreading unverified rumors to attract more followers to your personal account", "D. Mocking other users' physical appearances to make your friends laugh online", "E. Copying someone else's artwork and claiming it as your own original creation"],
+                kategori: "Caption on Social Media Posts",
+                q: "Read the caption: 'Sunrise at Mount Bromo after a two-hour hike in the freezing morning air. Every tired step is worth the view! #ExploreIndonesia #NatureLovers'<br>What is the writer feeling in this caption?",
+                o: ["A. Grateful and satisfied because the scenic view paid off the exhausting hike", "B. Angry and disappointed because the mountain path was completely closed", "C. Confused and lost because there were no signposts along the trail", "D. Bored and sleepy because nothing happened during the entire trip", "E. Scared and anxious because a heavy storm damaged their camping tent"],
                 a: 0,
-                p: "Netiquette yang baik mengharuskan kita menggunakan bahasa sopan dan menghargai orang lain meskipun berbeda pendapat."
+                p: "Kalimat 'Every tired step is worth the view!' menunjukkan rasa puas dan bersyukur atas pemandangan yang sepadan dengan lelahnya mendaki."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "What does the term 'digital footprint' refer to?",
-                o: ["A. The trail of data and online activities you leave behind whenever you use the internet", "B. A special type of running shoes designed for walking on electronic treadmills", "C. The physical fingerprint scanner used to unlock modern smartphones and laptops", "D. A printed map showing the locations of free Wi-Fi hotspots across the city", "E. The total amount of electricity consumed by a desktop computer in one month"],
+                kategori: "Caption on Social Media Posts",
+                q: "Read the caption: 'Happy World Environment Day! Small daily habits like bringing a reusable tumbler make a big difference for our planet.'<br>What is the purpose of this caption?",
+                o: ["A. To celebrate a special day and inspire readers to adopt eco-friendly habits", "B. To announce a discount sale on electronic gadgets at a local store", "C. To complain about traffic jams in the city center during rush hour", "D. To give instructions on how to assemble a wooden study desk", "E. To report the final score of an international basketball tournament"],
                 a: 0,
-                p: "Digital footprint (jejak digital) adalah rekaman jejak data dan aktivitas yang ditinggalkan pengguna saat berinternet."
+                p: "Caption tersebut memperingati Hari Lingkungan Hidup Sedunia sekaligus mengajak pembaca melakukan kebiasaan ramah lingkungan."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Andi: 'I believe teenagers should limit their screen time before going to bed.'<br>Siska: '_____. Looking at bright screens late at night ruins our sleep quality.'",
-                o: ["A. I couldn't agree more with you", "B. I strongly disagree with that statement", "C. I am sorry to hear about your illness", "D. Thank you for the wonderful birthday gift", "E. Please turn off the air conditioner now"],
+                kategori: "Caption on Social Media Posts",
+                q: "Which element in a social media caption is commonly used to group posts by topic or campaign?",
+                o: ["A. Hashtags (#)", "B. Footnotes", "C. Table of contents", "D. Page numbers", "E. Bibliography"],
                 a: 0,
-                p: "'I couldn't agree more' adalah ekspresi persetujuan penuh (expressing agreement) yang selaras dengan kalimat pendukung Siska."
+                p: "Hashtag (#) digunakan di media sosial untuk menandai topik atau tema agar mudah ditemukan dan dikelompokkan."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Why is it important to verify the source of a viral news article before clicking the 'Share' button?",
-                o: ["A. To prevent the spread of fake news (hoaxes) and misleading information online", "B. To increase the storage capacity of your smartphone memory card automatically", "C. To make sure your internet data quota runs out faster than usual", "D. To delete all previous comments written by other social media users", "E. To change the default language settings of your web browser application"],
+                kategori: "Caption on Social Media Posts",
+                q: "Read the caption: 'Congrats to our robotics team for winning first place at the regional innovation contest! Hard work and teamwork never betray results.'<br>What message does the caption convey?",
+                o: ["A. Celebrating a team victory and emphasizing that dedication and teamwork bring success", "B. Apologizing for canceling the regional robotics contest due to bad weather", "C. Asking followers to donate old computers for a school charity bazaar", "D. Explaining the rules for borrowing science equipment from the lab", "E. Warning students not to join any extracurricular club competitions"],
                 a: 0,
-                p: "Memverifikasi sumber berita mencegah penyebaran berita bohong (hoaks) dan misinformasi."
+                p: "Caption ini menyampaikan ucapan selamat atas juara tim robotika dan menegaskan pentingnya kerja keras serta kerja sama tim."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Which action best protects your online identity from unauthorized hackers?",
-                o: ["A. Creating strong, unique passwords and enabling two-factor authentication (2FA)", "B. Using your exact birth date as the password for every single online account", "C. Writing down your bank PIN and email password on a public sticky note", "D. Clicking every suspicious link sent by unknown numbers via text messages", "E. Logging into your personal email on public computers without logging out"],
+                kategori: "Caption on Social Media Posts",
+                q: "When analyzing a social media caption, which question helps identify the 'target audience'?",
+                o: ["A. Who is the post written for and what kind of tone does it use?", "B. How many megabytes is the original video file size?", "C. Which printer model was used to print the document?", "D. What is the exact battery percentage of the viewer's phone?", "E. How many pages are included in the printed dictionary?"],
                 a: 0,
-                p: "Kata sandi yang kuat dan autentikasi dua faktor (2FA) melindungi akun dari peretasan."
+                p: "Target pembaca dapat dianalisis dari siapa yang dituju oleh pesan dan gaya bahasa yang digunakan dalam caption."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "In a social media bio, what information is safe and appropriate for a high school student to display publicly?",
-                o: ["A. Hobbies, positive interests, and creative achievements", "B. Home street address, phone number, and daily schedule", "C. National identity card number and family bank details", "D. Private passwords and security verification answers", "E. Exact real-time GPS location when home alone"],
+                kategori: "Caption on Social Media Posts",
+                q: "Read the caption: 'Books are quiet companions that open doors to new worlds. Which book are you currently reading this week?'<br>How does the writer engage readers?",
+                o: ["A. By asking an open question inviting followers to share what they are reading", "B. By listing complicated mathematical formulas without any explanation", "C. By telling followers to turn off their phones and never read again", "D. By posting a random list of unrelated grocery store items", "E. By ending the post with a formal legal disclaimer paragraph"],
                 a: 0,
-                p: "Hobi dan minat positif aman dibagikan di bio, sedangkan alamat, nomor telepon, dan data sensitif harus dirahasiakan."
+                p: "Penulis mengajak interaksi pembaca dengan mengajukan pertanyaan terbuka mengenai buku yang sedang dibaca."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Budi: 'From my point of view, online learning platforms help students access study materials easily.'<br>The underlined phrase 'From my point of view' is used to...",
-                o: ["A. Express a personal opinion", "B. Ask for someone's help", "C. Refuse an invitation politely", "D. Give an urgent command", "E. Apologize for a mistake"],
+                kategori: "Caption on Social Media Posts",
+                q: "A good caption for a graduation photo usually expresses...",
+                o: ["A. Pride, gratitude to teachers and parents, and hopes for the future", "B. Complaints about homework assignments from the previous semester", "C. Step-by-step instructions on how to cook fried rice at home", "D. Weather forecasts for coastal areas during the rainy season", "E. Technical specifications of a new desktop monitor"],
                 a: 0,
-                p: "'From my point of view' adalah frasa standar untuk menyampaikan pendapat pribadi."
+                p: "Caption kelulusan umumnya memuat rasa bangga, terima kasih kepada guru/orang tua, dan harapan ke depan."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "What is 'cyberbullying'?",
-                o: ["A. Repeatedly sending mean, hurtful, or threatening messages to someone via digital devices", "B. Helping classmates understand difficult math formulas through a group video call", "C. Designing educational posters using free graphic design websites for school projects", "D. Reporting spam accounts to platform moderators to keep the community safe", "E. Participating in an online coding competition organized by the Ministry of Education"],
+                kategori: "Caption on Social Media Posts",
+                q: "If a photo shows students planting trees along a riverbank, which caption fits the context best?",
+                o: ["A. 'Greening our riverbanks together to keep the water clean and prevent erosion.'", "B. 'Waiting at the train station for the morning commuter train to arrive.'", "C. 'Testing a new recipe for chocolate cookies in the kitchen oven.'", "D. 'Enjoying a quiet afternoon reading comics inside the living room.'", "E. 'Checking out new sneakers at the shopping mall shoe store.'"],
                 a: 0,
-                p: "Cyberbullying adalah perundungan yang dilakukan menggunakan perangkat digital atau media sosial."
+                p: "Caption tersebut sesuai dengan konteks foto menanam pohon di tepi sungai untuk menjaga kebersihan air dan mencegah erosi."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Read the short text: 'Before posting a photo of your friend online, always ask for their permission first. Respecting others' boundaries builds trust in both real and digital worlds.'<br>What is the main message of the text?",
-                o: ["A. We must respect other people's privacy and ask consent before sharing their photos", "B. Taking photos with friends is strictly forbidden in modern social media", "C. Digital cameras are much better than smartphone cameras for portraits", "D. Trust between friends can only be built through offline face-to-face meetings", "E. Posting photos online requires paying a monthly subscription fee"],
+                kategori: "Caption on Social Media Posts",
+                q: "Why should a social media caption match the photo or video it accompanies?",
+                o: ["A. So the message is clear, consistent, and not misleading to viewers", "B. Because social media apps block posts with different topics", "C. Because photos cannot be uploaded without a long essay attached", "D. To make the image appear blurry and upside down on screen", "E. To hide the date when the picture was originally taken"],
                 a: 0,
-                p: "Pesan utama teks tersebut adalah menghormati privasi orang lain dengan meminta izin sebelum mengunggah foto mereka."
+                p: "Kesesuaian antara caption dan gambar/video membuat pesan jelas, konsisten, dan tidak menyesatkan audiens."
             },
             {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Which of the following is an example of 'plagiarism' in digital academic work?",
-                o: ["A. Copying an entire article from a website and submitting it as your own essay without citing the source", "B. Reading several online journals to gather background knowledge before writing your own summary", "C. Quoting a famous scientist's statement and properly writing the author's name and publication year", "D. Asking your English teacher to check the grammar of your original paragraph draft", "E. Creating your own infographic chart based on official statistical data with proper attribution"],
+                kategori: "Caption on Social Media Posts",
+                q: "Read the caption: 'Don't judge a book by its cover—and don't judge a journey by a single slow day. Keep moving forward, one step at a time.'<br>What is the tone of this caption?",
+                o: ["A. Encouraging and motivational", "B. Sarcastic and mocking", "C. Indifferent and careless", "D. Fearful and pessimistic", "E. Formal and legalistic"],
                 a: 0,
-                p: "Plagiarisme adalah menyalin karya orang lain tanpa mencantumkan sumber dan mengakuinya sebagai karya sendiri."
-            },
-            {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Maya: 'Do you think influencers have a big impact on teenagers' self-identity?'<br>Lia: '_____. Many teens copy their fashion styles and daily habits.'",
-                o: ["A. Yes, I personally think they influence youth culture strongly", "B. No, I don't know where the nearest bus station is located", "C. Excuse me, could you pass me the salt and pepper please?", "D. I am planning to visit my grandparents next weekend", "E. Happy graduation! Wish you all the best for your future"],
-                a: 0,
-                p: "Jawaban Lia memberikan pendapat setuju yang nyambung dengan kalimat penjelas berikutnya."
-            },
-            {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "The word 'authentic' in the sentence 'Building an authentic online identity means being true to your real values' is closest in meaning to...",
-                o: ["A. Genuine and real", "B. Fake and dishonest", "C. Expensive and luxurious", "D. Complicated and noisy", "E. Temporary and weak"],
-                a: 0,
-                p: "'Authentic' berarti asli, tulus, atau sesuai dengan jati diri sebenarnya (genuine)."
-            },
-            {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "Which sentence uses the correct Simple Present Tense to describe a digital habit?",
-                o: ["A. She checks reputable news websites every morning to stay informed", "B. She checking reputable news websites every morning to stay informed", "C. She check reputable news websites every morning to stay informed", "D. She was check reputable news websites every morning to stay informed", "E. She have checked reputable news websites every morning to stay informed"],
-                a: 0,
-                p: "Subjek orang ketiga tunggal ('She') pada Simple Present Tense menggunakan kata kerja berakhiran -s ('checks')."
-            },
-            {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "What should you do if you encounter hate speech or cyberbullying on a social media platform?",
-                o: ["A. Block the perpetrator, report the harmful content, and support the victim", "B. Reply with even harsher insults to win the online argument", "C. Share the bullying post widely so everyone can laugh at it", "D. Delete all your own school assignments from your computer", "E. Give your account password to the bully to stop the messages"],
-                a: 0,
-                p: "Langkah bijak menghadapi cyberbullying adalah memblokir pelaku, melaporkan konten, dan mendukung korban."
-            },
-            {
-                kategori: "Unit 1: Digital Literacies & My Identities",
-                q: "In expressing disagreement politely during a class discussion about digital media, you can say...",
-                o: ["A. I see your point, however I have a different perspective on that issue", "B. Your idea is completely terrible and nobody should listen to you", "C. Shut up and let me speak because I am always right about everything", "D. That is the worst opinion I have ever heard in my entire life", "E. You clearly don't understand anything about modern technology"],
-                a: 0,
-                p: "'I see your point, however...' adalah cara sopan untuk menyampaikan ketidaksetujuan dalam diskusi."
+                p: "Nada caption tersebut bersifat menyemangati dan memotivasi (encouraging and motivational) agar terus melangkah maju."
             },
 
-            // Unit 2: Love Your Environment (Soal 18 - 34)
+            // Bagian 2: Using Five Sense (Soal 13 - 22)
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "What is the main purpose of an Analytical Exposition text about environmental protection?",
-                o: ["A. To persuade the readers that protecting the environment is an important issue that needs attention", "B. To entertain the readers with a fictional fairy tale about talking forest animals", "C. To tell the chronological biography of a famous environmental scientist", "D. To describe the step-by-step recipe for cooking traditional organic soup", "E. To report yesterday's football match score between two local school teams"],
+                kategori: "Using Five Sense",
+                q: "Which of the following are the five senses ('five sense') in English?",
+                o: ["A. Sight, hearing, smell, taste, and touch", "B. Reading, writing, speaking, listening, and viewing", "C. Adding, subtracting, multiplying, dividing, and counting", "D. Walking, running, jumping, swimming, and cycling", "E. Planning, organizing, leading, controlling, and evaluating"],
                 a: 0,
-                p: "Analytical Exposition bertujuan meyakinkan pembaca bahwa suatu topik/isu (seperti pelestarian lingkungan) penting untuk diperhatikan."
+                p: "Lima panca indra (five senses) adalah sight (penglihatan), hearing (pendengaran), smell (penciuman), taste (pengecapan), dan touch (peraba)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "What are the three generic structures of an Analytical Exposition text in the correct order?",
-                o: ["A. Thesis, Arguments, and Reiteration", "B. Orientation, Complication, and Resolution", "C. Identification and Description", "D. Goal, Materials, and Steps", "E. General Classification and Description"],
+                kategori: "Using Five Sense",
+                q: "The sentence 'The golden sunlight shone brightly across the calm blue lake' appeals primarily to the sense of...",
+                o: ["A. Sight", "B. Taste", "C. Smell", "D. Touch", "E. Hearing"],
                 a: 0,
-                p: "Struktur Analytical Exposition terdiri dari Thesis (pernyataan pendapat), Arguments (argumen pendukung), dan Reiteration (penegasan ulang)."
+                p: "Kata 'golden sunlight', 'shone brightly', dan 'calm blue lake' menggambarkan detail visual yang ditangkap indra penglihatan (sight)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Read the text: 'Single-use plastic bags take hundreds of years to decompose in landfills. Moreover, plastic waste often ends up in oceans, harming marine turtles and fish. Therefore, reducing plastic consumption is essential for saving our planet.'<br>What is the main idea of the paragraph?",
-                o: ["A. Reducing single-use plastic is crucial because it pollutes land and harms marine life", "B. Marine turtles and fish love eating colorful plastic bags in the deep ocean", "C. Landfills are the best places to store unlimited amounts of plastic waste forever", "D. Single-use plastic bags decompose completely within just two or three days", "E. Plastic factories should produce more single-use bags for daily shopping"],
+                kategori: "Using Five Sense",
+                q: "The sentence 'A warm breeze of freshly baked cinnamon bread drifted from the bakery' appeals to the sense of...",
+                o: ["A. Smell", "B. Sight", "C. Hearing", "D. Touch", "E. Balance"],
                 a: 0,
-                p: "Ide pokok paragraf tersebut adalah pentingnya mengurangi plastik sekali pakai karena sulit terurai dan membahayakan biota laut."
+                p: "Aroma roti kayu manis yang baru dipanggang merujuk pada indra penciuman (smell)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "The 3R principle in waste management stands for...",
-                o: ["A. Reduce, Reuse, and Recycle", "B. Read, Rewrite, and Remember", "C. Run, Rest, and Recover", "D. Remove, Replace, and Repair", "E. Return, Refund, and Reward"],
+                kategori: "Using Five Sense",
+                q: "Which sentence uses sensory details related to 'hearing' (sound)?",
+                o: ["A. Birds chirped melodiously in the tall trees while waves crashed softly on the shore", "B. The ripe mango tasted sweet and slightly sour on my tongue", "C. The rough bark of the old banyan tree felt coarse against my palm", "D. Bright neon lanterns glowed along the narrow night market street", "E. The scent of rain on dry soil filled the quiet garden"],
                 a: 0,
-                p: "3R dalam pengelolaan sampah lingkungan adalah Reduce (mengurangi), Reuse (menggunakan kembali), dan Recycle (mendaur ulang)."
+                p: "Kicauan burung ('chirped') dan deburan ombak ('crashed softly') berkaitan dengan indra pendengaran (hearing)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Which of the following activities is an example of 'Reusing' in daily life?",
-                o: ["A. Bringing your own washable tumbler bottle and cloth tote bag when shopping", "B. Throwing away plastic water bottles after taking only a single sip", "C. Burning dry leaves and plastic wrappers in the backyard every afternoon", "D. Leaving the water tap running while brushing your teeth in the morning", "E. Buying individually wrapped snacks in excessive plastic packaging daily"],
+                kategori: "Using Five Sense",
+                q: "The phrase 'icy cold water' and 'velvety soft petals' describe sensations perceived through the sense of...",
+                o: ["A. Touch", "B. Smell", "C. Sight", "D. Hearing", "E. Direction"],
                 a: 0,
-                p: "Membawa botol minum dan tas belanja kain yang bisa dipakai berulang kali adalah contoh penerapan Reuse."
+                p: "Sensasi dingin es ('icy cold') dan lembut ('velvety soft') dirasakan oleh indra peraba (touch)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "What is 'deforestation' and why is it dangerous for the Earth's climate?",
-                o: ["A. The large-scale clearing of forests, which increases carbon dioxide and causes global warming", "B. The activity of planting thousands of new mangrove trees along coastal beaches", "C. The process of protecting endangered wild animals inside national conservation parks", "D. The construction of solar panel power plants in dry desert regions", "E. The natural seasonal falling of autumn leaves in temperate forest areas"],
+                kategori: "Using Five Sense",
+                q: "Which word is most closely associated with the sense of 'taste'?",
+                o: ["A. Bitter", "B. Loud", "C. Bright", "D. Fragrant", "E. Smooth"],
                 a: 0,
-                p: "Deforestation adalah penggundulan hutan skala besar yang meningkatkan emisi karbon dan memicu pemanasan global."
+                p: "'Bitter' (pahit) adalah kata sifat rasa yang berkaitan dengan indra pengecapan (taste)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "In a Descriptive Text about a clean tourist destination (e.g., Raja Ampat or a green city park), what is the function of the 'Identification' paragraph?",
-                o: ["A. To introduce the specific place or object that is going to be described", "B. To summarize the moral lesson at the very end of the story", "C. To list the negative criticisms from disappointed foreign tourists", "D. To explain the chemical formula of ocean saltwater in detail", "E. To persuade readers to buy expensive plane tickets immediately"],
+                kategori: "Using Five Sense",
+                q: "Why do writers use the five senses ('five sense') in daily descriptions and captions?",
+                o: ["A. To make descriptions more vivid, lively, and easy for readers to imagine", "B. To make sentences grammatically incorrect and confusing to read", "C. To avoid using any adjectives or descriptive words in a paragraph", "D. To shorten a story until it has no meaning at all", "E. To replace punctuation marks like periods and commas"],
                 a: 0,
-                p: "Bagian Identification memperkenalkan objek atau tempat spesifik yang akan dideskripsikan."
+                p: "Penggunaan lima panca indra membuat penggambaran lebih hidup, jelas, dan mudah dibayangkan pembaca."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Which internal conjunction is commonly used to add another supporting argument in an environmental exposition text?",
-                o: ["A. Furthermore / In addition", "B. Once upon a time", "C. Suddenly / Unexpectedly", "D. Meanwhile / Yesterday", "E. Congratulations / Best wishes"],
+                kategori: "Using Five Sense",
+                q: "Read the sentence: 'The hot soup tasted savory and spicy after adding fresh chili and garlic.'<br>Which sense is highlighted in this sentence?",
+                o: ["A. Taste", "B. Sight", "C. Hearing", "D. Smell", "E. Touch"],
                 a: 0,
-                p: "Kata hubung seperti 'Furthermore' dan 'In addition' digunakan untuk menambahkan argumen pendukung."
+                p: "Kata 'tasted savory and spicy' menggambarkan rasa gurih dan pedas melalui indra pengecapan (taste)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Read the sentence: 'Clogging drainage systems with household garbage triggers severe urban flooding during the rainy season.'<br>The word 'triggers' is closest in meaning to...",
-                o: ["A. Causes", "B. Prevents", "C. Solves", "D. Cleans", "E. Protects"],
+                kategori: "Using Five Sense",
+                q: "Which of the following describes a 'smell' sensation in everyday life?",
+                o: ["A. The fragrant aroma of blooming jasmine flowers after the rain", "B. The loud ringing sound of the school bell at seven o'clock", "C. The sharp prickly feeling of holding a cactus stem barehanded", "D. The sour taste of fresh lime juice mixed into warm tea", "E. The sparkling reflection of city lights on the wet asphalt"],
                 a: 0,
-                p: "Kata 'triggers' (memicu) memiliki makna terdekat dengan 'causes' (menyebabkan)."
+                p: "'Fragrant aroma of blooming jasmine flowers' merujuk pada bau harum yang ditangkap indra penciuman (smell)."
             },
             {
-                kategori: "Unit 2: Love Your Environment",
-                q: "How can students contribute to energy conservation at school?",
-                o: ["A. Turning off classroom lights, fans, and projectors when leaving the room", "B. Turning on all air conditioners at the lowest temperature even when the room is empty", "C. Leaving computer monitors turned on overnight after computer lab classes", "D. Opening all classroom windows wide while the air conditioner is running", "E. Wasting clean water in the school restroom sinks after washing hands"],
+                kategori: "Using Five Sense",
+                q: "Read the sentence: 'Thunder rumbled loudly in the distance before heavy raindrops tapped on the windowpane.'<br>Which two senses are featured here?",
+                o: ["A. Hearing (rumbled loudly, tapped)", "B. Taste (sweet, salty)", "C. Smell (fragrant, smoky)", "D. Sight (colorful, bright)", "E. Touch (slippery, sticky)"],
                 a: 0,
-                p: "Mematikan lampu, kipas, dan proyektor saat ruangan tidak dipakai adalah bentuk penghematan energi di sekolah."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "What is 'composting'?",
-                o: ["A. Turning organic waste like food scraps and dry leaves into nutrient-rich fertilizer for plants", "B. Dumping toxic factory chemicals directly into nearby rivers and lakes", "C. Melting old aluminum cans in high-temperature industrial furnaces", "D. Collecting used batteries and broken electronics in plastic trash bags", "E. Spraying synthetic chemical pesticides on backyard vegetable gardens"],
-                a: 0,
-                p: "Composting adalah proses mengolah sampah organik (sisa makanan/daun) menjadi pupuk kompos alami."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Which sentence is grammatically correct in Passive Voice for an environmental campaign?",
-                o: ["A. Millions of trees are planted every year to restore damaged forests", "B. Millions of trees is planted every year to restore damaged forests", "C. Millions of trees are plant every year to restore damaged forests", "D. Millions of trees planting every year to restore damaged forests", "E. Millions of trees was plant every year to restore damaged forests"],
-                a: 0,
-                p: "Subjek jamak ('Millions of trees') menggunakan to be 'are' + Verb 3 ('planted') dalam kalimat pasif."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Why are mangrove forests crucial for coastal communities?",
-                o: ["A. They prevent coastal erosion, absorb carbon, and protect shorelines from big waves", "B. They block fishermen from ever sailing out to the open sea", "C. They increase saltwater intrusion into residential freshwater wells", "D. They cause severe sandstorms during the dry summer months", "E. They destroy coral reefs located near tropical islands"],
-                a: 0,
-                p: "Hutan bakau (mangrove) mencegah abrasi pantai, menyerap karbon, dan menahan gelombang besar."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Choose the best concluding statement (Reiteration) for an essay titled 'Why We Must Save Water':",
-                o: ["A. In conclusion, conserving water today ensures a sustainable future for generations to come", "B. First of all, water covers about seventy percent of the Earth's surface area", "C. Yesterday, my brother forgot to close the bathroom faucet before going to school", "D. Have you ever visited a hydroelectric power plant near a large mountain dam?", "E. Water is composed of two hydrogen atoms bonded to one oxygen atom"],
-                a: 0,
-                p: "'In conclusion...' menegaskan kembali tesis bahwa menghemat air sangat penting demi masa depan."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "The term 'renewable energy' refers to energy sources such as...",
-                o: ["A. Solar power, wind energy, and hydropower that naturally replenish themselves", "B. Coal, petroleum, and natural gas that will eventually run out", "C. Single-use alkaline batteries used in small electronic remote controls", "D. Burning plastic waste in open fields to generate heat", "E. Diesel fuel burned by heavy trucks and cargo ships"],
-                a: 0,
-                p: "Energi terbarukan (renewable energy) meliputi tenaga surya, angin, dan air yang dapat diperbarui secara alami."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "What does the word 'biodegradable' mean?",
-                o: ["A. Capable of being decomposed naturally by bacteria or other living organisms", "B. Impossible to break down even after thousands of years in the soil", "C. Made entirely from heavy synthetic metals and toxic industrial plastics", "D. Dangerous radioactive waste produced by nuclear power reactors", "E. Resistant to fire, water, and extreme weather conditions forever"],
-                a: 0,
-                p: "Biodegradable berarti dapat terurai secara alami oleh mikroorganisme di alam."
-            },
-            {
-                kategori: "Unit 2: Love Your Environment",
-                q: "Look at the sign in a city park: 'KEEP OFF THE GRASS & DISPOSE OF TRASH IN THE BINS PROVIDED.'<br>What is the communicative purpose of this notice?",
-                o: ["A. To instruct visitors to protect the park plants and maintain cleanliness", "B. To invite visitors to have a barbecue picnic directly on the grass", "C. To advertise a new gardening tool store located near the park gate", "D. To inform visitors that the city park is permanently closed for renovation", "E. To encourage visitors to leave their plastic bottles on the wooden benches"],
-                a: 0,
-                p: "Pemberitahuan tersebut bertujuan menginstruksikan pengunjung agar tidak menginjak rumput dan membuang sampah pada tempatnya."
+                p: "Suara gemuruh guntur ('rumbled loudly') dan ketukan rintik hujan ('tapped') menonjolkan indra pendengaran (hearing)."
             },
 
-            // Unit 3: Healthy Life for a Healthy Living (Soal 35 - 50)
+            // Bagian 3: Synonym & Vocabulary Completion (Soal 23 - 33)
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "What is the social function of a Procedure Text about healthy tips or nutritious recipes?",
-                o: ["A. To explain how to do or make something through a sequence of clear steps", "B. To persuade readers to buy expensive imported vitamin supplements", "C. To tell an amusing story about a doctor who was afraid of needles", "D. To describe the history of traditional hospitals in ancient Greece", "E. To argue that fast food is healthier than home-cooked vegetables"],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the closest synonym for the word 'enormous' in 'The stadium was filled with an enormous crowd'?",
+                o: ["A. Huge", "B. Tiny", "C. Narrow", "D. Empty", "E. Quiet"],
                 a: 0,
-                p: "Procedure Text bertujuan menjelaskan cara membuat atau melakukan sesuatu secara berurutan."
+                p: "'Enormous' berarti sangat besar/raksasa, sehingga sinonim terdekatnya adalah 'huge'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Which of the following is the correct generic structure of a Procedure Text?",
-                o: ["A. Goal, Materials/Ingredients, and Steps", "B. Thesis, Arguments, and Reiteration", "C. Orientation, Events, and Re-orientation", "D. Abstract, Orientation, Crisis, and Reaction", "E. Issue, Arguments For, Arguments Against, and Conclusion"],
+                kategori: "Synonym & Vocabulary",
+                q: "Choose the correct word to complete the sentence: 'Please _____ your assignment before Friday afternoon so the teacher can check it on time.'",
+                o: ["A. submit", "B. forget", "C. hide", "D. destroy", "E. ignore"],
                 a: 0,
-                p: "Struktur Procedure Text terdiri dari Goal (tujuan), Materials/Ingredients (bahan/alat), dan Steps (langkah-langkah)."
+                p: "'Submit' (mengumpulkan/menyerahkan) adalah kosakata yang tepat untuk melengkapi kalimat tersebut."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Which sentence is an 'Imperative Sentence' commonly found in a healthy lifestyle guide?",
-                o: ["A. Drink at least eight glasses of clean water every day to stay hydrated!", "B. She usually drinks eight glasses of clean water every single day.", "C. Why do human bodies need clean water to function properly?", "D. Drinking clean water is one of the best habits for our kidneys.", "E. Yesterday, I drank two liters of mineral water after jogging."],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the synonym of the word 'ancient' in 'They visited an ancient temple built centuries ago'?",
+                o: ["A. Old", "B. Modern", "C. Brand-new", "D. Portable", "E. Fragile"],
                 a: 0,
-                p: "Kalimat imperatif (perintah/anjuran) diawali dengan kata kerja dasar (Verb 1) seperti 'Drink...'."
+                p: "'Ancient' berarti kuno atau sangat tua, yang bersinonim dengan 'old'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Read the recipe step: '_____, wash the fresh spinach and apples thoroughly under running water. _____, cut them into small pieces before putting them into the blender.'<br>Which temporal conjunctions best complete the blanks?",
-                o: ["A. First / Next", "B. However / Although", "C. Because / Therefore", "D. Finally / In conclusion", "E. Unless / Whereas"],
+                kategori: "Synonym & Vocabulary",
+                q: "Complete the sentence: 'We need to _____ clean water because droughts can happen during the dry season.'",
+                o: ["A. conserve", "B. waste", "C. pollute", "D. spill", "E. drain"],
                 a: 0,
-                p: "Konjungsi urutan waktu (temporal conjunctions) seperti 'First' dan 'Next' menunjukkan urutan langkah kerja."
+                p: "'Conserve' (menghemat/melestarikan) tepat digunakan untuk menjaga ketersediaan air bersih."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Why is getting 7 to 9 hours of quality sleep every night essential for teenagers?",
-                o: ["A. It helps brain consolidation, boosts immune function, and restores physical energy", "B. It causes chronic fatigue and lowers concentration during morning school lessons", "C. It increases the risk of heart disease and weakens muscle recovery", "D. It prevents the body from absorbing essential vitamins from breakfast", "E. It makes teenagers feel sleepy and unproductive throughout the entire afternoon"],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the closest synonym for 'rapid' in 'Technology is developing at a rapid pace'?",
+                o: ["A. Fast", "B. Slow", "C. Rare", "D. Weak", "E. Dull"],
                 a: 0,
-                p: "Tidur cukup 7-9 jam membantu pemulihan energi fisik, memperkuat sistem imun, dan menjaga konsentrasi otak."
+                p: "'Rapid' berarti cepat, sehingga sinonimnya adalah 'fast'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "What is a 'balanced diet'?",
-                o: ["A. Eating a variety of foods in the right proportions, including carbs, proteins, healthy fats, vitamins, and minerals", "B. Skipping breakfast and lunch every day while only drinking sweet iced tea", "C. Eating exclusively fried fast food and sugary snacks for three meals a day", "D. Consuming only plain white rice without any vegetables, fruits, or proteins", "E. Drinking five cans of high-caffeine energy drinks before doing morning exercise"],
+                kategori: "Synonym & Vocabulary",
+                q: "Complete the sentence: 'The museum guide gave a _____ explanation about the traditional woven fabrics.'",
+                o: ["A. clear", "B. blurry", "C. noisy", "D. sour", "E. heavy"],
                 a: 0,
-                p: "Balanced diet adalah pola makan gizi seimbang yang mencakup karbohidrat, protein, lemak sehat, vitamin, dan mineral."
+                p: "'Clear' (jelas) cocok melengkapi kalimat mengenai penjelasan pemandu wisata."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Read the text: 'Regular aerobic exercise, such as brisk walking, cycling, or swimming for 30 minutes a day, strengthens your heart muscle and improves blood circulation. Furthermore, physical activity releases endorphins that reduce stress and boost your mood.'<br>According to the text, what is the mental health benefit of regular exercise?",
-                o: ["A. It releases endorphins that help reduce stress and improve mood", "B. It replaces the need to drink water during hot summer days", "C. It causes severe muscle cramps and increases daily anxiety levels", "D. It makes people feel isolated from their friends and family members", "E. It requires buying expensive gym memberships to be effective"],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the synonym of the word 'beneficial' in 'Regular reading is beneficial for expanding your vocabulary'?",
+                o: ["A. Helpful", "B. Harmful", "C. Careless", "D. Doubtful", "E. Pointless"],
                 a: 0,
-                p: "Teks menyebutkan bahwa aktivitas fisik melepaskan hormon endorfin yang mengurangi stres dan meningkatkan suasana hati."
+                p: "'Beneficial' berarti bermanfaat atau berguna, yang bersinonim dengan 'helpful'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "The word 'nutritious' in 'Eating nutritious meals fuels your body for daily activities' has the opposite meaning (antonym) to...",
-                o: ["A. Unhealthy / Junk", "B. Wholesome / Nourishing", "C. Fresh / Organic", "D. Delicious / Tasty", "E. Natural / Pure"],
+                kategori: "Synonym & Vocabulary",
+                q: "Complete the sentence: 'Always _____ safety rules when conducting experiments in the chemistry laboratory.'",
+                o: ["A. follow", "B. break", "C. erase", "D. invent", "E. doubt"],
                 a: 0,
-                p: "Lawan kata dari 'nutritious' (bergizi) adalah 'unhealthy' atau makanan rendah gizi (junk food)."
+                p: "'Follow' (mematuhi/mengikuti) tepat dipasangkan dengan 'safety rules'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "What is the main danger of a 'sedentary lifestyle' (sitting too long without physical activity)?",
-                o: ["A. It increases the risk of obesity, heart disease, and metabolic disorders", "B. It builds strong abdominal muscles and improves cardiovascular endurance", "C. It guarantees a long, healthy life without ever needing medical checkups", "D. It lowers blood sugar levels and prevents weight gain automatically", "E. It improves posture and prevents lower back pain permanently"],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the closest synonym for 'calm' in 'The sea was calm and peaceful early in the morning'?",
+                o: ["A. Tranquil", "B. Stormy", "C. Angry", "D. Chaotic", "E. Rough"],
                 a: 0,
-                p: "Gaya hidup kurang gerak (sedentary lifestyle) meningkatkan risiko obesitas, penyakit jantung, dan gangguan metabolisme."
+                p: "'Calm' (tenang) memiliki sinonim 'tranquil' atau 'peaceful'."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Doctor: 'You look pale and exhausted. You should take a rest and avoid staying up late.'<br>The modal verb 'should' in the doctor's sentence expresses...",
-                o: ["A. Advice or recommendation", "B. Past ability", "C. Strict prohibition", "D. Future prediction", "E. Permission request"],
+                kategori: "Synonym & Vocabulary",
+                q: "Complete the sentence: 'Students should _____ unreliable websites when searching for scientific facts.'",
+                o: ["A. avoid", "B. trust", "C. worship", "D. borrow", "E. mend"],
                 a: 0,
-                p: "Modal 'should' digunakan untuk memberikan saran atau anjuran kesehatan (advice)."
+                p: "'Avoid' (menghindari) adalah kata yang tepat untuk situs web yang tidak dapat dipercaya."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Which of the following is the healthiest way to manage academic stress as a student?",
-                o: ["A. Practicing time management, exercising regularly, and talking to supportive friends or counselors", "B. Staying awake for 48 hours straight while drinking excessive amounts of coffee", "C. Bottling up all your worries alone and refusing to ask for help when overwhelmed", "D. Procrastinating on all school assignments until ten minutes before the deadline", "E. Eating large amounts of sugary junk food every time you feel anxious"],
+                kategori: "Synonym & Vocabulary",
+                q: "What is the synonym of 'assist' in 'Can you assist me in carrying these books to the library?'",
+                o: ["A. Help", "B. Block", "C. Scold", "D. Delay", "E. Refuse"],
                 a: 0,
-                p: "Mengatur waktu dengan baik, berolahraga teratur, dan berbagi cerita dengan orang terdekat adalah cara sehat mengelola stres."
+                p: "'Assist' berarti membantu, sehingga sinonim terdekatnya adalah 'help'."
+            },
+
+            // Bagian 4: Giving and Defending Opinion (Soal 34 - 42)
+            {
+                kategori: "Giving & Defending Opinion",
+                q: "Rafi: 'I think school uniforms help students focus on learning rather than fashion.'<br>Tama: '_____. Uniforms also create equality among students from different backgrounds.'",
+                o: ["A. I agree with you because they reduce social comparison at school", "B. I don't know what time the train leaves for Surabaya today", "C. Thank you for lending me your umbrella during the rain", "D. Please turn on the ceiling fan because the room is warm", "E. Happy birthday! May all your wishes come true this year"],
+                a: 0,
+                p: "Tama memberikan dukungan/pendapat yang sejalan dengan Rafi mengenai manfaat seragam sekolah."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "In a recipe for making a healthy fruit smoothie, what does the instruction 'Blend until smooth' mean?",
-                o: ["A. Mix the ingredients in a blender until the texture becomes completely even and creamy", "B. Chop the fruits with a wooden spoon until they turn into solid ice cubes", "C. Boil the fruit slices in hot water for two hours before serving", "D. Peel the banana skins and throw the fruit away into the trash bin", "E. Freeze the whole blender jar inside the refrigerator overnight"],
+                kategori: "Giving & Defending Opinion",
+                q: "When someone challenges your opinion in a debate, how do you 'defend your opinion' effectively?",
+                o: ["A. Present clear reasons, facts, or examples while remaining polite and calm", "B. Shout loudly and insult the other speaker's personal character", "C. Walk out of the room and refuse to listen to any counterarguments", "D. Change your statement into something completely unrelated to the topic", "E. Pretend not to hear the question asked by the moderator"],
                 a: 0,
-                p: "'Blend until smooth' berarti menghaluskan bahan-bahan di dalam blender hingga teksturnya lembut dan merata."
+                p: "Mempertahankan pendapat (defending opinion) yang baik dilakukan dengan alasan logis, data/contoh, dan sikap santun."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Why should we limit the consumption of added sugars and sugary sodas?",
-                o: ["A. Excessive sugar intake leads to tooth decay, weight gain, and type 2 diabetes", "B. Sugar provides essential dietary fiber and builds strong bone density", "C. Sugary sodas hydrate the body much better than pure mineral water", "D. Consuming high sugar cures common colds and viral infections instantly", "E. Added sugars lower blood pressure and protect liver function"],
+                kategori: "Giving & Defending Opinion",
+                q: "Nadia: 'Some people say homework is unnecessary. What is your view?'<br>Bima: '_____. Homework helps us practice what we learned in class.'",
+                o: ["A. In my view, moderate homework reinforces our understanding of the lesson", "B. I am sorry I broke your ruler by accident yesterday", "C. Could you repeat that address because the signal is weak?", "D. Let's buy two tickets for the afternoon movie show", "E. That jacket looks very warm for a cold winter night"],
                 a: 0,
-                p: "Konsumsi gula berlebih memicu kerusakan gigi, kenaikan berat badan, dan risiko diabetes tipe 2."
+                p: "'In my view...' menyatakan pendapat sekaligus memberikan alasan untuk mempertahankannya."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Which action demonstrates good personal hygiene to prevent infectious diseases?",
-                o: ["A. Washing hands with soap and clean water before eating and after using the restroom", "B. Sharing personal toothbrushes and bath towels with other people", "C. Coughing and sneezing openly without covering your mouth and nose", "D. Wearing the same unwashed sports uniform for an entire week", "E. Touching your eyes and face with dirty hands after handling garbage"],
+                kategori: "Giving & Defending Opinion",
+                q: "Dina: 'I don't think students should bring smartphones to school.'<br>Raka: 'I see your point, _____ I believe smartphones can be useful learning tools when used wisely.'",
+                o: ["A. but", "B. so", "C. because", "D. since", "E. therefore"],
                 a: 0,
-                p: "Mencuci tangan dengan sabun sebelum makan dan setelah dari toilet adalah kebiasaan higienis utama pencegah penyakit."
+                p: "Konjungsi 'but' menghubungkan pengakuan sudut pandang lawan dengan pendapat pembelaan yang berbeda."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "Complete the healthy tip: 'If you want to maintain good eyesight while studying on a laptop, _____ every 20 minutes to look at something 20 feet away for 20 seconds.'",
-                o: ["A. take a short break", "B. took a short break", "C. taking a short break", "D. taken a short break", "E. takes a short break"],
+                kategori: "Giving & Defending Opinion",
+                q: "Which expression is appropriate for 'giving an opinion' during a group project discussion?",
+                o: ["A. 'I feel that we should divide the research tasks equally among all members.'", "B. 'Where did you put my blue pen five minutes ago?'", "C. 'Close the window before the wind blows the papers away.'", "D. 'Congratulations on passing the university entrance test!'", "E. 'I'm afraid I can't attend the party due to a family trip.'"],
                 a: 0,
-                p: "Klausa utama dalam kalimat perintah bersyarat (Conditional Type 1 imperative) menggunakan kata kerja dasar 'take'."
+                p: "'I feel that...' adalah ungkapan yang tepat untuk menyampaikan pendapat saat diskusi kelompok."
             },
             {
-                kategori: "Unit 3: Healthy Life for a Healthy Living",
-                q: "What is the benefit of eating foods rich in dietary fiber, such as whole grains, vegetables, and fruits?",
-                o: ["A. It supports healthy digestion and helps prevent constipation", "B. It slows down metabolism and causes severe stomach cramps", "C. It replaces the need for oxygen during heavy aerobic workouts", "D. It increases bad cholesterol levels in human blood vessels", "E. It dehydrates the body and weakens the immune system"],
+                kategori: "Giving & Defending Opinion",
+                q: "Tari: 'Why do you stand by your opinion that planting trees in the schoolyard is urgent?'<br>Aldo: '_____, shade trees lower the temperature and improve air quality.'",
+                o: ["A. Because", "B. Although", "C. Unless", "D. Instead", "E. Despite"],
                 a: 0,
-                p: "Serat pangan (dietary fiber) dari sayur, buah, dan biji-bijian melancarkan pencernaan dan mencegah sembelit."
+                p: "'Because' digunakan untuk memberikan alasan yang mendukung dan mempertahankan pendapat yang disampaikan."
+            },
+            {
+                kategori: "Giving & Defending Opinion",
+                q: "When defending your opinion, which phrase helps highlight supporting evidence?",
+                o: ["A. 'For instance, studies show that reading daily improves language skills.'", "B. 'I have no reason at all, I just like it randomly.'", "C. 'Don't ask me why, just accept whatever I say.'", "D. 'Forget what I said earlier, I changed my mind completely.'", "E. 'That is none of your business to ask in this meeting.'"],
+                a: 0,
+                p: "'For instance...' memperkenalkan contoh atau bukti pendukung untuk memperkuat argumen."
+            },
+            {
+                kategori: "Giving & Defending Opinion",
+                q: "Kevin: 'Do you think group work is better than individual work?'<br>Salsa: '_____. It teaches collaboration, although sometimes scheduling can be tricky.'",
+                o: ["A. Personally, I think group work has great value", "B. I don't know where the school cafeteria is located", "C. Please pass me the bottle of mineral water", "D. It started raining heavily ten minutes ago", "E. Thank you for helping me carry my bag"],
+                a: 0,
+                p: "'Personally, I think...' menunjukkan pemberian pendapat pribadi secara jelas dan wajar."
+            },
+            {
+                kategori: "Giving & Defending Opinion",
+                q: "What makes a counterargument strong when defending an opinion?",
+                o: ["A. Logical reasoning and relevant facts that address the opposing point", "B. Loud volume and interrupting others before they finish speaking", "C. Repeating the same slogan without any explanation or proof", "D. Ignoring evidence that challenges your initial assumption", "E. Speaking off-topic to distract the audience from the main issue"],
+                a: 0,
+                p: "Argumen balasan yang kuat bertumpu pada penalaran logis dan fakta relevan yang menjawab poin lawan bicara."
+            },
+
+            // Bagian 5: Descriptive Text & Vocabulary/Translation (Soal 43 - 50)
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "What is the main purpose of a 'Descriptive Text'?",
+                o: ["A. To describe a particular person, place, or thing in detail so the reader can picture it", "B. To narrate a sequence of past events with a complication and resolution", "C. To list cooking ingredients and steps to prepare a meal", "D. To argue one side of a controversial political policy", "E. To report breaking news from a crime scene"],
+                a: 0,
+                p: "Descriptive text bertujuan menggambarkan orang, tempat, atau benda tertentu secara rinci."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "What is the correct Indonesian translation of the English phrase 'A spacious and cozy library'?",
+                o: ["A. Perpustakaan yang luas dan nyaman", "B. Perpustakaan yang sempit dan berisik", "C. Ruang kelas yang gelap dan kotor", "D. Taman kota yang ramai dan panas", "E. Kantor pos yang tua dan rusak"],
+                a: 0,
+                p: "'Spacious' berarti luas dan 'cozy' berarti nyaman, sehingga terjemahannya adalah 'perpustakaan yang luas dan nyaman'."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "What is the correct English vocabulary for the Indonesian phrase 'pemandangan yang menakjubkan' in a descriptive text?",
+                o: ["A. Breathtaking scenery", "B. Boring traffic", "C. Broken equipment", "D. Empty pocket", "E. Loud alarm"],
+                a: 0,
+                p: "'Breathtaking scenery' berarti pemandangan yang menakjubkan atau memukau."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "Which tense is predominantly used in a Descriptive Text to describe facts and characteristics of an object?",
+                o: ["A. Simple Present Tense", "B. Past Continuous Tense", "C. Future Perfect Tense", "D. Past Perfect Tense", "E. Future Continuous Tense"],
+                a: 0,
+                p: "Descriptive text umumnya menggunakan Simple Present Tense karena menjelaskan fakta dan ciri-ciri yang melekat pada objek."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "What is the Indonesian translation of 'friendly and helpful neighbors'?",
+                o: ["A. Tetangga yang ramah dan suka membantu", "B. Tetangga yang sombong dan pelit", "C. Tamu yang datang terlambat", "D. Teman sekelas yang pemalu", "E. Petugas keamanan yang tegas"],
+                a: 0,
+                p: "'Friendly' berarti ramah dan 'helpful' berarti suka membantu/bermanfaat."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "In a Descriptive Text about a person, which vocabulary describes someone's 'appearance'?",
+                o: ["A. Tall, curly-haired, and wearing glasses", "B. Honest, patient, and generous", "C. Kind-hearted, humble, and polite", "D. Brave, disciplined, and creative", "E. Cheerful, optimistic, and calm"],
+                a: 0,
+                p: "Tinggi ('tall'), berambut keriting ('curly-haired'), dan berkacamata ('wearing glasses') menggambarkan penampilan fisik (appearance)."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "What is the English equivalent of the Indonesian word 'bersejarah' (used when describing an old building or monument)?",
+                o: ["A. Historical", "B. Artificial", "C. Temporary", "D. Expensive", "E. Tiny"],
+                a: 0,
+                p: "'Historical' berarti bersifat sejarah atau bersejarah."
+            },
+            {
+                kategori: "Descriptive Text & Vocabulary",
+                q: "Read the descriptive sentence: 'The traditional market is lively every morning, filled with fresh fruits, colorful flowers, and friendly vendors.'<br>What is the Indonesian meaning of 'lively' in this context?",
+                o: ["A. Hidup, ramai, dan penuh semangat", "B. Sepi, sunyi, dan kosong melompong", "C. Gelap, lembap, dan tidak terawat", "D. Mahal, mewah, dan tertutup rapat", "E. Lambat, malas, dan membosankan"],
+                a: 0,
+                p: "Dalam konteks suasana tempat/pasar, 'lively' berarti hidup, ramai, dan penuh aktivitas."
             }
         ];
 
@@ -563,7 +567,7 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Bahasa Inggris SAS Ganjil";
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Bahasa Inggris Kelas XI";
             document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
