@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis DIGMA - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis Digital Marketing (DIGMA) - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Modular -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <!-- Header Portal -->
     <header>
         <div class="header-container">
@@ -36,27 +35,22 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: DIGMA</h2>
-                <p class="setup-subtitle">Atur jumlah soal yang ingin Anda kerjakan di bawah ini untuk memulai latihan mandiri Digital Marketing & TikTok Strategy.</p>
+                <h2 class="setup-title">Simulasi Kuis: DIGMA (SAS Ganjil)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi Digital Marketing: Konsep Dasar, SEO/SEM & AIDA, Content Marketing, Copywriting, serta Strategi & Metrik TikTok.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="15" min="1" max="50">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Semua pertanyaan dan pilihan jawaban diacak secara dinamis berdasarkan Kisi-Kisi Resmi DIGMA.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✔ Konsep & Keunggulan Digital Marketing</div>
-                        <div>✔ SEO vs SEM & Organic Traffic</div>
-                        <div>✔ Content Marketing & AIDA Model</div>
-                        <div>✔ HOOK, Copywriting & Call to Action</div>
-                        <div>✔ Content Calendar & Content Pillar</div>
-                        <div>✔ Konsep & Fitur Akun TikTok Bisnis</div>
-                        <div>✔ Algoritma TikTok, FYP & Sound Trend</div>
-                        <div>✔ Niche, Hashtag (#) & Engagement Rate</div>
+                        <div>✓ 1. Konsep Digital Marketing, CTA, SEO/SEM & AIDA</div>
+                        <div>✓ 2. Content Marketing (Pillar, Calendar, UGC & Hook)</div>
+                        <div>✓ 3. Copywriting (Feature vs Benefit, Urgency & Scarcity)</div>
+                        <div>✓ 4. Profil Bisnis TikTok, FYP, Duet, Save & Engagement Rate</div>
                     </div>
                 </div>
-
                 <div class="button-group" style="border:none; padding-top:0;">
                     <a href="index.html" class="btn-secondary" style="text-decoration:none">← Kembali</a>
                     <button class="btn-primary" onclick="initiateQuiz()">Mulai Kuis</button>
@@ -66,18 +60,16 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: DIGMA</span>
-                    <span id="progressText">Soal 1 dari 15</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: DIGMA (SAS Ganjil)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
                 </div>
-
                 <div class="question-meta" id="questionMeta">Kategori Soal</div>
                 <div class="question-text" id="questionText">Memuat narasi pertanyaan kuis di sini...</div>
-
                 <ul class="options-list" id="optionsContainer"></ul>
-
+                
                 <!-- Box Hasil & Pembahasan Kuis -->
                 <div id="feedbackBox" class="explanation-box" style="display: none;"></div>
 
@@ -91,10 +83,8 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian tingkat pemahaman materi simulasi ujian Digital Marketing (DIGMA).</p>
-
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Digital Marketing (DIGMA).</p>
                 <div class="score-num" id="scoreValue">0</div>
-
                 <div class="stats-grid">
                     <div class="stat-box">
                         <div class="stat-box-title">Skor Kuis</div>
@@ -109,7 +99,6 @@
                         <div class="stat-box-num" id="statWrong" style="color:var(--danger-color)">0</div>
                     </div>
                 </div>
-
                 <div class="button-group" style="justify-content: center; gap: 1rem;">
                     <button class="btn-secondary" onclick="location.reload()">Ulangi Kuis</button>
                     <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-block">Dashboard Utama</a>
@@ -125,91 +114,366 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA DIGMA SESUAI KISI-KISI RESMI (50 SOAL) -->
+    <!-- BANK DATA 50 SOAL DIGMA (DIGITAL MARKETING) -->
     <script>
         const bankSoal = [
-            // INDIKATOR 1 & 26: Konsep Dasar & Keunggulan Digital Marketing
-            { kategori: "Konsep Dasar Digital Marketing", q: "Manakah pengertian yang paling tepat mengenai konsep Digital Marketing?", o: ["A. Pemasaran produk yang menggunakan jaringan media sosial saja tanpa jaringan internet.", "B. Penjualan produk secara langsung door-to-door ke rumah calon pembeli.", "C. Kegiatan promosi merek atau produk menggunakan media digital dan jaringan internet.", "D. Pembuatan brosur dan pamflet cetak untuk dibagikan di tempat umum.", "E. Metode pencatatan stok barang menggunakan aplikasi kasir."], a: 2, p: "Digital marketing adalah strategi pemasaran barang/jasa yang memanfaatkan perangkat elektronik dan media internet." },
-            { kategori: "Keunggulan Digital Marketing", q: "Salah satu keunggulan utama analisis data pada digital marketing dibanding pemasaran konvensional adalah kemablenya dianalisis secara...", o: ["A. Manual setiap akhir tahun.", "B. Acak berdasarkan perkiraan saja.", "C. Rahasia tanpa diketahui pemilik usaha.", "D. Real-time dan terukur secara presisi.", "E. Otomatis terhapus setelah 24 jam."], a: 3, p: "Digital marketing memiliki keunggulan pengukuran data secara real-time untuk memantau performa promosi detik demi detik." },
-            { kategori: "Keunggulan Digital Marketing", q: "Dua keuntungan utama penggunaan digital marketing bagi pelaku bisnis adalah...", o: ["A. Jangkauan pasar yang luas tanpa batas geografis dan efisiensi biaya yang terukur.", "B. Biaya tidak terbatas dan tidak butuh internet.", "C. Pasti terhindar dari pesaing bisnis dan tanpa memerlukan konten.", "D. Tidak memerlukan perangkat HP/komputer dan langsung untung.", "E. Proses pembuatannya sangat rumit dan membutuhkan izin pemerintah."], a: 0, p: "Keuntungan utama digital marketing adalah jangkauan luas (global) dan biaya terukur yang dapat disesuaikan anggaran." },
+            // Bagian 1: Konsep Dasar Digital Marketing, CTA, SEO/SEM & AIDA (Soal 1 - 13)
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Pengertian pemasaran digital (digital marketing) yang paling tepat adalah...",
+                o: ["A. Kegiatan promosi merek atau produk menggunakan media digital dan internet", "B. Penjualan barang secara langsung di pasar tradisional tanpa perangkat elektronik", "C. Pengiriman katalog cetak melalui pos ke seluruh rumah warga kota", "D. Pemasangan spanduk kain di pinggir jalan raya secara manual", "E. Pencatatan stok barang gudang menggunakan buku tulis folio"],
+                a: 0,
+                p: "Digital marketing memanfaatkan internet dan kanal digital (media sosial, mesin pencari, email, website) untuk memasarkan produk atau jasa."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Keunggulan utama digital marketing dibandingkan pemasaran konvensional adalah...",
+                o: ["A. Jangkauan pasar lebih luas, terukur secara real-time, dan biaya lebih fleksibel", "B. Hanya dapat menjangkau warga di satu gang atau RT tertentu saja", "C. Tidak memerlukan koneksi internet maupun perangkat digital sama sekali", "D. Hasil iklan tidak dapat diukur jumlah klik maupun tayangannya", "E. Selalu membutuhkan biaya cetak brosur fisik dalam jumlah besar"],
+                a: 0,
+                p: "Pemasaran digital memungkinkan penargetan audiens spesifik, pelacakan data/analitik terukur, serta jangkauan lebih luas."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Istilah Call to Action (CTA) dalam pemasaran digital merujuk pada...",
+                o: ["A. Ajakan atau instruksi langsung agar audiens melakukan tindakan tertentu", "B. Daftar harga grosir seluruh produk yang dijual di gudang utama", "C. Nama domain website resmi milik perusahaan teknologi", "D. Tata letak warna latar belakang pada halaman beranda aplikasi", "E. Laporan keuangan tahunan yang diaudit akuntan publik"],
+                a: 0,
+                p: "CTA mengarahkan audiens melakukan aksi spesifik, misalnya 'Klik link di bio', 'Beli sekarang', atau 'Daftar gratis'."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Perbedaan mendasar antara SEO (Search Engine Optimization) dan SEM (Search Engine Marketing) adalah...",
+                o: ["A. SEO mengoptimalkan peringkat organik tanpa bayar per klik, sedangkan SEM memakai iklan berbayar", "B. SEO selalu membayar biaya iklan per klik, sedangkan SEM hanya mengandalkan ketenaran merek", "C. SEO hanya berlaku untuk video TikTok, sedangkan SEM khusus untuk cetak baliho", "D. SEO menghapus halaman website dari mesin pencari, sedangkan SEM menggandakan tautan rusak", "E. Tidak ada perbedaan antara SEO dan SEM karena keduanya memiliki sistem kerja yang sama"],
+                a: 0,
+                p: "SEO berfokus pada optimasi hasil pencarian alami (organik), sementara SEM mencakup strategi pemasaran mesin pencari termasuk iklan berbayar (PPC)."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Pengertian 'Organic Traffic' dalam pemasaran digital adalah kunjungan pengguna ke website atau konten yang datang...",
+                o: ["A. Secara alami melalui hasil pencarian atau aktivitas wajar tanpa iklan berbayar", "B. Sepenuhnya dari pemasangan iklan berbayar sponsor di mesin pencari", "C. Melalui pembelian bot klik otomatis dari penyedia jasa ilegal", "D. Dari karyawan internal perusahaan yang membuka halaman berulang kali", "E. Akibat pengalihan paksa dari situs web yang terkena virus"],
+                a: 0,
+                p: "Organic traffic berasal dari pengunjung yang menemukan konten atau situs secara alami (misalnya lewat pencarian organik atau tautan wajar), bukan dari iklan berbayar."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Dalam model konversi AIDA, urutan tahapan yang benar dari awal hingga akhir adalah...",
+                o: ["A. Attention, Interest, Desire, Action", "B. Action, Interest, Desire, Attention", "C. Desire, Attention, Action, Interest", "D. Interest, Action, Attention, Desire", "E. Attention, Action, Desire, Interest"],
+                a: 0,
+                p: "Model AIDA terdiri atas Attention (menarik perhatian), Interest (menumbuhkan minat), Desire (membangkitkan keinginan), dan Action (mengajak bertindak)."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Fungsi tahap 'Attention' dalam model AIDA pada sebuah konten pemasaran adalah...",
+                o: ["A. Menarik perhatian awal audiens agar berhenti men-scroll dan melihat konten", "B. Meminta pelanggan mengisi formulir pembayaran kartu kredit secara langsung", "C. Mengirimkan survei kepuasan setelah produk diterima di rumah", "D. Menghapus komentar negatif dari pengguna yang belum membeli", "E. Menutup toko online karena stok barang sudah habis terjual"],
+                a: 0,
+                p: "Attention bertujuan menangkap perhatian pertama audiens di tengah banyaknya informasi yang bersaing."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Fungsi tahap 'Interest' dalam alur konversi AIDA adalah...",
+                o: ["A. Menjaga dan mengembangkan minat audiens dengan informasi relevan terhadap kebutuhannya", "B. Memaksa audiens melakukan transfer uang sebelum mengetahui manfaat produk", "C. Mengakhiri tayangan video promosi pada detik pertama pembukaan", "D. Mengganti nama merek produk setiap kali ada promo akhir bulan", "E. Membatasi akses informasi spesifikasi produk kepada calon pembeli"],
+                a: 0,
+                p: "Setelah perhatian didapat, tahap Interest menumbuhkan ketertarikan audiens melalui informasi yang relevan dan bermanfaat."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Tahap 'Desire' dalam model AIDA berfokus pada...",
+                o: ["A. Membangkitkan rasa ingin memiliki atau merasakan manfaat produk secara emosional maupun rasional", "B. Mencatat nomor resi pengiriman paket ke alamat tujuan", "C. Menentukan ukuran font pada kop surat resmi kantor", "D. Menyusun jadwal shift kerja penjaga kasir toko fisik", "E. Menghitung penyusutan nilai aset kendaraan operasional"],
+                a: 0,
+                p: "Desire membuat audiens merasa menginginkan produk karena nilai, manfaat, atau bukti sosial yang meyakinkan."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Potongan teks iklan: 'Kulit kusam bikin kurang pede? Serum vitamin C ini menyerap cepat tanpa lengket dan sudah dipakai ribuan pengguna. Klik keranjang kuning sekarang sebelum kehabisan!'<br>Kalimat terakhir iklan tersebut berfungsi sebagai...",
+                o: ["A. Action (Call to Action)", "B. Attention (Headline)", "C. Interest (Informasi dasar)", "D. Desire (Bukti manfaat)", "E. Reiteration (Penutup esai)"],
+                a: 0,
+                p: "Ajakan 'Klik keranjang kuning sekarang sebelum kehabisan!' mendorong audiens melakukan tindakan nyata (Action/CTA)."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Pada potongan iklan 'Kulit kusam bikin kurang pede?', bagian tersebut paling tepat berperan untuk...",
+                o: ["A. Memancing Attention audiens yang mengalami masalah serupa", "B. Menutup transaksi pembayaran akhir di halaman kasir", "C. Menjelaskan rincian biaya ongkos kirim antarprovinsi", "D. Menyebutkan nomor izin edar gudang penyimpanan", "E. Menggantikan seluruh fungsi deskripsi produk"],
+                a: 0,
+                p: "Pertanyaan relevan terkait masalah audiens di awal iklan berfungsi menarik perhatian (Attention)."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Mengapa strategi SEO penting dikembangkan oleh bisnis jangka panjang?",
+                o: ["A. Membantu konten mudah ditemukan di hasil pencarian organik secara berkelanjutan", "B. Menjamin iklan selalu muncul tanpa perlu kualitas konten yang relevan", "C. Menggantikan kebutuhan riset kata kunci dan kebutuhan audiens", "D. Membuat website kebal terhadap perubahan algoritma mesin pencari", "E. Hanya berguna untuk promosi satu hari saat peluncuran produk"],
+                a: 0,
+                p: "SEO membantu meningkatkan visibilitas organik yang berkelanjutan ketika audiens mencari kata kunci tertentu."
+            },
+            {
+                kategori: "1. Konsep Dasar & Istilah Digital Marketing",
+                q: "Contoh kalimat Call to Action (CTA) yang jelas dan mendorong aksi audiens adalah...",
+                o: ["A. 'Save postingan ini dan klik link di bio untuk klaim voucher'", "B. 'Postingan ini dibuat pada hari Selasa pukul sepuluh pagi'", "C. 'Warna latar gambar ini adalah biru tua dan putih'", "D. 'Gambar diambil menggunakan kamera ponsel pintar'", "E. 'Teks ini terdiri atas dua kalimat pendek saja'"],
+                a: 0,
+                p: "CTA yang efektif memberi perintah tindakan yang jelas seperti menyimpan konten atau mengklik tautan."
+            },
 
-            // INDIKATOR 3 & 12: Call to Action (CTA) & Copywriting
-            { kategori: "Strategi Konten Marketing", q: "Kalimat ajakan pada konten promosi yang mendorong audiens untuk segera melakukan tindakan (seperti 'Klik Link di Bio!' atau 'Beli Sekarang!') disebut...", o: ["A. Headline", "B. Sub-headline", "C. Body Copy", "D. Tagline", "E. Call to Action (CTA)"], a: 4, p: "Call to Action (CTA) adalah instruksi spesifik yang memandu audiens melakukan aksi yang diinginkan pemasar." },
-            { kategori: "Teknik Penulisan Konten", q: "Seni dan teknik penulisan teks persuasif untuk mengarahkan pembaca agar tertarik dan membeli produk dinamakan...", o: ["A. Copywriting", "B. Technical Writing", "C. Ghostwriting", "D. Journaling", "E. Scripting"], a: 0, p: "Copywriting adalah seni naskah tulisan promosi bernilai persuasif tinggi untuk menghasilkan penjualan." },
+            // Bagian 2: Strategi Content Marketing (Soal 14 - 23)
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Konsep utama dari Content Marketing adalah...",
+                o: ["A. Membuat dan membagikan konten bernilai, relevan, dan konsisten untuk menarik serta mempertahankan audiens", "B. Mengirimkan pesan promosi spam berulang kali tanpa memperhatikan kebutuhan audiens", "C. Menyalin konten milik kompetitor secara utuh tanpa nilai tambah", "D. Mengunggah konten acak tanpa tujuan dan tanpa target audiens", "E. Mengandalkan diskon besar setiap hari tanpa edukasi produk"],
+                a: 0,
+                p: "Content marketing fokus pada penyediaan konten yang bermanfaat dan relevan bagi target audiens untuk membangun kepercayaan dan loyalitas."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Fungsi utama 'Content Calendar' (kalender konten) dalam pengelolaan konten digital adalah...",
+                o: ["A. Merencanakan jadwal terbit, topik, format, dan kanal distribusi konten secara terstruktur", "B. Menghitung jumlah hari libur nasional dalam kalender dinding", "C. Mengganti tanggal kadaluwarsa pada kemasan makanan", "D. Mencatat kehadiran pegawai saat absensi pagi hari", "E. Mengatur urutan halaman pada buku agenda rapat"],
+                a: 0,
+                p: "Content calendar membantu tim merencanakan ide, format, dan waktu publikasi konten agar konsisten dan terarah."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Pengertian 'Content Pillar' (pilar konten) dalam strategi content marketing adalah...",
+                o: ["A. Tema atau kategori topik utama yang menjadi fondasi pembuatan konten secara berkelanjutan", "B. Tombol pengatur kecerahan layar pada perangkat kamera", "C. Daftar harga sewa studio foto per jam", "D. Format kompresi file audio sebelum diunggah", "E. Aturan panjang karakter maksimal pada bio profil"],
+                a: 0,
+                p: "Content pillar adalah kelompok topik utama (misalnya edukasi, tips, hiburan, testimoni) yang mendukung tujuan merek."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Jenis konten 'User Generated Content' (UGC) adalah konten yang dibuat oleh...",
+                o: ["A. Pengguna, pelanggan, atau audiens mengenai produk atau pengalaman mereka", "B. Tim legal perusahaan untuk menyusun kontrak kerja", "C. Mesin pencari otomatis tanpa campur tangan manusia", "D. Pihak percetakan brosur promosi fisik", "E. Distributor tunggal bahan baku pabrik"],
+                a: 0,
+                p: "UGC (User Generated Content) merupakan konten autentik yang dibuat oleh pengguna atau pelanggan, seperti ulasan, unboxing, atau pengalaman memakai produk."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Keunggulan utama memanfaatkan User Generated Content (UGC) bagi sebuah merek adalah...",
+                o: ["A. Terasa lebih autentik dan meningkatkan kepercayaan calon pembeli dibanding iklan sepihak", "B. Selalu menjamin viral tanpa perlu kesesuaian dengan audiens", "C. Menghilangkan kebutuhan menjaga kualitas produk yang dijual", "D. Membuat merek tidak perlu berinteraksi dengan pelanggan", "E. Menjamin seluruh ulasan pasti bernada pujian"],
+                a: 0,
+                p: "UGC dipandang lebih objektif dan autentik karena berasal dari pengalaman nyata pengguna."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Fungsi utama 'Hook' pada bagian awal konten video atau tulisan adalah...",
+                o: ["A. Menangkap perhatian audiens pada detik-detik atau baris pertama agar terus menyimak", "B. Menutup video dengan ucapan terima kasih dan salam perpisahan", "C. Menyimpan cadangan file video di memori internal", "D. Menambahkan musik latar dengan volume paling rendah", "E. Mengubah rasio aspek video menjadi hitam putih"],
+                a: 0,
+                p: "Hook berfungsi menahan perhatian audiens sejak awal konten dimulai sehingga tidak langsung dilewati."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Contoh hook yang tepat untuk video edukasi singkat tentang mengatur uang jajan pelajar adalah...",
+                o: ["A. 'Uang jajan sering habis di tengah bulan? Coba cara 3 pos ini!'", "B. 'Sekian presentasi dari kelompok kami, terima kasih atas waktunya.'", "C. 'Halaman ini merupakan bagian lampiran akhir laporan.'", "D. 'Data diperoleh dari arsip tahun lalu.'", "E. 'Silakan lanjut ke bagian berikutnya.'"],
+                a: 0,
+                p: "Hook yang efektif langsung menyentuh masalah relevan audiens dan menawarkan solusi singkat."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Mengapa sebuah akun bisnis sebaiknya membagi konten ke dalam beberapa content pillar?",
+                o: ["A. Agar variasi topik tetap seimbang, relevan dengan audiens, dan tidak monoton", "B. Supaya setiap hari mengunggah topik yang tidak berhubungan dengan merek", "C. Agar audiens bingung mengenai fokus keahlian akun tersebut", "D. Untuk mengurangi keteraturan jadwal publikasi mingguan", "E. Agar tidak perlu menyesuaikan format konten dengan platform"],
+                a: 0,
+                p: "Content pillar menjaga arah tema tetap konsisten sekaligus memberi variasi informasi yang bernilai bagi audiens."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Dalam content calendar, komponen yang membantu mencegah unggahan menumpuk atau terlewat adalah...",
+                o: ["A. Penetapan tanggal, waktu publikasi, dan penanggung jawab konten", "B. Penghapusan rencana topik sebelum minggu berjalan", "C. Pengabaian performa konten sebelumnya", "D. Pengunggahan tanpa rencana tema sama sekali", "E. Penyembunyian status draft dari anggota tim"],
+                a: 0,
+                p: "Jadwal tanggal, waktu tayang, dan pembagian tugas membuat produksi serta publikasi konten lebih rapi."
+            },
+            {
+                kategori: "2. Strategi Content Marketing",
+                q: "Salah satu contoh penerapan User Generated Content (UGC) di media sosial adalah...",
+                o: ["A. Pelanggan mengunggah video review jujur saat mencoba produk yang dibeli", "B. Admin mengunggah foto katalog resmi dari produsen", "C. Desainer membuat poster harga promo diskon gajian", "D. Pemilik toko mencetak struk kasir pembelian", "E. Bagian gudang mengecek jumlah karton masuk"],
+                a: 0,
+                p: "Video review atau pengalaman pemakaian dari pelanggan merupakan contoh nyata User Generated Content."
+            },
 
-            // INDIKATOR 4, 5 & 27: SEO, Organic Traffic & SEM
-            { kategori: "Saluran Digital Marketing", q: "Konsep optimasi situs web agar dapat menduduki peringkat atas pada halaman pencarian mesin pencari (seperti Google) dinamakan...", o: ["A. Social Media Marketing (SMM)", "B. Pay Per Click (PPC)", "C. Search Engine Optimization (SEO)", "D. Content Management System (CMS)", "E. Electronic Data Interchange (EDI)"], a: 2, p: "SEO (Search Engine Optimization) bertugas mengoptimalkan situs web agar mudah ditemukan di mesin pencari." },
-            { kategori: "Traffic Digital Marketing", q: "Lalu lintas pengunjung situs web yang datang secara murni dari hasil pencarian tanpa melalui iklan berbayar disebut...", o: ["A. Paid Traffic", "B. Referral Traffic", "C. Direct Traffic", "D. Social Traffic", "E. Organic Traffic"], a: 4, p: "Organic Traffic adalah jumlah kunjungan alami yang didapatkan situs tanpa mengeluarkan biaya iklan." },
-            { kategori: "Saluran Digital Marketing", q: "Perbedaan utama antara SEO dan SEM pada strategi saluran digital marketing adalah...", o: ["A. SEO berbayar, sedangkan SEM gratis.", "B. SEO berfokus pada hasil organik (gratis), sedangkan SEM menggunakan iklan berbayar.", "C. SEO khusus untuk TikTok, sedangkan SEM khusus untuk Instagram.", "D. SEO tidak memerlukan kata kunci, sedangkan SEM wajib menggunakan gambar.", "E. SEO hasilnya instan dalam 1 detik, sedangkan SEM butuh waktu 1 tahun."], a: 1, p: "SEO mendapatkan lalu lintas secara alami/organik, sedangkan SEM meraih pengunjung melalui iklan berbayar (seperti Google Ads)." },
+            // Bagian 3: Konsep Dasar & Tips Penulisan Copywriting Efektif (Soal 24 - 33)
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Pengertian dasar dari 'copywriting' dalam pemasaran digital adalah...",
+                o: ["A. Teknik menulis teks persuasif yang dirancang untuk mendorong audiens melakukan tindakan", "B. Penyalinan naskah buku pelajaran secara kata per kata ke buku tulis", "C. Proses pendaftaran hak cipta atas logo perusahaan", "D. Pengaturan tata letak tabel angka pada lembar kerja", "E. Pencetakan dokumen resmi menggunakan mesin fotokopi"],
+                a: 0,
+                p: "Copywriting berfokus pada penulisan pesan persuasif untuk memengaruhi sikap atau mendorong tindakan audiens (seperti membeli, mendaftar, atau klik tautan)."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Tujuan utama dari copywriting adalah...",
+                o: ["A. Membujuk dan mengarahkan pembaca agar mengambil tindakan yang diharapkan", "B. Menyajikan cerita fiksi panjang tanpa ajakan tindakan apa pun", "C. Merekam kronologi peristiwa sejarah secara rinci", "D. Menggantikan seluruh elemen visual dan audio pada iklan", "E. Menyembunyikan manfaat produk dari calon pembeli"],
+                a: 0,
+                p: "Berbeda dari sekadar memberi informasi, copywriting diarahkan untuk memicu respons atau tindakan tertentu dari pembaca."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Perbedaan fokus utama antara 'copywriting' dan 'content writing' adalah...",
+                o: ["A. Copywriting fokus mendorong tindakan/konversi, sedangkan content writing fokus mengedukasi/membangun hubungan", "B. Copywriting selalu berbentuk artikel blog panjang, sedangkan content writing selalu berupa slogan pendek", "C. Copywriting tidak pernah memakai bahasa persuasif, sedangkan content writing selalu berjualan langsung", "D. Copywriting hanya dipakai di koran, sedangkan content writing tidak memakai tulisan", "E. Keduanya tidak memiliki perbedaan tujuan sama sekali"],
+                a: 0,
+                p: "Copywriting menekankan persuasi dan konversi/tindakan, sementara content writing menekankan edukasi, informasi, dan engagement jangka panjang."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Langkah awal yang sangat penting sebelum mulai menulis copywriting adalah...",
+                o: ["A. Melakukan riset audiens untuk memahami kebutuhan, masalah, dan bahasa mereka", "B. Langsung menerbitkan teks tanpa mengecek siapa pembacanya", "C. Menggunakan istilah teknis rumit agar terlihat paling pintar", "D. Mengabaikan manfaat utama produk bagi pembeli", "E. Menulis kalimat panjang berbelit-belit tanpa inti pesan"],
+                a: 0,
+                p: "Memahami audiens (masalah, keinginan, kebiasaan, dan gaya bahasa) membantu pesan copywriting terasa relevan dan tepat sasaran."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Perbedaan antara 'feature' (fitur) dan 'benefit' (manfaat) dalam copywriting adalah...",
+                o: ["A. Feature adalah sifat/spesifikasi produk, sedangkan benefit adalah dampak positif bagi pengguna", "B. Feature adalah harga diskon produk, sedangkan benefit adalah nama toko penjual", "C. Feature adalah testimoni pelanggan, sedangkan benefit adalah nomor seri barang", "D. Feature adalah cara pembayaran, sedangkan benefit adalah alamat pengiriman", "E. Feature adalah dampak bagi pembeli, sedangkan benefit adalah bahan baku produk"],
+                a: 0,
+                p: "Feature menjelaskan 'apa yang dimiliki/dilakukan produk', sedangkan benefit menjelaskan 'bagaimana hal itu membantu atau menguntungkan audiens'."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Pada produk botol minum termos: 'Dinding baja tahan karat dua lapis (feature)' akan menjadi 'benefit' apabila dituliskan menjadi...",
+                o: ["A. 'Menjaga minuman tetap dingin hingga 24 jam sehingga aktivitasmu tetap segar'", "B. 'Terbuat dari logam perak murni yang tidak dapat disentuh'", "C. 'Memiliki berat sepuluh kilogram saat kosong'", "D. 'Hanya bisa digunakan pada hari Minggu saja'", "E. 'Tidak memiliki tutup pengaman di bagian atas'"],
+                a: 0,
+                p: "Benefit menghubungkan spesifikasi teknis dengan manfaat nyata yang dirasakan pengguna sehari-hari."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Penerapan efek 'urgency' (mendesak) dalam copywriting ditunjukkan melalui pesan yang menekankan...",
+                o: ["A. Batas waktu penawaran yang akan segera berakhir", "B. Ketersediaan promo sepanjang tahun tanpa batas waktu", "C. Proses pengiriman yang memakan waktu bertahun-tahun", "D. Kebebasan menunda keputusan tanpa konsekuensi apa pun", "E. Penawaran yang tidak memiliki batas periode"],
+                a: 0,
+                p: "Urgency berkaitan dengan faktor waktu terbatas, misalnya promo berakhir malam ini atau pendaftaran ditutup pukul 21.00 WIB."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Penerapan efek 'scarcity' (kelangkaan) dalam copywriting ditunjukkan melalui penekanan pada...",
+                o: ["A. Keterbatasan jumlah stok atau kuota yang tersedia", "B. Stok barang yang melimpah tanpa batas di seluruh dunia", "C. Produk yang sama persis tersedia gratis selamanya", "D. Jumlah peserta yang tidak dibatasi sama sekali", "E. Ketersediaan diskon untuk semua orang kapan saja"],
+                a: 0,
+                p: "Scarcity berkaitan dengan jumlah atau ketersediaan terbatas, seperti 'Sisa 5 pcs' atau 'Kuota 30 pendaftar pertama'."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Kalimat 'Diskon khusus pelajar berlaku hanya sampai jam 20.00 malam ini' merupakan contoh penerapan...",
+                o: ["A. Urgency (batas waktu)", "B. Scarcity (stok/kuota terbatas)", "C. Feature (spesifikasi bahan)", "D. Archive (arsip data lama)", "E. Glossary (daftar istilah)"],
+                a: 0,
+                p: "Pembatasan waktu hingga pukul 20.00 malam ini menunjukkan unsur urgency."
+            },
+            {
+                kategori: "3. Konsep Dasar & Tips Copywriting",
+                q: "Kalimat 'Hanya tersedia untuk 25 pemesan pertama hari ini' merupakan contoh penerapan...",
+                o: ["A. Scarcity (keterbatasan jumlah/kuota)", "B. Urgency (batas waktu kalender)", "C. Footnote (catatan kaki)", "D. Index (indeks halaman)", "E. Table (tabel angka)"],
+                a: 0,
+                p: "Pembatasan jumlah pemesan sebanyak 25 orang pertama menunjukkan unsur scarcity."
+            },
 
-            // INDIKATOR 6 & 28: Content Marketing
-            { kategori: "Strategi Konten Marketing", q: "Pendekatan pemasaran yang berfokus pada pembuatan dan pendistribusian konten yang relevan, bernilai, dan konsisten untuk menarik audiens dinamakan...", o: ["A. Telemarketing", "B. Direct Sales", "C. Content Marketing", "D. Broadcast Ads", "E. Billboard Advertising"], a: 2, p: "Content Marketing berfokus memberi nilai tambah lewat konten informasi mendidik/menghibur guna membangun hubungan jangka panjang." },
-            { kategori: "Strategi Konten Marketing", q: "Tujuan utama dari penerapan Content Marketing bagi sebuah brand atau bisnis adalah...", o: ["A. Memaksa audiens langsung membeli barang saat itu juga.", "B. Membangun kepercayaan (trust) dan mengedukasi calon konsumen secara berkelanjutan.", "C. Menghabiskan anggaran promosi secepat mungkin.", "D. Menutup akses komunikasi dengan konsumen.", "E. Menggantikan peran layanan purna jual."], a: 1, p: "Tujuan utamanya adalah mengedukasi, menarik simpati, dan membangun kepercayaan konsumen jangka panjang." },
-
-            // INDIKATOR 7, 8, 29 & 30: Perencanaan Konten, Content Calendar & Content Pillar
-            { kategori: "Perencanaan Konten", q: "Alat bantu berupa matriks jadwal untuk merencanakan, mengatur, dan memantau tanggal publikasi konten disebut...", o: ["A. Content Pillar", "B. Content Matrix", "C. Script Writing", "D. Content Calendar", "E. Editorial Note"], a: 3, p: "Content Calendar membantu pemasar mengatur jadwal rilis konten secara teratur dan konsisten." },
-            { kategori: "Perencanaan Konten", q: "Fondasi tema utama yang menjadi pedoman pengelompokan topik konten media sosial sebuah bisnis dinamakan...", o: ["A. Content Pillar", "B. Content Flowchart", "C. Content Skeleton", "D. Content Backlink", "E. Content Schedule"], a: 0, p: "Content Pillar adalah pilar-pilar topik dasar yang mendasari seluruh pembuatan materi konten." },
-            { kategori: "Perencanaan Konten", q: "Tiga pilar konten media sosial yang umum digunakan untuk menjaga keseimbangan akun adalah...", o: ["A. Hard Selling, Jualan, Promo", "B. Berita, Politik, Komedi", "C. Edukasi, Hiburan (Edukatif/Entertainment), dan Promosi", "D. Foto, Video, Teks", "E. Teori, Rumus, Angka"], a: 2, p: "Tiga pilar umum konten adalah Edukasi (memberi pengetahuan), Hiburan (menarik keterikatan), dan Promosi (penjualan)." },
-            { kategori: "Perencanaan Konten", q: "Fungsi utama penggunaan Content Calendar bagi seorang pengelola media sosial adalah...", o: ["A. Mempercepat koneksi internet saat upload.", "B. Menjaga konsistensi postingan dan mencegah terjadinya kebingungan materi konten.", "C. Otomatis menambah jumlah followers tanpa perlu buat video.", "D. Mengubah warna tema aplikasi secara otomatis.", "E. Menghapus komentar negatif dari netizen."], a: 1, p: "Content calendar memastikan jadwal unggah teratur, konsisten, dan terstruktur dengan rapi." },
-
-            // INDIKATOR 9: User Generated Content (UGC)
-            { kategori: "Jenis Konten", q: "Bentuk konten (seperti video ulasan, ulasan produk, atau foto) yang dibuat secara sukarela oleh konsumen/pengguna disebut...", o: ["A. Brand Generated Content", "B. Sponsored Ads", "C. User Generated Content (UGC)", "D. Official Banner", "E. Corporate Media"], a: 2, p: "User Generated Content (UGC) adalah konten otentik buatan konsumen yang memberikan bukti sosial (social proof) kuat." },
-
-            // INDIKATOR 10: Model Konversi AIDA
-            { kategori: "Model Konversi AIDA", q: "Pada model konversi AIDA (Attention, Interest, Desire, Action), tahapan 'Awareness/Attention' bertujuan untuk...", o: ["A. Memikat dan menarik perhatian awal calon konsumen agar menyadari keberadaan produk.", "B. Mendorong pembeli melakukan pembayaran tunai.", "C. Membandingkan spesifikasi harga dengan pesaing.", "D. Memberikan garansi purna jual.", "E. Mengirimkan barang pesanan ke rumah pembeli."], a: 0, p: "Tahap Awareness/Attention berfokus menarik perhatian awal calon konsumen yang belum mengenal produk." },
-            { kategori: "Model Konversi AIDA", q: "Tahapan AIDA di mana calon konsumen mulai merasakan dorongan emosional dan keinginan kuat untuk memiliki produk disebut...", o: ["A. Attention", "B. Interest", "C. Action", "D. Desire", "E. Awareness"], a: 3, p: "Desire adalah fase ketika minat berubah menjadi hasrat/keinginan kuat untuk membeli." },
-
-            // INDIKATOR 11, 21 & 34: HOOK pada Konten Video
-            { kategori: "Teknik Konten Marketing", q: "Elemen pencuri perhatian yang diletakkan pada detik-detik awal video untuk menahan audiens agar tidak menggeser (scroll) layar dinamakan...", o: ["A. Call to Action", "B. HOOK", "C. Ending Tag", "D. Caption", "E. Watermark"], a: 1, p: "HOOK adalah pancingan visual/audio di awal video untuk menghentikan jempol audiens dari melakukan scroll." },
-            { kategori: "Pembuatan Konten TikTok", q: "Durasi waktu krusial di awal video TikTok yang sangat menentukan apakah audiens akan menonton video hingga selesai adalah...", o: ["A. 10 - 15 detik pertama", "B. Detik ke-30", "C. 2 - 3 detik pertama (HOOK)", "D. Menit ke-2", "E. Detik terakhir sebelum video habis"], a: 2, p: "2-3 detik pertama adalah rentang waktu paling kritis (Golden Seconds) untuk merebut perhatian audiens TikTok." },
-            { kategori: "Pembuatan Konten TikTok", q: "Mengapa keberadaan HOOK pada 2 detik pertama sangat penting dalam pembuatan video TikTok?", o: ["A. Agar video langsung terhapus jika buruk.", "B. Supaya video bisa otomatis berdurasi 1 jam.", "C. Karena algoritma TikTok sangat menilai retensi tontonan awal audiens untuk merekomendasikan video.", "D. Agar suara musik langsung mati.", "E. Sebagai syarat dari pihak aplikasi untuk mendapatkan komisi."], a: 2, p: "Jika audiens melewati video dalam 2 detik pertama, algoritma menganggap video tidak menarik dan tidak disebarkan luas." },
-
-            // INDIKATOR 13, 14 & 31: Konsep Akun TikTok (Bisnis vs Pribadi)
-            { kategori: "Konsep Akun TikTok", q: "Jenis akun TikTok yang paling tepat digunakan untuk kebutuhan pemasaran merek, penjualan, dan akses analisis data pelanggan adalah...", o: ["A. Akun Pribadi (Personal)", "B. Akun Private", "C. Akun Bisnis (Business Account)", "D. Akun Creator Publik biasa", "E. Akun Penguji (Beta Tester)"], a: 2, p: "Akun Bisnis dirancang khusus untuk entitas usaha dengan fitur analisis komprehensif dan integrasi bisnis." },
-            { kategori: "Konsep Akun TikTok", q: "Salah satu keuntungan utama menggunakan Akun Bisnis di TikTok dibandingkan Akun Pribadi adalah...", o: ["A. Mendapatkan followers otomatis jutaan.", "B. Tidak bisa terkena blokir.", "C. Bebas mengunggah video tanpa kuota internet.", "D. Akses fitur Analitik mendalam, Commercial Music Library, dan penautan Link di Bio.", "E. Seluruh video pasti langsung viral tanpa buat konten."], a: 3, p: "Akun bisnis memberi akses data analitik audience, perpustakaan musik komersial, serta tautan bisnis di bio." },
-            { kategori: "Konsep Akun TikTok", q: "Perbedaan mendasar antara Akun Pribadi dan Akun Bisnis TikTok dalam hal penggunaan musik/suara adalah...", o: ["A. Akun bisnis bebas memakai lagu hak cipta penyanyi terkenal tanpa batas.", "B. Akun pribadi tidak bisa mendengarkan musik.", "C. Akun bisnis dibatasi pada Komersial Sound Library yang aman untuk lisensi jualan.", "D. Akun bisnis hanya bisa memakai suara angin.", "E. Tidak ada perbedaan sama sekali."], a: 2, p: "Akun bisnis wajib menggunakan Commercial Music Library agar terhindar dari pelanggaran hak cipta promosi komersial." },
-
-            // INDIKATOR 15, 16, 17 & 32: Pembuatan Akun & Profil TikTok
-            { kategori: "Pembuatan Akun TikTok", q: "Bagian pada profil TikTok yang digunakan untuk menuliskan deskripsi singkat identitas brand, keunggulan, dan ajakan bertindak dinamakan...", o: ["A. Bio (Biografi Profil)", "B. Username", "C. Display Name", "D. Feeds", "E. Direct Message"], a: 0, p: "Bio adalah kolom deskripsi singkat di halaman profil untuk memperkenalkan identitas dan nilai bisnis." },
-            { kategori: "Pembuatan Akun TikTok", q: "Langkah awal yang wajib dilakukan saat mendaftar akun TikTok baru melalui aplikasi adalah...", o: ["A. Membeli paket iklan jutaan rupiah.", "B. Mengunggah 100 video sekaligus.", "C. Memasukkan nomor telepon / email aktif untuk verifikasi identitas.", "D. Mengisi nomor rekening bank.", "E. Menghubungi kantor pusat TikTok."], a: 2, p: "Pendaftaran awal membutuhkan metode verifikasi valid melalui email atau nomor telepon aktif." },
-            { kategori: "Pembuatan Akun TikTok", q: "Pengenal unik akun TikTok yang berawalan simbol '@' dan berfungsi sebagai alamat rujukan akun dinamakan...", o: ["A. Bio", "B. Nama Tampilan (Display Name)", "C. Hashtag", "D. Username (ID Akun)", "E. Tagline"], a: 3, p: "Username (diwali simbol @) adalah identitas unik panggil akun yang membedakan satu pengguna dengan pengguna lain." },
-            { kategori: "Pembuatan Akun TikTok", q: "Tiga elemen penting dalam mengoptimalkan profil TikTok bisnis agar terlihat profesional adalah...", o: ["A. Password rumit, warna latar gelap, dan video tanpa teks.", "B. Foto profil jelas, Bio menarik + CTA, dan Username yang mudah diingat.", "C. Komentar banyak, menyembunyikan nama, dan tanpa foto.", "D. Mengunci akun (private), menggunakan nama samaran, dan tanpa link.", "E. Mengganti nama tiap hari, bio kosong, dan foto pemandangan."], a: 1, p: "Profil optimal butuh Foto Profil beridentitas jelas, Username simpel, serta Bio informatif yang memuat CTA." },
-
-            // INDIKATOR 18, 19, 33 & 35: Algoritma TikTok, FYP & Sound Trend
-            { kategori: "Konsep Akun TikTok", q: "Halaman utama rekomendasi video di TikTok yang disesuaikan secara personal berdasarkan minat pengguna disebut...", o: ["A. Following Page", "B. Explore Tab", "C. For You Page (FYP)", "D. Timeline Feeds", "E. Marketplace Tab"], a: 2, p: "FYP (For You Page) adalah halaman rekomendasi utama berbasis algoritma minat masing-masing pengguna." },
-            { kategori: "Algoritma TikTok", q: "Alasan utama pengiklan atau pembuat konten disarankan menggunakan Sound/Audio yang sedang tren pada video TikTok adalah...", o: ["A. Agar resolusi video otomatis menjadi 4K.", "B. Supaya video tidak bisa dikomentari netizen.", "C. Menghilangkan watermark aplikasi.", "D. Membantu algoritma mendorong video ke FYP audiens yang menyukai tren suara tersebut.", "E. Mempercepat proses editing video."], a: 3, p: "Sound tren adalah salah satu indikator kuat yang digunakan algoritma TikTok untuk mengelompokkan dan mendistribusikan video ke FYP." },
-            { kategori: "Algoritma TikTok", q: "Faktor penentu utama yang sangat mempengaruhi sebuah video TikTok masuk ke rekomendasi FYP adalah...", o: ["A. Jumlah memori penyimpanan smartphone pengunggah.", "B. Tingkat retensi tontonan (Watch Time) dan rasio penyelesaian video (Completion Rate).", "C. Harga perangkat kamera yang dipakai.", "D. Hari pendaftaran akun.", "E. Jumlah postingan dalam kurun waktu 1 jam."], a: 1, p: "Algoritma TikTok paling mengutamakan seberapa lama audiens bertahan menonton (Watch Time) hingga tuntas." },
-            { kategori: "Algoritma TikTok", q: "Bagaimanakah fungsi kombinasi antara Sound Trend dan Tagar (#/Hashtag) bagi algoritma TikTok?", o: ["A. Mengunci video agar hanya bisa dilihat pemilik akun.", "B. Otomatis mengubah teks caption menjadi bahasa asing.", "C. Membantu algoritma mengkategorikan topik konten dan menjangkau audiens yang relevan.", "D. Menambah kuota internet pengunggah.", "E. Menghapus iklan dari video orang lain."], a: 2, p: "Kombinasi sound dan hashtag mempermudah sistem algoritma membaca konteks materi video agar disalurkan ke penonton yang tepat." },
-
-            // INDIKATOR 20: Niche Akun
-            { kategori: "Strategi Akun TikTok", q: "Spesialisasi fokus topik atau tema pembahasan spesifik pada sebuah akun media sosial dinamakan...", o: ["A. Segmentasi", "B. Branding", "C. Impression", "D. NICHE", "E. Positioning"], a: 3, p: "Niche adalah topik fokus spesifik (seperti teknologi, kuliner, atau kecantikan) yang menjadi ciri khas konten akun." },
-
-            // INDIKATOR 22 & 35: Fitur Tagar (#/Hashtag)
-            { kategori: "Fitur dan Konten TikTok", q: "Fungsi utama penggunaan tagar atau hashtag (#) pada caption unggahan TikTok adalah...", o: ["A. Hiasan tulisan agar berwarna biru.", "B. Syarat mutlak agar video bisa ada suaranya.", "C. Pengelompokan kategori tema video sehingga mudah ditemukan di pencarian.", "D. Menghandle pembayaran transaksi jualan.", "E. Mengamankan video dari pencurian konten."], a: 2, p: "Hashtag (#) berfungsi mengelompokkan kategori materi konten sehingga memperbesar peluang ditemukan di kolom pencarian." },
-
-            // INDIKATOR 23 & 24: Fitur Interaksi TikTok (Duet, Bookmark/Save)
-            { kategori: "Fitur Interaksi TikTok", q: "Fitur interaksi TikTok yang memungkinkan pengguna membuat video berdampingan selaras dengan video pengguna lain dinamakan...", o: ["A. Stitch", "B. Repost", "C. Duet", "D. Live Stream", "E. Remix"], a: 2, p: "Fitur Duet menampilkan dua video dalam satu layar bersebelahan secara bersamaan." },
-            { kategori: "Fitur Interaksi TikTok", q: "Tindakan pengguna menyimpan video TikTok yang disukai ke dalam daftar favorit untuk ditonton kembali di kemudian hari disebut...", o: ["A. Like / Suka", "B. Share / Bagikan", "C. Bookmark / Save (Simpan)", "D. Report / Laporkan", "E. Download Draft"], a: 2, p: "Bookmark/Save menyimpan video ke menu koleksi pribadi pengguna, yang bernilai tinggi di mata algoritma." },
-
-            // INDIKATOR 25: Metrik Analitik TikTok (Engagement Rate)
-            { kategori: "Metrik Analitik TikTok", q: "Metrik yang mengukur persentase tingkat keterlibatan dan interaksi penonton (Like, Komen, Share, Save) dibanding total tayangan dinamakan...", o: ["A. Click Through Rate (CTR)", "B. Conversion Rate (CR)", "C. Engagement Rate (ER)", "D. Return on Ad Spend (ROAS)", "E. Cost Per Click (CPC)"], a: 2, p: "Engagement Rate (ER) menghitung seberapa aktif penonton berinteraksi membangun reaksi pada video." },
-
-            // INDIKATOR TAMBAHAN RELEVAN KISI-KISI
-            { kategori: "Fitur Interaksi TikTok", q: "Fitur TikTok yang memungkinkan kreator memotong klip video orang lain untuk dilanjutkan dengan videonya sendiri disebut...", o: ["A. Duet", "B. Repost", "C. Filter", "D. Stitch", "E. Transition"], a: 3, p: "Stitch mengizinkan kreator mengambil potongan video lain sebagai pembuka cerita video mereka." },
-            { kategori: "Pembuatan Konten TikTok", q: "Teks tertera pada layar video (On-Screen Text) sangat berguna dalam pembuatan konten TikTok karena...", o: ["A. Membuat ukuran file video menjadi sangat kecil.", "B. Membantu penonton memahami pesan video meski HP dalam keadaan tanpa suara (mute).", "C. Menggantikan peran seluruh lagu.", "D. Menghilangkan kebutuhan membuat caption.", "E. Memperpanjang durasi video otomatis."], a: 1, p: "Teks di layar memperjelas poin utama video saat pengguna menonton tanpa mengaktifkan audio." },
-            { kategori: "Konsep Akun TikTok", q: "Mengapa konsistensi waktu unggah (posting) sangat disarankan dalam membangun akun TikTok?", o: ["A. Agar akun tidak dihapus oleh pemerintah.", "B. Supaya tombol edit video tidak hilang.", "C. Membiasakan audiens dan algoritma menerima pasokan konten secara berkala.", "D. Menghindari biaya langganan aplikasi.", "E. Agar tidak perlu menggunakan kata kunci."], a: 2, p: "Konsistensi unggah membangun audiens setia dan memberi sinyal positif bagi keaktifan akun pada algoritma." },
-            { kategori: "Strategi Konten Marketing", q: "Strategi menceritakan pengalaman pribadi yang emosional atau menarik untuk menyenangi hati calon pembeli dikenal dengan istilah...", o: ["A. Hard Selling", "B. Storytelling", "C. Cold Calling", "D. Direct Pitch", "E. Spamming"], a: 1, p: "Storytelling menggunakan daya tarik narasi cerita untuk menyentuh sisi emosional pembaca." },
-            { kategori: "Perencanaan Konten", q: "Dalam pilar konten, jenis konten 'Educational' ditujukan untuk...", o: ["A. Menawarkan diskon harga 50%.", "B. Membuat lelucon tanpa kaitan dengan produk.", "C. Memberikan wawasan, tips, serta solusi atas permasalahan yang dihadapi audiens.", "D. Menampilkan resi pengiriman barang.", "E. Memamerkan saldo rekening kantor."], a: 2, p: "Konten edukasi memberikan wawasan, tips, dan solusi yang bermanfaat bagi kebutuhan penonton." },
-            { kategori: "Keunggulan Digital Marketing", q: "Berdasarkan kisi-kisi, salah satu indikator keterukuran digital marketing adalah Kemampuan Analisis Data Real-Time yang artinya...", o: ["A. Laporan baru bisa dicetak setahun sekali.", "B. Data statistik pengunjung dapat dilihat langsung saat interaksi terjadi tanpa menunda.", "C. Pemilik usaha harus menghitung manual memakai kalkulator.", "D. Angka jumlah pengunjung tidak dapat dipercaya.", "E. Hanya berlaku untuk perusahaan besar."], a: 1, p: "Analisis real-time memungkinkan pemasar melihat perubahan jumlah tayangan, klik, dan interaksi secara langsung." },
-            { kategori: "Saluran Digital Marketing", q: "Tujuan penerapan teknik SEO On-Page di dalam situs web adalah...", o: ["A. Membayar tagihan listrik server.", "B. Membeli domain dari negara luar.", "C. Memperbaiki kualitas konten, kata kunci, dan struktur internal halaman web.", "D. Menghapus situs web pesaing.", "E. Membuat aplikasi kasir toko."], a: 2, p: "On-Page SEO memfokuskan perbaikan elemen-elemen di dalam dokumen situs web itu sendiri." },
-            { kategori: "Traffic Digital Marketing", q: "Mana di bawah ini yang merupakan contoh sumber Organic Traffic?", o: ["A. Pengunjung dari klik iklan Google Ads berbayar.", "B. Pengunjung yang mengetik kata kunci di Google lalu mengklik hasil pencarian biasa.", "C. Pengunjung dari brosur cetak di jalan.", "D. Pengunjung hasil paksaan pesan SMS spam.", "E. Pengunjung dari baliho jalan tol."], a: 1, p: "Hasil pencarian biasa (tanpa label 'Sponsor/Ads') di Google adalah jalur masuk Organic Traffic." },
-            { kategori: "Model Konversi AIDA", q: "Tindakan pembeli mengisi formulir pemesanan atau mentransfer uang masuk dalam tahap AIDA...", o: ["A. Attention", "B. Interest", "C. Desire", "D. Action", "E. Awareness"], a: 3, p: "Action adalah puncak konversi tempat audiens merealisasikan keputusan membeli menjadi tindakan nyata." },
-            { kategori: "Teknik Penulisan Konten", q: "Komponen naskah promosi yang bertugas menyambung perhatian dari Headline ke pembahasan utama dinamakan...", o: ["A. Sub-headline", "B. Call to Action", "C. Signature", "D. Footer", "E. Hashtag"], a: 0, p: "Sub-headline memperjelas pesan awal headline sebelum masuk ke detail paragraf utama." },
-            { kategori: "Strategi Akun TikTok", q: "Penentuan 'Target Audience' yang tepat dalam akun TikTok bisnis bertujuan agar...", o: ["A. Video dapat ditonton oleh semua orang di seluruh planet bumi.", "B. Konten yang dibuat relevan dan menarik bagi kelompok calon pembeli spesifik.", "C. Akun tidak perlu membuat video lagi.", "D. Biaya internet menjadi gratis.", "E. Aplikasi TikTok tidak mudah error."], a: 1, p: "Penargetan yang spesifik memastikan pesan promosi sampai ke calon konsumen yang berpotensi membeli." },
-            { kategori: "Pembuatan Konten TikTok", q: "Pencahayaan (lighting) dan kualitas visual yang jernih pada video TikTok berpengaruh pada...", o: ["A. Daya tarik estetika visual yang membuat penonton betah bertahan.", "B. Kecepatan pengiriman kurir paket.", "C. Harga jual barang menjadi naik 10 kali lipat.", "D. Jumlah kata pada caption.", "E. Kapasitas baterai smartphone."], a: 0, p: "Kualitas visual yang bersih dan terang meningkatkan kenyamanan penonton dalam menikmati konten." },
-            { kategori: "Metrik Analitik TikTok", q: "Jika sebuah video TikTok mendapatkan 10.000 views, 1.000 like, dan 200 komen, maka interaksi tersebut dihitung dalam...", o: ["A. Bounce Rate", "B. Engagement Rate", "C. Cost Per Mille", "D. Click Through Rate", "E. Retention Time"], a: 1, p: "Semua bentuk tanggapan aktif (like, komen) dibanding total tayangan merupakan komponen skor Engagement Rate." },
-            { kategori: "Fitur dan Konten TikTok", q: "Penggunaan caption yang memuat kata kunci (SEO TikTok) membantu video agar...", o: ["A. Tidak bisa di-screenshot orang.", "B. Muncul pada kolom pencarian (search bar) saat pengguna mengetik topik terkait.", "C. Otomatis diterjemahkan ke 50 bahasa.", "D. Memiliki durasi tanpa batas.", "E. Bebas dari laporan hak cipta."], a: 1, p: "Algoritma pencarian TikTok membaca kata kunci pada caption untuk menampilkan video di hasil pencarian pengguna." },
-            { kategori: "Konsep dasar digital marketing", q: "Mengapa transformasi dari pemasaran konvensional ke digital marketing sangat penting di era modern?", o: ["A. Karena media cetak sudah dilarang sepenuhnya oleh hukum.", "B. Karena pola perilaku konsumen telah bergeser ke aktivitas digital dan internet.", "C. Agar perusahaan tidak perlu membayar gaji karyawan.", "D. Karena toko fisik tidak boleh buka lagi.", "E. Supaya semua produk bisa dijual gratis."], a: 1, p: "Pemasaran digital mengikuti pergeseran gaya hidup konsumen modern yang mayoritas menghabiskan waktu di ekosistem internet." }
+            // Bagian 4: TikTok Bisnis, Algoritma/FYP, Fitur & Metrik Interaksi (Soal 34 - 50)
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Langkah awal yang tepat dalam pembuatan akun TikTok untuk keperluan bisnis adalah...",
+                o: ["A. Mendaftar akun, melengkapi informasi profil, dan beralih ke Akun Bisnis", "B. Mengunggah video tanpa nama akun dan tanpa deskripsi profil", "C. Mengunci akun menjadi privat agar tidak dapat dilihat publik", "D. Mengosongkan bio dan tautan kontak bisnis", "E. Menghapus seluruh pengaturan bahasa dan wilayah"],
+                a: 0,
+                p: "Akun bisnis perlu disiapkan dengan identitas yang jelas, informasi kontak/tautan yang relevan, serta pengaturan Akun Bisnis."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Keunggulan utama menggunakan Akun Bisnis (Business Account) di TikTok dibandingkan akun biasa adalah...",
+                o: ["A. Akses analitik performa akun/video, tautan profil bisnis, dan fitur komersial", "B. Bebas mengunggah pelanggaran hak cipta tanpa batas", "C. Menjamin seluruh video otomatis masuk FYP tanpa kualitas konten", "D. Menghapus kebutuhan memahami target audiens", "E. Mengganti sistem pembayaran bank secara otomatis"],
+                a: 0,
+                p: "Akun Bisnis menyediakan fitur analitik, akses alat bisnis/promosi, dan pengaturan profil yang mendukung kebutuhan usaha."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Fungsi utama elemen 'Bio' pada profil TikTok bisnis adalah...",
+                o: ["A. Menjelaskan secara singkat siapa brand, nilai/produk yang ditawarkan, dan CTA", "B. Menyimpan file video mentah berdurasi panjang", "C. Menampilkan riwayat transaksi pribadi pemilik akun", "D. Mengatur kecepatan putar video saat ditonton", "E. Menghitung jumlah huruf pada setiap komentar"],
+                a: 0,
+                p: "Bio profil berfungsi memperkenalkan identitas brand secara ringkas, jelas, dan mengarahkan pengunjung lewat CTA."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Pertimbangan utama dalam memilih 'Username' yang baik untuk akun TikTok bisnis adalah...",
+                o: ["A. Mudah diingat, mudah diketik, relevan dengan nama merek, dan konsisten", "B. Menggunakan banyak angka acak dan karakter rumit yang sulit dieja", "C. Sering diubah setiap hari agar membingungkan pengikut", "D. Meniru nama merek pesaing agar tertukar", "E. Terlalu panjang hingga terpotong maknanya"],
+                a: 0,
+                p: "Username yang efektif sebaiknya singkat, jelas, mudah diingat, dan selaras dengan identitas merek."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Konsep 'For You Page' (FYP) pada TikTok adalah...",
+                o: ["A. Halaman beranda utama yang menampilkan rekomendasi video sesuai minat dan interaksi pengguna", "B. Folder penyimpanan draf video pribadi yang hanya bisa dilihat pembuatnya", "C. Menu pengaturan kata sandi dan keamanan akun", "D. Daftar lagu yang dilarang digunakan di platform", "E. Riwayat pembayaran saldo dompet digital"],
+                a: 0,
+                p: "FYP adalah feed rekomendasi utama di TikTok yang dipersonalisasi berdasarkan perilaku tontonan, interaksi, dan relevansi konten pengguna."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Pengertian 'niche akun' dalam strategi konten media sosial adalah...",
+                o: ["A. Fokus topik atau segmen spesifik yang ditekuni akun secara konsisten", "B. Jumlah total detik pada satu klip video pendek", "C. Warna bingkai foto profil di halaman depan", "D. Daftar akun yang diblokir oleh administrator", "E. Kecepatan koneksi internet saat mengunggah video"],
+                a: 0,
+                p: "Niche akun adalah spesialisasi topik tertentu (misalnya skincare pelajar, kuliner rumahan, atau tips produktivitas) agar audiens lebih tertarget."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Mengapa 3 detik pertama (hook 3 detik pertama) sangat krusial dalam video TikTok?",
+                o: ["A. Menentukan apakah penonton bertahan menonton atau langsung menggulir ke video lain", "B. Menjadi batas waktu maksimal durasi seluruh video TikTok", "C. Mengunci kolom komentar agar tidak bisa diisi penonton", "D. Menghapus suara latar secara otomatis setelah detik ketiga", "E. Mengubah resolusi video menjadi sangat rendah"],
+                a: 0,
+                p: "Pada detik-detik awal penonton cepat memutuskan lanjut menonton atau scroll; hook yang kuat meningkatkan retensi tontonan."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Fungsi penggunaan 'sound tren' (audio yang sedang tren) dalam konten TikTok adalah...",
+                o: ["A. Membantu meningkatkan relevansi dan peluang jangkauan konten mengikuti tren audio", "B. Menyembunyikan video dari hasil pencarian kata kunci", "C. Mengganti seluruh teks pada caption secara otomatis", "D. Menghapus jumlah like pada video yang sudah terbit", "E. Menghentikan pemutaran video secara mendadak"],
+                a: 0,
+                p: "Memanfaatkan audio atau sound yang sedang populer dapat membantu meningkatkan daya tarik dan potensi distribusi konten sesuai tren."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Fungsi penggunaan tagar (hashtag) yang relevan pada konten TikTok adalah...",
+                o: ["A. Membantu sistem dan audiens mengidentifikasi topik serta konteks konten", "B. Menambah jumlah karakter tanpa batas di luar ketentuan", "C. Mengunci video agar hanya muncul di satu perangkat", "D. Menghapus riwayat tontonan pengguna lain", "E. Menggantikan kebutuhan kualitas visual dan audio video"],
+                a: 0,
+                p: "Hashtag yang relevan membantu mengkategorikan topik konten agar lebih mudah dipahami sistem dan ditemukan audiens yang tepat."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Fungsi utama fitur 'Duet' pada TikTok adalah...",
+                o: ["A. Menampilkan video kreator berdampingan dengan video pengguna lain untuk reaksi, kolaborasi, atau respons", "B. Menggabungkan dua akun bank menjadi satu rekening bersama", "C. Menghapus suara asli dari kedua video secara permanen", "D. Mengunduh video orang lain tanpa izin ke galeri pribadi", "E. Menjadwalkan siaran langsung selama dua puluh empat jam"],
+                a: 0,
+                p: "Fitur Duet memungkinkan kreator berkolaborasi, memberi tanggapan, atau membuat konten berdampingan dengan video lain."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Interaksi 'Bookmark' atau 'Save' (Simpan) pada konten TikTok menunjukkan bahwa penonton...",
+                o: ["A. Menganggap konten tersebut bermanfaat atau relevan untuk dilihat kembali nanti", "B. Selalu membeli produk pada detik yang sama saat menekan tombol", "C. Memblokir akun pembuat konten agar tidak muncul lagi", "D. Melaporkan video karena melanggar aturan komunitas", "E. Menutup aplikasi TikTok secara paksa"],
+                a: 0,
+                p: "Save/Bookmark menandakan nilai guna konten (seperti tips, tutorial, atau rekomendasi) sehingga penonton ingin menyimpannya untuk referensi berikutnya."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Engagement Rate (tingkat keterlibatan) mengukur...",
+                o: ["A. Seberapa aktif audiens berinteraksi terhadap konten (like, komentar, share, save) dibanding jangkauan/tayangan atau pengikut", "B. Berapa banyak total jam kerja admin dalam satu bulan", "C. Berapa ukuran resolusi piksel kamera yang digunakan", "D. Berapa jumlah kata dalam kamus bahasa Indonesia", "E. Berapa lama waktu pengisian baterai ponsel"],
+                a: 0,
+                p: "Engagement rate menilai tingkat respons dan interaksi audiens terhadap konten yang dibagikan."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Jika sebuah video mendapatkan 250 interaksi (like + komentar + share + save) dari 5.000 tayangan (views), berapa persentase Engagement Rate berdasarkan views?",
+                o: ["A. 5%", "B. 0,5%", "C. 20%", "D. 50%", "E. 2,5%"],
+                a: 0,
+                p: "Perhitungannya: (250 / 5.000) × 100% = 0,05 × 100% = 5%."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Jika total interaksi sebuah konten adalah 120 dan jumlah tayangannya (views) adalah 3.000, maka Engagement Rate berdasarkan views adalah...",
+                o: ["A. 4%", "B. 25%", "C. 0,4%", "D. 40%", "E. 12%"],
+                a: 0,
+                p: "Perhitungannya: (120 / 3.000) × 100% = 0,04 × 100% = 4%."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Mengapa memantau metrik seperti watch time, save, share, dan komentar penting bagi kreator/bisnis TikTok?",
+                o: ["A. Membantu mengevaluasi jenis konten yang paling diminati dan berkinerja baik untuk strategi berikutnya", "B. Agar dapat mengabaikan kebutuhan dan respons audiens sepenuhnya", "C. Untuk mengganti nama akun setiap jam tanpa alasan", "D. Supaya tidak perlu lagi merencanakan topik konten", "E. Agar video berhenti muncul di beranda pengguna"],
+                a: 0,
+                p: "Analisis metrik interaksi dan retensi membantu menentukan pola konten yang paling relevan bagi audiens."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Kombinasi yang paling selaras untuk membangun konten TikTok bisnis yang terarah adalah...",
+                o: ["A. Niche jelas, hook kuat di awal, audio/tagar relevan, serta ajakan interaksi (CTA)", "B. Topik berubah-ubah tanpa arah, pembukaan lambat, dan tanpa pesan jelas", "C. Mengabaikan kualitas informasi dan tidak merespons komentar audiens", "D. Memakai tagar yang tidak berhubungan sama sekali dengan isi video", "E. Mengunggah tanpa mengetahui siapa target penontonnya"],
+                a: 0,
+                p: "Konten yang terarah memadukan kejelasan niche, hook awal yang kuat, elemen pendukung yang relevan, dan CTA yang jelas."
+            },
+            {
+                kategori: "4. Strategi & Metrik TikTok",
+                q: "Dalam penyusunan teks promosi berbasis AIDA untuk produk lokal, urutan bagian yang tepat adalah...",
+                o: ["A. Menarik perhatian awal -> menumbuhkan minat -> membangun keinginan -> mengajak bertindak", "B. Mengajak bertindak -> menutup halaman -> menyembunyikan manfaat produk", "C. Menulis kode rahasia -> menghapus harga -> mengakhiri kalimat", "D. Menyebutkan tanggal terbit -> mengganti judul -> menghapus ajakan", "E. Menampilkan daftar acak tanpa hubungan dengan produk"],
+                a: 0,
+                p: "Struktur AIDA mengarahkan pembaca secara bertahap dari perhatian, minat, keinginan, hingga tindakan."
+            }
         ];
 
         let quizQuestions = [];
@@ -217,7 +481,7 @@
         let answersState = [];
         let tempSelectedIdx = null;
 
-        // TEMA GELAP / TERANG
+        // MANAJEMEN TEMA (DARK / LIGHT)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeToggleIcon = document.getElementById('themeToggleIcon');
         const themeToggleText = document.getElementById('themeToggleText');
@@ -226,25 +490,29 @@
         const savedTheme = localStorage.getItem('theme') || 'light';
         setTheme(savedTheme);
 
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            setTheme(newTheme);
-        });
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+        }
 
         function setTheme(theme) {
             htmlElement.setAttribute('data-theme', theme);
             localStorage.setItem('theme', theme);
-            if (theme === 'dark') {
-                themeToggleIcon.textContent = '☀️';
-                themeToggleText.textContent = 'Mode Siang';
-            } else {
-                themeToggleIcon.textContent = '🌙';
-                themeToggleText.textContent = 'Mode Malam';
+            if (themeToggleIcon && themeToggleText) {
+                if (theme === 'dark') {
+                    themeToggleIcon.textContent = '☀️';
+                    themeToggleText.textContent = 'Mode Siang';
+                } else {
+                    themeToggleIcon.textContent = '🌙';
+                    themeToggleText.textContent = 'Mode Malam';
+                }
             }
         }
 
-        // ENGINE FUNGSI PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -253,18 +521,13 @@
             return array;
         }
 
-        // FUNGSI PENGACAK PILIHAN JAWABAN (A, B, C, D, E) & PEMBARUAN KUNCI JAWABAN
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
         function randomizeQuestionOptions(question) {
             const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
             const correctText = rawOptions[question.a];
 
-            // Acak urutan teks pilihan
             const shuffledRaw = shuffleArray([...rawOptions]);
-            
-            // Pasang ulang label A., B., C., D., E.
             const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
-            
-            // Cari lokasi index kunci jawaban baru
             const newCorrectIndex = shuffledRaw.indexOf(correctText);
 
             return {
@@ -277,15 +540,12 @@
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
-            // 1. Acak urutan soal
             const shuffledSoal = shuffleArray([...bankSoal]);
             const selectedSoal = shuffledSoal.slice(0, maxCount);
             
-            // 2. Acak urutan opsi jawaban A-E untuk tiap soal secara dinamis
             quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
             
             currentIdx = 0;
@@ -294,7 +554,6 @@
 
             document.getElementById('setup-section').style.display = 'none';
             document.getElementById('quiz-section').style.display = 'block';
-
             renderQuestion();
         }
 
@@ -306,8 +565,8 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "DIGMA";
-            document.getElementById('questionText').textContent = activeQuestion.q;
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "DIGMA SAS Ganjil";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
@@ -345,7 +604,7 @@
                 badge.textContent = String.fromCharCode(65 + optIdx);
 
                 const textSpan = document.createElement('span');
-                textSpan.textContent = optStr.substring(3);
+                textSpan.innerHTML = optStr.substring(3);
 
                 btn.appendChild(badge);
                 btn.appendChild(textSpan);
@@ -360,10 +619,10 @@
                 feedbackBox.style.display = 'block';
                 if (confirmedAnswer === activeQuestion.a) {
                     feedbackBox.className = 'explanation-box correct';
-                    feedbackBox.innerHTML = `<strong>✔ JAWABAN BENAR!</strong><br>${activeQuestion.p}`;
+                    feedbackBox.innerHTML = `<strong>✓ BENAR!</strong> ${activeQuestion.p}`;
                 } else {
                     feedbackBox.className = 'explanation-box wrong';
-                    feedbackBox.innerHTML = `<strong>❌ JAWABAN SALAH!</strong><br>Jawaban benar adalah: <strong>${activeQuestion.o[activeQuestion.a]}</strong><br>${activeQuestion.p}`;
+                    feedbackBox.innerHTML = `<strong>✕ SALAH!</strong> Jawaban: <strong>${activeQuestion.o[activeQuestion.a]}</strong>. (${activeQuestion.p})`;
                 }
                 
                 actionBtn.disabled = false;

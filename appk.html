@@ -36,7 +36,7 @@
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
                 <h2 class="setup-title">Simulasi Kuis: APPK (SAS Ganjil)</h2>
-                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi: Microsoft PowerPoint, Dasar Excel, Rumus Dasar (SUM/AVG/MAX/MIN), Rumus Perhitungan (COUNTIF dll), dan Penerapan Excel[span_2](start_span)[span_2](end_span).</p>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai kisi-kisi: Microsoft PowerPoint, Dasar Excel, Rumus Dasar (SUM/AVERAGE/MAX/MIN), Rumus Hitung Data (COUNT/COUNTA/COUNTIF/COUNTBLANK), dan Penerapan Excel.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
@@ -45,10 +45,10 @@
                         <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ 1. Microsoft PowerPoint (Slide, Transition, Animation)</div>
-                        <div>✓ 2. Dasar Excel (Workbook, Worksheet, Cell, Range)</div>
-                        <div>✓ 3. Rumus Dasar (SUM, AVERAGE, MAX, MIN)</div>
-                        <div>✓ 4-5. Rumus Statistik & Penerapan Pengolahan Data</div>
+                        <div>✓ 1. Microsoft PowerPoint (Ekstensi, New Slide, Transition, Animation)</div>
+                        <div>✓ 2. Dasar Microsoft Excel (Workbook, Worksheet, Cell, Range)</div>
+                        <div>✓ 3. Rumus Dasar (SUM, AVERAGE, MAX, MIN) & Perhitungan Data (COUNT*)</div>
+                        <div>✓ 4-5. Penerapan Excel (Nilai Siswa, Data Barang, Size & Penjualan)</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -83,7 +83,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Microsoft PowerPoint & Excel.</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Aplikasi Pengolah Presentasi & Angka (APPK).</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -120,361 +120,361 @@
             // Bagian 1: Microsoft PowerPoint (Soal 1 - 10)
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Fungsi utama dari aplikasi perangkat lunak Microsoft PowerPoint adalah...",
-                o: ["A. Membuat presentasi multimedia", "B. Mengolah data angka tabel", "C. Mengetik surat dokumen resmi", "D. Mengedit gambar foto raster", "E. Mengelola basis data besar"],
+                q: "Fungsi utama dari perangkat lunak Microsoft PowerPoint adalah untuk...",
+                o: ["A. Membuat, merancang, dan menampilkan bahan presentasi berbasis slide visual", "B. Mengolah data angka keuangan dalam bentuk tabel rumus otomatis", "C. Mengedit video berdurasi panjang dengan efek sinematik kompleks", "D. Menyusun basis data relasional skala besar untuk server perusahaan", "E. Menjelajah halaman situs web di jaringan internet secara daring"],
                 a: 0,
-                p: "Microsoft PowerPoint adalah program aplikasi untuk merancang bahan presentasi visual[span_3](start_span)[span_3](end_span)."
+                p: "Microsoft PowerPoint adalah aplikasi pengolah presentasi untuk menyajikan materi dalam bentuk slide."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Ekstensi standar format penyimpanan file dokumen presentasi pada Microsoft PowerPoint modern adalah...",
-                o: ["A. .pptx", "B. .xlsx", "C. .docx", "D. .accdb", "E. .html"],
+                q: "Ekstensi file standar (default) penyimpanan dokumen presentasi pada Microsoft PowerPoint versi modern adalah...",
+                o: ["A. .pptx", "B. .xlsx", "C. .docx", "D. .accdb", "E. .txt"],
                 a: 0,
-                p: "File presentasi PowerPoint disimpan dengan ekstensi default .pptx[span_4](start_span)[span_4](end_span)."
+                p: "File presentasi PowerPoint versi 2007 ke atas menggunakan ekstensi .pptx (sedangkan versi lama .ppt)."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Perintah atau tombol pintas (shortcut) keyboard yang digunakan untuk menambah lembar slide baru adalah...",
-                o: ["A. Ctrl + M", "B. Ctrl + N", "C. Ctrl + S", "D. Ctrl + P", "E. Ctrl + C"],
+                q: "Fitur 'New Slide' pada tab Home di Microsoft PowerPoint berfungsi untuk...",
+                o: ["A. Menambahkan lembar slide baru ke dalam dokumen presentasi yang sedang dibuat", "B. Menghapus seluruh isi teks dan gambar pada halaman presentasi aktif", "C. Mengubah warna latar belakang semua slide menjadi hitam putih", "D. Mencetak seluruh halaman presentasi ke dalam bentuk buku cetak", "E. Menutup aplikasi PowerPoint tanpa menyimpan perubahan file"],
                 a: 0,
-                p: "Kombinasi tombol Ctrl + M berfungsi menyisipkan New Slide pada PowerPoint[span_5](start_span)[span_5](end_span)."
+                p: "New Slide (shortcut Ctrl + M) digunakan untuk menyisipkan slide baru dengan berbagai pilihan tata letak."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Efek perpindahan visual saat berganti dari satu slide ke slide berikutnya dalam presentasi disebut...",
-                o: ["A. Transition", "B. Animation", "C. Slide Show", "D. Hyperlink", "E. Template"],
+                q: "Perbedaan utama antara fitur 'Transition' dan 'Animation' pada Microsoft PowerPoint adalah...",
+                o: ["A. Transition mengatur efek perpindahan antarslide, sedangkan Animation mengatur efek gerak objek di dalam slide", "B. Transition mengatur jenis huruf judul, sedangkan Animation mengatur ukuran kertas cetak", "C. Transition hanya berlaku untuk gambar foto, sedangkan Animation hanya untuk suara musik", "D. Transition digunakan untuk menyimpan file, sedangkan Animation untuk membuka file baru", "E. Transition mengatur rumus hitung angka, sedangkan Animation mengatur grafik batang"],
                 a: 0,
-                p: "Transition mengatur efek transisi perpindahan antar slide[span_6](start_span)[span_6](end_span)."
+                p: "Transition diterapkan pada pergantian slide satu ke slide berikutnya, sedangkan Animation diterapkan pada elemen (teks/gambar/ikon) di dalam slide."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Fitur dalam PowerPoint yang digunakan untuk memberikan efek gerak pada objek teks atau gambar di dalam slide dinamakan...",
-                o: ["A. Animation", "B. Transition", "C. Slide Show", "D. Master Slide", "E. Design Theme"],
+                q: "Tombol pintas (shortcut keyboard) untuk memulai tampilan 'Slide Show' layar penuh dari slide pertama adalah...",
+                o: ["A. F5", "B. Ctrl + S", "C. Ctrl + Z", "D. Alt + F4", "E. Ctrl + P"],
                 a: 0,
-                p: "Animation memberikan efek pergerakan objek teks atau gambar di dalam satu slide[span_7](start_span)[span_7](end_span)."
+                p: "Menekan tombol F5 menjalankan Slide Show dari awal (From Beginning), sedangkan Shift + F5 dari slide yang sedang aktif."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Mode tampilan layar penuh untuk menjalankan presentasi di depan penonton disebut...",
-                o: ["A. Slide Show", "B. Normal View", "C. Reading View", "D. Slide Sorter", "E. Outline View"],
+                q: "Jika ingin menjalankan presentasi layar penuh mulai dari slide yang sedang aktif dipilih, kombinasi tombol yang digunakan adalah...",
+                o: ["A. Shift + F5", "B. Ctrl + F5", "C. Alt + Tab", "D. Ctrl + N", "E. Shift + Delete"],
                 a: 0,
-                p: "Slide Show (F5) menampilkan presentasi secara penuh di layar utama[span_8](start_span)[span_8](end_span)."
+                p: "Kombinasi Shift + F5 menjalankan fitur 'From Current Slide' pada menu Slide Show."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Tombol pada keyboard yang berfungsi cepat untuk langsung memulai menjalankan Slide Show dari awal adalah...",
-                o: ["A. Tombol F5", "B. Tombol F1", "C. Tombol F12", "D. Tombol Esc", "E. Tombol Enter"],
+                q: "Pada tab Animations di PowerPoint, kategori animasi berwarna hijau ('Entrance') berfungsi untuk...",
+                o: ["A. Mengatur efek kemunculan suatu objek masuk ke dalam tampilan slide", "B. Mengatur efek hilangnya objek keluar meninggalkan tampilan slide", "C. Mengatur gerakan objek menyusuri jalur lintasan tertentu di slide", "D. Mengatur penekanan objek yang sudah berada di tengah slide", "E. Menghentikan seluruh efek perpindahan antarslide secara permanen"],
                 a: 0,
-                p: "Menekan tombol F5 di keyboard langsung menjalankan tayangan slide dari awal[span_9](start_span)[span_9](end_span)."
+                p: "Kategori Entrance (hijau) mengatur bagaimana teks atau gambar pertama kali muncul di slide."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Layout bawaan pada saat kita membuat lembar slide baru biasanya terdiri dari bagian...",
-                o: ["A. Title dan Content", "B. Header dan Footer", "C. Margin dan Kolom", "D. Cell dan Range", "E. Formula dan Value"],
+                q: "Bagian 'Layout' pada kelompok menu Slides di tab Home berfungsi untuk...",
+                o: ["A. Memilih struktur susunan tempat teks, judul, dan konten pada sebuah slide", "B. Mengatur durasi waktu perekaman narasi suara pembicara", "C. Mengekspor file presentasi menjadi dokumen lembar kerja Excel", "D. Memeriksa kesalahan ejaan bahasa Inggris pada seluruh dokumen", "E. Mengunci file presentasi menggunakan kata sandi rahasia"],
                 a: 0,
-                p: "Layout standar menyedikan kotak Title (Judul) dan Content (Isi)[span_10](start_span)[span_10](end_span)."
+                p: "Slide Layout menyediakan kerangka tata letak seperti Title Slide, Title and Content, Two Content, dan lainnya."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Fitur untuk mengatur format dan latar belakang seragam pada seluruh slide presentasi sekaligus dinamakan...",
-                o: ["A. Slide Master", "B. Custom Animation", "C. Slide Transition", "D. Package for CD", "E. Record Slide"],
+                q: "Agar perpindahan antarslide berjalan otomatis setelah durasi waktu tertentu tanpa harus diklik manual, pengaturan yang diatur pada tab Transitions adalah...",
+                o: ["A. Mencentuang opsi 'After' dan mengisi detik waktu pada grup Timing", "B. Menekan tombol Esc berulang kali saat presentasi berlangsung", "C. Menghapus seluruh teks yang ada di dalam kotak judul slide", "D. Mengubah ekstensi file presentasi menjadi dokumen gambar JPG", "E. Mematikan layar proyektor sebelum presentasi dimulai"],
                 a: 0,
-                p: "Slide Master mengatur kerangka format global seluruh slide secara otomatis[span_11](start_span)[span_11](end_span)."
+                p: "Pada grup Timing di tab Transitions, opsi 'After' mengatur jeda waktu otomatis sebelum berpindah ke slide berikutnya."
             },
             {
                 kategori: "1. Microsoft PowerPoint",
-                q: "Format ekstensi file PowerPoint apabila disimpan dalam bentuk paket tayangan otomatis tanpa harus membuka aplikasi adalah...",
-                o: ["A. .ppsx", "B. .pptx", "C. .pdf", "D. .mp4", "E. .jpg"],
+                q: "Untuk keluar dari tampilan mode layar penuh 'Slide Show' kembali ke tampilan layar pengeditan normal, tombol yang ditekan adalah...",
+                o: ["A. Esc (Escape)", "B. Enter", "C. Spacebar", "D. Page Down", "E. Caps Lock"],
                 a: 0,
-                p: "Ekstensi .ppsx (PowerPoint Show) langsung membuka mode tayang slide begitu diklik[span_12](start_span)[span_12](end_span)."
+                p: "Tombol Esc mengakhiri mode tampilan Slide Show dan kembali ke mode tampilan normal."
             },
 
             // Bagian 2: Dasar Microsoft Excel (Soal 11 - 20)
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Program aplikasi lembar kerja sebar (spreadsheet) keluaran Microsoft Corporation dinamakan...",
-                o: ["A. Microsoft Excel", "B. Microsoft Word", "C. Microsoft Access", "D. Microsoft Visio", "E. Microsoft Outlook"],
+                q: "Fungsi utama dari aplikasi Microsoft Excel adalah sebagai perangkat lunak...",
+                o: ["A. Pengolah angka (spreadsheet) untuk perhitungan, analisis data, dan pembuatan grafik", "B. Pengolah kata untuk mengetik surat resmi dan makalah panjang", "C. Pengolah gambar vektor untuk desain logo dan ilustrasi cetak", "D. Pemutar media audio dan video beresolusi tinggi", "E. Peramban web untuk mengakses mesin pencari di internet"],
                 a: 0,
-                p: "Microsoft Excel adalah aplikasi spreadsheet standar pengolah data angka[span_13](start_span)[span_13](end_span)."
+                p: "Microsoft Excel adalah aplikasi spreadsheet yang dirancang untuk mengolah angka, rumus, tabel, dan analisis data."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "File dokumen lembar kerja yang sedang dikerjakan dalam Microsoft Excel secara keseluruhan disebut...",
-                o: ["A. Workbook", "B. Worksheet", "C. Cell Range", "D. Database", "E. Document"],
+                q: "Pengertian dari 'Workbook' dalam Microsoft Excel adalah...",
+                o: ["A. Keseluruhan file dokumen Excel yang di dalamnya dapat berisi satu atau beberapa worksheet", "B. Satu kotak tunggal tempat mengetikkan angka atau teks tertentu", "C. Garis pembatas tepi halaman saat dokumen hendak dicetak", "D. Kumpulan rumus matematika yang tersimpan di dalam kalkulator", "E. Judul kolom yang ditandai menggunakan huruf abjad A sampai Z"],
                 a: 0,
-                p: "Workbook adalah file buku kerja utama yang menampung lembar-lembar kerja[span_14](start_span)[span_14](end_span)."
+                p: "Workbook adalah buku kerja atau file utama Excel (berekstensi .xlsx) yang menampung lembar-lembar kerja (worksheet)."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Lembar tabel kerja berpetak-petak tempat menginput data di dalam file Excel disebut...",
-                o: ["A. Worksheet", "B. Workbook", "C. Chart Sheet", "D. Header File", "E. Slide Area"],
+                q: "Pengertian dari 'Worksheet' (lembar kerja) dalam Microsoft Excel adalah...",
+                o: ["A. Lembaran kerja berupa kisi-kisi baris dan kolom di dalam sebuah workbook", "B. Tombol perintah untuk menutup seluruh jendela aplikasi Excel", "C. Kotak dialog tempat mengatur jenis printer yang terhubung", "D. Nama file dokumen yang tampil pada bagian paling atas layar", "E. Kumpulan ikon pintasan cepat di pojok kiri atas jendela"],
                 a: 0,
-                p: "Worksheet adalah lembar kerja aktif berupa tabel baris dan kolom[span_15](start_span)[span_15](end_span)."
+                p: "Worksheet (Sheet1, Sheet2, dst.) adalah lembar kerja tempat pengguna menginput dan mengolah data."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Kotak kecil perpotongan antara baris (row) dan kolom (column) pada lembar kerja Excel dinamakan...",
-                o: ["A. Cell", "B. Range", "C. Formula", "D. Tab", "E. Ribbon"],
+                q: "Pertemuan atau perpotongan antara satu kolom (column) dan satu baris (row) pada lembar kerja Excel disebut...",
+                o: ["A. Cell (sel)", "B. Range (rentang)", "C. Workbook (buku kerja)", "D. Formula Bar", "E. Ribbon Menu"],
                 a: 0,
-                p: "Cell adalah kotak perpotongan baris dan kolom tempat memasukkan data[span_16](start_span)[span_16](end_span)."
+                p: "Cell adalah kotak pertemuan antara kolom dan baris, misalnya sel B3 (kolom B, baris 3)."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Sekumpulan beberapa sel yang saling berdampingan dan dipilih dalam lembar kerja disebut...",
-                o: ["A. Range", "B. Cell", "C. Sheet", "D. Row", "E. Column"],
+                q: "Kumpulan dari dua atau lebih sel yang dipilih secara bersamaan dalam satu blok area disebut...",
+                o: ["A. Range", "B. Cell", "C. Column", "D. Row", "E. Cursor"],
                 a: 0,
-                p: "Range adalah sekelompok sel yang diblok, contohnya A1:C5[span_17](start_span)[span_17](end_span)."
+                p: "Range adalah sekumpulan sel yang diblok, penulisannya dipisahkan titik dua seperti A1:C5."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Kolom pada lembar kerja Microsoft Excel diidentifikasikan menggunakan simbol...",
-                o: ["A. Huruf alfabet (A, B, C...)", "B. Angka numerik (1, 2, 3...)", "C. Simbol khusus (!, @, #)", "D. Tanda kurung siku", "E. Tanda dolar ($)"],
+                q: "Penulisan alamat sel yang benar dalam Microsoft Excel selalu diawali dengan...",
+                o: ["A. Nama kolom (huruf) diikuti nomor baris (angka), seperti C4", "B. Nomor baris (angka) diikuti nama kolom (huruf), seperti 4C", "C. Tanda sama dengan (=) diikuti tanda kutip ganda", "D. Nama file workbook diikuti ekstensi dokumen", "E. Tanda pagar (#) diikuti simbol persen (%)"],
                 a: 0,
-                p: "Kolom ditandai dengan huruf abjad dari A sampai XFD[span_18](start_span)[span_18](end_span)."
+                p: "Alamat sel selalu ditulis huruf kolom terlebih dahulu lalu angka baris, contohnya A1, B5, D10."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Baris (row) pada lembar kerja Microsoft Excel diidentifikasikan menggunakan simbol...",
-                o: ["A. Angka numerik (1, 2, 3...)", "B. Huruf alfabet (A, B, C...)", "C. Simbol mata uang", "D. Tanda titik koma", "E. Huruf Romawi"],
+                q: "Simbol karakter pertama yang wajib diketikkan saat menulis rumus atau fungsi di dalam sel Excel adalah...",
+                o: ["A. Tanda sama dengan (=)", "B. Tanda tanya (?)", "C. Tanda seru (!)", "D. Tanda garis miring (/)", "E. Tanda titik koma (;)"],
                 a: 0,
-                p: "Baris ditandai dengan nomor urut angka ke bawah[span_19](start_span)[span_19](end_span)."
+                p: "Setiap penulisan rumus (formula) di Excel wajib diawali dengan tanda sama dengan (=)."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Setiap penulisan rumus atau fungsi matematika di dalam sel Excel wajib diawali dengan simbol...",
-                o: ["A. Tanda sama dengan (=)", "B. Tanda plus (+)", "C. Tanda bintang (*)", "D. Tanda seru (!)", "E. Tanda dolar ($)"],
+                q: "Penulisan range 'B2:D6' pada Microsoft Excel mencakup seluruh sel mulai dari...",
+                o: ["A. Kolom B baris 2 sampai dengan kolom D baris 6", "B. Hanya sel B2 dan sel D6 saja tanpa sel di tengahnya", "C. Kolom B sampai D pada baris ke-1 saja", "D. Seluruh sel dari kolom A1 hingga Z100", "E. Kolom 2 baris B sampai kolom 6 baris D"],
                 a: 0,
-                p: "Excel mewajibkan awalan tanda sama dengan (=) untuk mengeksekusi rumus[span_20](start_span)[span_20](end_span)."
+                p: "Tanda titik dua (:) menyatakan rentang blok sel dari sudut kiri atas (B2) hingga sudut kanan bawah (D6)."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Ekstensi standar default penyimpanan file dokumen lembar kerja Microsoft Excel adalah...",
-                o: ["A. .xlsx", "B. .docx", "C. .pptx", "D. .accdb", "E. .txt"],
+                q: "Bagian pada antarmuka Excel yang menampilkan isi sebenarnya atau rumus yang diketikkan di dalam sel aktif disebut...",
+                o: ["A. Formula Bar", "B. Name Box", "C. Status Bar", "D. Scroll Bar", "E. Title Bar"],
                 a: 0,
-                p: "File Excel disimpan menggunakan ekstensi default .xlsx[span_21](start_span)[span_21](end_span)."
+                p: "Formula Bar menampilkan isi asli atau rumus di balik nilai yang tampil pada sel aktif."
             },
             {
                 kategori: "2. Dasar Microsoft Excel",
-                q: "Baris tempat mengetik dan menampilkan isi rumus atau data pada sel aktif di Excel disebut...",
-                o: ["A. Formula Bar", "B. Status Bar", "C. Title Bar", "D. Quick Access", "E. Ribbon Tab"],
+                q: "Ekstensi file standar untuk dokumen buku kerja (Workbook) pada Microsoft Excel versi modern adalah...",
+                o: ["A. .xlsx", "B. .pptx", "C. .docx", "D. .pdf", "E. .mp4"],
                 a: 0,
-                p: "Formula bar menampilkan isi atau rumus yang sedang aktif pada sebuah sel[span_22](start_span)[span_22](end_span)."
+                p: "Workbook Microsoft Excel versi 2007 ke atas disimpan dengan ekstensi .xlsx."
             },
 
             // Bagian 3: Rumus Dasar Excel (SUM, AVERAGE, MAX, MIN) (Soal 21 - 30)
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Fungsi rumus Excel yang digunakan untuk menjumlahkan sekumpulan data angka adalah...",
-                o: ["A. SUM", "B. AVERAGE", "C. MAX", "D. MIN", "E. COUNT"],
+                q: "Fungsi rumus =SUM(B2:B10) pada Microsoft Excel digunakan untuk...",
+                o: ["A. Menjumlahkan seluruh nilai angka yang terdapat pada sel B2 sampai B10", "B. Menghitung nilai rata-rata dari data pada sel B2 sampai B10", "C. Mencari nilai angka tertinggi dari rentang sel B2 sampai B10", "D. Mencari nilai angka terendah dari rentang sel B2 sampai B10", "E. Menghitung banyaknya sel yang berisi teks pada sel B2 sampai B10"],
                 a: 0,
-                p: "Fungsi SUM dipakai untuk menghitung total penjumlahan data angka[span_23](start_span)[span_23](end_span)."
+                p: "Fungsi SUM berfungsi menjumlahkan total nilai numerik dalam suatu range."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai rata-rata dari suatu rentang data adalah...",
-                o: ["A. AVERAGE", "B. SUM", "C. MAX", "D. MIN", "E. COUNT"],
+                q: "Rumus yang digunakan untuk mencari nilai rata-rata dari sekumpulan data angka di Excel adalah...",
+                o: ["A. =AVERAGE(range)", "B. =SUM(range)", "C. =MAX(range)", "D. =MIN(range)", "E. =COUNT(range)"],
                 a: 0,
-                p: "Fungsi AVERAGE menghitung nilai rata-rata aritmatika sekumpulan data[span_24](start_span)[span_24](end_span)."
+                p: "Fungsi AVERAGE menghitung nilai rata-rata aritmetika dari rentang sel yang dipilih."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai angka tertinggi (maksimum) adalah...",
-                o: ["A. MAX", "B. MIN", "C. SUM", "D. AVERAGE", "E. LARGE"],
+                q: "Untuk menampilkan nilai tertinggi (terbesar) dari daftar nilai ujian pada sel C2 sampai C25, rumus yang tepat adalah...",
+                o: ["A. =MAX(C2:C25)", "B. =MIN(C2:C25)", "C. =SUM(C2:C25)", "D. =AVERAGE(C2:C25)", "E. =COUNTA(C2:C25)"],
                 a: 0,
-                p: "Fungsi MAX menyaring angka terbesar dari sekumpulan sel[span_25](start_span)[span_25](end_span)."
+                p: "Fungsi MAX menghasilkan nilai angka paling besar di dalam suatu range data."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Fungsi rumus Excel yang digunakan untuk mencari nilai angka terendah (minimum) adalah...",
-                o: ["A. MIN", "B. MAX", "C. SUM", "D. AVERAGE", "E. SMALL"],
+                q: "Fungsi rumus =MIN(D2:D15) pada tabel data penjualan berfungsi untuk...",
+                o: ["A. Menentukan nilai angka terendah (terkecil) pada sel D2 sampai D15", "B. Menjumlahkan seluruh hasil penjualan pada sel D2 sampai D15", "C. Menghitung jumlah transaksi yang terjadi pada sel D2 sampai D15", "D. Mencari nilai tengah rata-rata pada sel D2 sampai D15", "E. Mengurangi nilai sel D2 dengan nilai pada sel D15"],
                 a: 0,
-                p: "Fungsi MIN menyaring angka terkecil dari sekumpulan sel[span_26](start_span)[span_26](end_span)."
+                p: "Fungsi MIN digunakan untuk menemukan nilai numerik terkecil dari rentang data."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Penulisan rumus yang benar untuk menjumlahkan data angka dari sel A1 sampai dengan A10 adalah...",
-                o: ["A. =SUM(A1:A10)", "B. =TOTAL(A1-A10)", "C. =ADD(A1..A10)", "D. =SUM(A1,A10)", "E. =PLUS(A1:A10)"],
+                q: "Diketahui sel A1 = 80, A2 = 90, A3 = 70, dan A4 = 100. Hasil dari rumus =AVERAGE(A1:A4) adalah...",
+                o: ["A. 85", "B. 340", "C. 100", "D. 70", "E. 80"],
                 a: 0,
-                p: "Format penulisan fungsi yang benar adalah =SUM(A1:A10)[span_27](start_span)[span_27](end_span)."
+                p: "Total = 80 + 90 + 70 + 100 = 340. Rata-rata = 340 / 4 = 85."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Penulisan rumus untuk mencari nilai rata-rata dari sel B1 sampai B20 yang tepat adalah...",
-                o: ["A. =AVERAGE(B1:B20)", "B. =RATA(B1:B20)", "C. =MEAN(B1:B20)", "D. =AVERAGE(B1,B20)", "E. =AVG(B1:B20)"],
+                q: "Diketahui data pada sel B1:B5 adalah 15, 42, 28, 10, dan 35. Hasil dari rumus =MAX(B1:B5) - MIN(B1:B5) adalah...",
+                o: ["A. 32", "B. 42", "C. 10", "D. 52", "E. 26"],
                 a: 0,
-                p: "Fungsi rata-rata di Excel menggunakan sintaks =AVERAGE(range)[span_28](start_span)[span_28](end_span)."
+                p: "Nilai MAX = 42 dan nilai MIN = 10, sehingga 42 - 10 = 32."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Jika kita menuliskan rumus =MAX(C1:C15), maka hasil yang akan ditampilkan pada sel adalah...",
-                o: ["A. Nilai angka terbesar dalam rentang C1 sampai C15", "B. Nilai angka terkecil dalam rentang C1 sampai C15", "C. Jumlah total seluruh sel C1 sampai C15", "D. Rata-rata dari data sel C1 sampai C15", "E. Jumlah sel yang terisi angka"],
+                q: "Jika sel C1 berisi 50, C2 berisi 25, dan C3 berisi 25, maka hasil dari rumus =SUM(C1:C3) adalah...",
+                o: ["A. 100", "B. 50", "C. 25", "D. 75", "E. 33,3"],
                 a: 0,
-                p: "Fungsi MAX menghasilkan angka paling tinggi dari data yang diseleksi[span_29](start_span)[span_29](end_span)."
+                p: "SUM(C1:C3) menjumlahkan 50 + 25 + 25 = 100."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Simbol operator aritmatika perkalian yang digunakan di dalam rumus Excel adalah...",
-                o: ["A. Tanda bintang (*)", "B. Tanda garis miring (/)", "C. Tanda plus (+)", "D. Tanda minus (-)", "E. Tanda x huruf"],
+                q: "Penulisan rumus penjumlahan yang benar untuk menjumlahkan sel A1, sel B3, dan sel C5 secara terpisah adalah...",
+                o: ["A. =SUM(A1;B3;C5) atau =SUM(A1,B3,C5)", "B. =SUM(A1:B3:C5)", "C. =SUM(A1-B3-C5)", "D. =AVERAGE(A1+B3+C5)", "E. SUM=A1;B3;C5"],
                 a: 0,
-                p: "Operator perkalian di Excel menggunakan tanda asterisk (*)[span_30](start_span)[span_30](end_span)."
+                p: "Sel yang terpisah (tidak berurutan) dipisahkan menggunakan pemisah argumen titik koma (;) atau koma (,) sesuai pengaturan regional."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Simbol operator aritmatika pembagian yang digunakan di dalam rumus Excel adalah...",
-                o: ["A. Tanda garis miring (/)", "B. Tanda titik dua (:)", "C. Tanda garis mendatar (-)", "D. Tanda persen (%)", "E. Tanda garis miring terbalik (\\)"],
+                q: "Dalam rumus =AVERAGE(A1:A5), apabila sel A3 dibiarkan kosong (blank) tanpa angka 0, bagaimana cara Excel menghitungnya?",
+                o: ["A. Sel kosong diabaikan sehingga pembaginya hanya 4 sel yang berisi angka", "B. Sel kosong dianggap bernilai 100 sehingga rata-rata naik drastis", "C. Rumus menghasilkan pesan kesalahan #VALUE! pada sel hasil", "D. Seluruh sel pada kolom A akan terhapus secara otomatis", "E. Sel kosong dihitung sebagai angka negatif satu (-1)"],
                 a: 0,
-                p: "Operator pembagian di Excel menggunakan tanda slash (/)[span_31](start_span)[span_31](end_span)."
+                p: "Fungsi AVERAGE mengabaikan sel yang benar-benar kosong dan hanya membagi total dengan banyaknya sel yang berisi angka."
             },
             {
                 kategori: "3. Rumus Dasar Excel",
-                q: "Jika sel A1 bernilai 10 dan B1 bernilai 5, hasil dari rumus =A1^2 di Excel adalah...",
-                o: ["A. 100", "B. 20", "C. 50", "D. 15", "E. 25"],
+                q: "Operator aritmetika yang digunakan di Excel untuk operasi perkalian dan pembagian secara berturut-turut adalah...",
+                o: ["A. Tanda bintang (*) dan garis miring (/)", "B. Huruf x dan tanda titik dua (:)", "C. Tanda tambah (+) dan tanda kurang (-)", "D. Tanda pangkat (^) dan tanda persen (%)", "E. Tanda pagar (#) dan tanda dan (&)"],
                 a: 0,
-                p: "Operator pangkat (^) menghitung 10 pangkat 2 yaitu 100[span_32](start_span)[span_32](end_span)."
+                p: "Di Excel, perkalian menggunakan simbol asterisk (*) dan pembagian menggunakan slash (/)."
             },
 
             // Bagian 4: Rumus Perhitungan Data (COUNT, COUNTA, COUNTIF, COUNTBLANK) (Soal 31 - 40)
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang berisi data ANGKA adalah...",
-                o: ["A. COUNT", "B. COUNTA", "C. COUNTIF", "D. COUNTBLANK", "E. SUM"],
+                q: "Fungsi rumus =COUNT(A1:A10) pada Microsoft Excel digunakan untuk menghitung...",
+                o: ["A. Banyaknya sel yang berisi data berupa angka (numerik) pada sel A1 sampai A10", "B. Banyaknya seluruh sel yang terisi baik teks maupun angka pada sel A1 sampai A10", "C. Banyaknya sel yang kosong tidak berisi data pada sel A1 sampai A10", "D. Total hasil penjumlahan seluruh angka pada sel A1 sampai A10", "E. Banyaknya sel yang memenuhi kriteria huruf tertentu saja"],
                 a: 0,
-                p: "Fungsi COUNT menghitung banyaknya sel yang berisikan angka numerik[span_33](start_span)[span_33](end_span)."
+                p: "COUNT hanya menghitung jumlah sel yang berisi angka (numeric), tanggal, atau waktu, dan mengabaikan sel berisi teks."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang terisi data (baik angka maupun teks) adalah...",
-                o: ["A. COUNTA", "B. COUNT", "C. COUNTIF", "D. COUNTBLANK", "E. SUMIF"],
+                q: "Perbedaan utama antara fungsi COUNT dan COUNTA pada Microsoft Excel adalah...",
+                o: ["A. COUNT hanya menghitung sel berisi angka, sedangkan COUNTA menghitung semua sel yang tidak kosong (angka maupun teks)", "B. COUNT menghitung sel yang kosong, sedangkan COUNTA menghitung sel yang berwarna merah", "C. COUNT hanya digunakan untuk teks huruf, sedangkan COUNTA hanya untuk angka desimal", "D. COUNT menjumlahkan nilai uang, sedangkan COUNTA mencari nilai rata-rata kelas", "E. Tidak ada perbedaan fungsi antara rumus COUNT dan rumus COUNTA"],
                 a: 0,
-                p: "Fungsi COUNTA menghitung seluruh sel yang tidak kosong[span_34](start_span)[span_34](end_span)."
+                p: "COUNTA (Count All) menghitung semua sel yang berisi data jenis apa pun (teks, angka, simbol) kecuali sel kosong."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi statistik Excel yang digunakan untuk menghitung jumlah sel yang KOSONG (tidak ada isinya) adalah...",
-                o: ["A. COUNTBLANK", "B. COUNTIF", "C. COUNTA", "D. COUNT", "E. CLEAR"],
+                q: "Fungsi rumus =COUNTBLANK(B2:B20) digunakan untuk mengetahui...",
+                o: ["A. Jumlah sel yang kosong (tidak terisi data sama sekali) pada rentang B2 sampai B20", "B. Jumlah sel yang berisi angka nol (0) pada rentang B2 sampai B20", "C. Jumlah siswa yang memperoleh nilai di atas rata-rata kelas", "D. Total keseluruhan barang yang sudah terjual di gudang", "E. Banyaknya sel yang berisi teks nama siswa pada kolom B"],
                 a: 0,
-                p: "Fungsi COUNTBLANK menghitung sel kosong dalam suatu rentang[span_35](start_span)[span_35](end_span)."
+                p: "COUNTBLANK menghitung banyaknya sel kosong di dalam range yang ditentukan."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi Excel yang digunakan untuk menghitung jumlah sel berdasarkanKRITERIA / SYARAT tertentu adalah...",
-                o: ["A. COUNTIF", "B. COUNTA", "C. COUNT", "D. SUM", "E. AVERAGEIF"],
+                q: "Fungsi rumus =COUNTIF(range; kriteria) pada Microsoft Excel digunakan untuk...",
+                o: ["A. Menghitung banyaknya sel dalam suatu rentang yang memenuhi satu syarat/kriteria tertentu", "B. Menjumlahkan seluruh angka tanpa memperhatikan syarat apa pun", "C. Menghapus semua sel yang memiliki teks sama dengan kriteria", "D. Mengurutkan data dari nilai terkecil hingga nilai terbesar", "E. Menggabungkan dua teks dari kolom yang berbeda menjadi satu"],
                 a: 0,
-                p: "Fungsi COUNTIF menghitung data sel yang memenuhi syarat kriteria tertentu[span_36](start_span)[span_36](end_span)."
+                p: "COUNTIF menghitung jumlah kemunculan data yang sesuai dengan kriteria spesifik yang ditentukan."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Penulisan sintaks rumus COUNTIF yang benar untuk menghitung jumlah sel bernilai 'Lulus' pada rentang A1:A10 adalah...",
-                o: ["A. =COUNTIF(A1:A10, \"Lulus\")", "B. =COUNT(A1:A10, 'Lulus')", "C. =COUNTAIF(A1:A10=\"Lulus\")", "D. =COUNTIF(\"Lulus\", A1:A10)", "E. =COUNT.IF(A1:A10)"],
+                q: "Diketahui sel A1 = 'Apel', A2 = 15, A3 = '', A4 = 20, dan A5 = 'Jeruk'. Hasil dari rumus =COUNT(A1:A5) adalah...",
+                o: ["A. 2", "B. 4", "C. 5", "D. 1", "E. 35"],
                 a: 0,
-                p: "Sintaks COUNTIF adalah =COUNTIF(range, kriteria)[span_37](start_span)[span_37](end_span)."
+                p: "Hanya sel A2 (15) dan A4 (20) yang berisi angka, sehingga COUNT(A1:A5) menghasilkan 2."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Jika terdapat 5 sel berisikan teks dan 3 sel berisi angka dalam rentang A1:A8, hasil rumus =COUNT(A1:A8) adalah...",
-                o: ["A. 3", "B. 5", "C. 8", "D. 2", "E. 0"],
+                q: "Berdasarkan data yang sama (A1 = 'Apel', A2 = 15, A3 = '', A4 = 20, A5 = 'Jeruk'), hasil dari rumus =COUNTA(A1:A5) adalah...",
+                o: ["A. 4", "B. 2", "C. 5", "D. 1", "E. 3"],
                 a: 0,
-                p: "Fungsi COUNT hanya menghitung sel yang berisikan angka saja (yaitu 3 sel)[span_38](start_span)[span_38](end_span)."
+                p: "Terdapat 4 sel yang terisi data (A1, A2, A4, A5) dan 1 sel kosong (A3), sehingga COUNTA menghasilkan 4."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Berdasarkan soal sebelumnya (5 sel teks dan 3 sel angka pada A1:A8), hasil rumus =COUNTA(A1:A8) adalah...",
-                o: ["A. 8", "B. 3", "C. 5", "D. 0", "E. 2"],
+                q: "Berdasarkan data pada sel A1:A5 tersebut (hanya sel A3 yang kosong), hasil dari rumus =COUNTBLANK(A1:A5) adalah...",
+                o: ["A. 1", "B. 4", "C. 2", "D. 0", "E. 5"],
                 a: 0,
-                p: "Fungsi COUNTA menghitung seluruh sel terisi (5 + 3 = 8 sel)[span_39](start_span)[span_39](end_span)."
+                p: "Hanya ada 1 sel yang kosong (sel A3), sehingga COUNTBLANK(A1:A5) menghasilkan 1."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi logika di Excel yang digunakan untuk menguji kondisi benar atau salah (syarat bersyarat) adalah...",
-                o: ["A. IF", "B. AND", "C. OR", "D. LOOKUP", "E. VLOOKUP"],
+                q: "Penulisan rumus COUNTIF yang benar untuk menghitung banyaknya siswa yang mendapat keterangan 'Lulus' pada sel D2:D30 adalah...",
+                o: ["A. =COUNTIF(D2:D30; \"Lulus\")", "B. =COUNT(D2:D30; \"Lulus\")", "C. =COUNTA(D2:D30 = Lulus)", "D. =COUNTBLANK(D2:D30; \"Lulus\")", "E. =SUM(D2:D30; \"Lulus\")"],
                 a: 0,
-                p: "Fungsi IF mengeksekusi pengujian logika bersyarat benar atau salah[span_40](start_span)[span_40](end_span)."
+                p: "Kriteria berupa teks dalam rumus COUNTIF harus diapit oleh tanda kutip ganda (\"Lulus\")."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi Excel yang digunakan untuk membaca data dari tabel secara VERTICAL (tegak) adalah...",
-                o: ["A. VLOOKUP", "B. HLOOKUP", "C. LOOKUP", "D. INDEX", "E. MATCH"],
+                q: "Untuk menghitung berapa banyak nilai ujian pada sel C2:C25 yang nilainya lebih besar atau sama dengan 75, rumus yang tepat adalah...",
+                o: ["A. =COUNTIF(C2:C25; \">=75\")", "B. =COUNT(C2:C25 >= 75)", "C. =COUNTA(C2:C25; 75)", "D. =MAX(C2:C25; \">=75\")", "E. =COUNTBLANK(C2:C25; 75)"],
                 a: 0,
-                p: "VLOOKUP membaca tabel referensi vertikal[span_41](start_span)[span_41](end_span)."
+                p: "Operator perbandingan dalam kriteria COUNTIF ditulis di dalam tanda kutip ganda, yaitu \">=75\"."
             },
             {
                 kategori: "4. Rumus Perhitungan Data",
-                q: "Fungsi Excel yang digunakan untuk membaca data dari tabel secara HORIZONTAL (mendatar) adalah...",
-                o: ["A. HLOOKUP", "B. VLOOKUP", "C. LOOKUP", "D. CHOOSE", "E. FIND"],
+                q: "Jika seorang guru ingin mengecek berapa banyak siswa yang belum mengumpulkan tugas (kolom status tugas dibiarkan kosong pada E2:E35), rumus paling tepat adalah...",
+                o: ["A. =COUNTBLANK(E2:E35)", "B. =COUNT(E2:E35)", "C. =COUNTA(E2:E35)", "D. =MIN(E2:E35)", "E. =AVERAGE(E2:E35)"],
                 a: 0,
-                p: "HLOOKUP membaca tabel referensi mendatar[span_42](start_span)[span_42](end_span)."
+                p: "COUNTBLANK menghitung jumlah sel yang belum terisi (kosong) pada daftar status tugas."
             },
 
-            // Bagian 5: Penerapan Excel (Pengolahan Nilai Siswa, Data Barang, Analisis Penjualan) (Soal 41 - 50)
+            // Bagian 5: Penerapan Excel (Nilai Siswa, Data Barang, Ukuran/Size, Analisis Penjualan) (Soal 41 - 50)
             {
                 kategori: "5. Penerapan Excel",
-                q: "Dalam pengolahan nilai siswa di rapor, rumus untuk mencari nilai rata-rata seluruh mata pelajaran siswa pada sel F5 sampai J5 adalah...",
-                o: ["A. =AVERAGE(F5:J5)", "B. =SUM(F5:J5)", "C. =MAX(F5:J5)", "D. =COUNT(F5:J5)", "E. =MIN(F5:J5)"],
+                q: "Dalam pengolahan daftar nilai siswa pada sel C2:C32, guru ingin mengetahui nilai tertinggi, nilai terendah, dan rata-rata kelas secara berurutan. Rumus yang digunakan adalah...",
+                o: ["A. =MAX(C2:C32), =MIN(C2:C32), dan =AVERAGE(C2:C32)", "B. =SUM(C2:C32), =COUNT(C2:C32), dan =COUNTA(C2:C32)", "C. =MIN(C2:C32), =MAX(C2:C32), dan =COUNTBLANK(C2:C32)", "D. =COUNTA(C2:C32), =AVERAGE(C2:C32), dan =SUM(C2:C32)", "E. =AVERAGE(C2:C32), =SUM(C2:C32), dan =MAX(C2:C32)"],
                 a: 0,
-                p: "Rata-rata nilai rapor siswa dihitung menggunakan fungsi AVERAGE[span_43](start_span)[span_43](end_span)."
+                p: "MAX mencari nilai tertinggi, MIN nilai terendah, dan AVERAGE menghitung nilai rata-rata kelas."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Untuk menentukan predikat kelulusan siswa secara otomatis (misal: jika nilai >= 75 maka 'Lulus', jika tidak 'Remedial'), rumus IF yang tepat adalah...",
-                o: ["A. =IF(A1>=75, \"Lulus\", \"Remedial\")", "B. =IF(75>=A1, \"Remedial\", \"Lulus\")", "C. =IF(A1=\"Lulus\", 75, 0)", "D. =IF(AND(A1>=75), Lulus)", "E. =IF(A1<=75, Lulus, Remedial)"],
+                q: "Pada tabel rekap ukuran (size) seragam siswa (kolom D2:D40 berisi S, M, L, XL), panitia ingin menghitung berapa siswa yang memesan ukuran 'XL'. Rumus yang tepat adalah...",
+                o: ["A. =COUNTIF(D2:D40; \"XL\")", "B. =COUNT(D2:D40; \"XL\")", "C. =SUM(D2:D40; \"XL\")", "D. =COUNTBLANK(D2:D40; \"XL\")", "E. =MAX(D2:D40; \"XL\")"],
                 a: 0,
-                p: "Format uji logika IF menggunakan pengujian kondisi, nilai benar, dan nilai salah[span_44](start_span)[span_44](end_span)."
+                p: "COUNTIF dengan kriteria \"XL\" menghitung jumlah kemunculan ukuran XL pada kolom D2:D40."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Dalam analisis data penjualan barang toko, rumus untuk mencari total keseluruhan pendapatan dari kolom harga dikali jumlah terjual adalah...",
-                o: ["A. Menggunakan operator perkalian (*) dan SUM", "B. Menggunakan fungsi AVERAGE", "C. Menggunakan fungsi COUNTBLANK", "D. Menggunakan fungsi HLOOKUP", "E. Menggunakan fungsi COUNTA"],
+                q: "Pada tabel data barang toko, kolom C berisi 'Harga Satuan' dan kolom D berisi 'Jumlah Terjual'. Rumus pada sel E2 untuk menghitung 'Total Harga' penjualan baris ke-2 adalah...",
+                o: ["A. =C2*D2", "B. =C2+D2", "C. =C2/D2", "D. =COUNT(C2:D2)", "E. =AVERAGE(C2:D2)"],
                 a: 0,
-                p: "Total pendapatan diperoleh dari perkalian harga dengan kuantitas lalu dijumlahkan dengan SUM[span_45](start_span)[span_45](end_span)."
+                p: "Total harga diperoleh dari perkalian Harga Satuan (C2) dikali Jumlah Terjual (D2), yaitu =C2*D2."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Fitur pada Excel yang digunakan untuk menyaring (memfilter) data tabel sesuai kriteria tertentu dinamakan...",
-                o: ["A. Filter / AutoFilter", "B. Sort Ascending", "C. Conditional Formatting", "D. Flash Fill", "E. Data Validation"],
+                q: "Dalam analisis data barang gudang (baris 2 sampai 50), petugas ingin mengetahui berapa jenis barang yang sudah memiliki kode barang (teks/angka) pada kolom A2:A50. Rumus yang digunakan adalah...",
+                o: ["A. =COUNTA(A2:A50)", "B. =COUNTBLANK(A2:A50)", "C. =SUM(A2:A50)", "D. =MIN(A2:A50)", "E. =AVERAGE(A2:A50)"],
                 a: 0,
-                p: "Fitur Filter menyembunyikan data sementara yang tidak sesuai kriteria[span_46](start_span)[span_46](end_span)."
+                p: "Karena kode barang bisa berupa gabungan huruf dan angka, COUNTA menghitung seluruh sel yang terisi kode."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Fitur pada Excel yang berfungsi mengurutkan data dari nilai terkecil ke terbesar (A ke Z) disebut...",
-                o: ["A. Sort Ascending (A to Z)", "B. Sort Descending (Z to A)", "C. Filter Data", "D. Freeze Panes", "E. Text to Columns"],
+                q: "Pada laporan analisis penjualan harian, kolom F2:F25 mencatat total omzet tiap transaksi. Rumus untuk menghitung total keseluruhan pendapatan penjualan adalah...",
+                o: ["A. =SUM(F2:F25)", "B. =COUNT(F2:F25)", "C. =COUNTA(F2:F25)", "D. =MIN(F2:F25)", "E. =COUNTBLANK(F2:F25)"],
                 a: 0,
-                p: "Sort Ascending mengurutkan data secara menaik (terkecil ke terbesar)[span_47](start_span)[span_47](end_span)."
+                p: "SUM(F2:F25) menjumlahkan seluruh nominal omzet transaksi untuk mendapatkan total pendapatan."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Fitur pada Excel yang berfungsi mengurutkan data dari nilai terbesar ke terkecil (Z ke A) disebut...",
-                o: ["A. Sort Descending (Z to A)", "B. Sort Ascending (A to Z)", "C. Conditional Formatting", "D. AutoSum", "E. Pivot Table"],
+                q: "Dalam analisis penjualan bulanan, manajer toko ingin mengetahui berapa kali terjadi transaksi dengan nominal penjualan di atas Rp500.000 pada rentang F2:F100. Rumus yang tepat adalah...",
+                o: ["A. =COUNTIF(F2:F100; \">500000\")", "B. =SUM(F2:F100; \">500000\")", "C. =COUNT(F2:F100 > 500000)", "D. =AVERAGE(F2:F100; \">500000\")", "E. =COUNTA(F2:F100; \"500000\")"],
                 a: 0,
-                p: "Sort Descending mengurutkan data secara menurun (terbesar ke terkecil)[span_48](start_span)[span_48](end_span)."
+                p: "COUNTIF(F2:F100; \">500000\") menghitung banyaknya transaksi yang nilainya lebih dari 500.000."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Untuk mengunci posisi sel tertentu agar tidak berubah saat rumus disalin (misalnya sel $A$1), teknik ini dinamakan...",
-                o: ["A. Absolute Cell Reference (Referensi Mutlak)", "B. Relative Cell Reference", "C. Mixed Reference", "D. Dynamic Range", "E. Formula Linking"],
+                q: "Pada tabel rekap stok barang (kolom E2:E30), barang yang stoknya habis ditandai dengan angka 0. Untuk menghitung berapa banyak jenis barang yang stoknya bernilai 0, rumus yang paling tepat adalah...",
+                o: ["A. =COUNTIF(E2:E30; 0)", "B. =COUNTBLANK(E2:E30)", "C. =SUM(E2:E30)", "D. =MAX(E2:E30)", "E. =COUNTA(E2:E30)"],
                 a: 0,
-                p: "Tanda dolar ($) menciptakan referensi sel mutlak (absolute reference)[span_49](start_span)[span_49](end_span)."
+                p: "Angka 0 bukanlah sel kosong (blank), sehingga dihitung menggunakan =COUNTIF(E2:E30; 0)."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Tabel ringkasan interaktif di Excel yang sangat handal untuk analisis data penjualan berskala besar dinamakan...",
-                o: ["A. Pivot Table", "B. Chart Grafik", "C. Data Validation", "D. Macro VBA", "E. Sparklines"],
+                q: "Sebuah toko pakaian mencatat ukuran terjual pada sel B2:B20 (M, L, M, S, L, M, XL, M). Jika dimasukkan rumus =COUNTIF(B2:B20; \"M\"), maka hasilnya adalah...",
+                o: ["A. 4", "B. 2", "C. 1", "D. 8", "E. 3"],
                 a: 0,
-                p: "Pivot Table adalah alat analisis tingkat lanjut untuk merangkum data besar[span_50](start_span)[span_50](end_span)."
+                p: "Huruf 'M' muncul sebanyak 4 kali dalam daftar tersebut."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Fasilitas grafik visual di dalam Excel yang merepresentasikan perbandingan data angka secara proporsional berbentuk lingkaran adalah...",
-                o: ["A. Pie Chart (Grafik Lingkaran)", "B. Column Chart (Grafik Batang)", "C. Line Chart (Grafik Garis)", "D. Area Chart", "E. Scatter Plot"],
+                q: "Dalam pengolahan nilai siswa, sel C2 berisi Nilai Tugas (80) dan sel D2 berisi Nilai Ujian (90). Jika rata-rata kedua nilai tersebut dihitung pada sel E2, rumus yang benar adalah...",
+                o: ["A. =AVERAGE(C2:D2)", "B. =SUM(C2:D2)", "C. =COUNT(C2:D2)", "D. =MAX(C2:D2)", "E. =MIN(C2:D2)"],
                 a: 0,
-                p: "Pie chart menampilkan perbandingan proporsi data dalam bentuk lingkaran[span_51](start_span)[span_51](end_span)."
+                p: "AVERAGE(C2:D2) menghitung rata-rata dari 80 dan 90, yaitu 85."
             },
             {
                 kategori: "5. Penerapan Excel",
-                q: "Manfaat utama dari penerapan Microsoft Excel dalam bidang perkantoran dan bisnis adalah...",
-                o: ["A. Mengolah angka dan laporan keuangan secara cepat & akurat", "B. Membuat desain poster promosi produk cetak", "C. Merekam video presentasi perusahaan secara online", "D. Mengirimkan surat dinas massal ke luar negeri", "E. Mengamankan jaringan internet server kantor"],
+                q: "Pada tabel data barang, jika sel B2 berisi harga awal Rp100.000 dan sel C2 berisi diskon 10% (0,1), rumus pada sel D2 untuk menghitung harga akhir setelah diskon adalah...",
+                o: ["A. =B2-(B2*C2)", "B. =B2+(B2*C2)", "C. =B2*C2", "D. =SUM(B2:C2)", "E. =COUNTIF(B2;C2)"],
                 a: 0,
-                p: "Excel mempermudah pengolahan angka, tabel, dan laporan finansial bisnis secara otomatis[span_52](start_span)[span_52](end_span)."
+                p: "Harga awal (B2) dikurangi besar potongan diskon (B2*C2) menghasilkan harga akhir setelah diskon (Rp90.000)."
             }
         ];
 
