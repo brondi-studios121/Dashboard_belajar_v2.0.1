@@ -3,15 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis Matematika (Matriks) - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis Matematika (MM) - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Eksternal -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
-    <!-- Library MathJax untuk Render Visual Matriks & Rumus Matematika -->
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- Konfigurasi & Library MathJax (Render Rumus & Matriks) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
     <!-- Header Portal -->
@@ -37,20 +49,20 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: Matriks</h2>
-                <p class="setup-subtitle">Latihan soal terfokus pada 4 sub-bab utama: Kesamaan Dua Matriks, Transpos Matriks, Perkalian Skalar, dan Perkalian Antar-Matriks.</p>
+                <h2 class="setup-title">Simulasi Kuis: Matematika (Catatan MM)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda berdasarkan buku catatan: Matriks & Ordo, Operasi & Transpos Matriks, Determinan & Invers (SPLDV), serta Fungsi & Operasi Fungsi Aljabar.</p>
                 
                 <div class="input-soal-wrapper">
                     <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="10" min="1" max="50">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan pilihan jawaban diacak secara dinamis setiap kali kuis dimulai.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ Bagian 1: Kesamaan Dua Matriks (Soal 1–15)</div>
-                        <div>✓ Bagian 2: Transpos Matriks (Soal 16–25)</div>
-                        <div>✓ Bagian 3: Perkalian Skalar Matriks (Soal 26–35)</div>
-                        <div>✓ Bagian 4: Perkalian Antar-Matriks (Soal 36–50)</div>
+                        <div>✓ 1. Matriks, Ordo, Elemen, Transpos & Kesamaan Matriks</div>
+                        <div>✓ 2. Penjumlahan, Pengurangan, Skalar & Perkalian Matriks</div>
+                        <div>✓ 3. Determinan (2x2 & Sarrus 3x3), Invers & SPLDV</div>
+                        <div>✓ 4. Fungsi (Domain, Kodomain, Range) & Operasi Aljabar Fungsi</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -62,8 +74,8 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: Matematika (Matriks)</span>
-                    <span id="progressText">Soal 1 dari 10</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: Matematika (Catatan MM)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
@@ -85,7 +97,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Matriks.</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Matematika (MM).</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -116,365 +128,365 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA MATEMATIKA: MATRIKS (50 SOAL FORMAT LATEX / MATHJAX) -->
+    <!-- BANK DATA 50 SOAL MATEMATIKA (SESUAI CATATAN MM) -->
     <script>
         const bankSoal = [
-            // --- BAGIAN 1: KESAMAAN DUA MATRIKS (1 - 15) ---
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Jika \\(\\begin{bmatrix} 4 & -2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} a & -2 \\\\ b & 1 \\end{bmatrix}\\), tentukan nilai a dan b.", 
-                o: ["A. a = 4, b = 0", "B. a = 4, b = -2", "C. a = -2, b = 0", "D. a = 0, b = 4", "E. a = 1, b = 0"], 
-                a: 0, 
-                p: "Berdasarkan kesamaan posisi elemen matriks: elemen baris 1 kolom 1 memberikan a = 4, dan elemen baris 2 kolom 1 memberikan b = 0." 
+            // Bagian 1: Matriks, Ordo, Elemen, Transpos & Kesamaan Matriks (Soal 1 - 13)
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui matriks $A = \\begin{bmatrix} 0 & 1 & 0 \\\\ 4 & 2 & 3 \\\\ 1 & 5 & 0 \\end{bmatrix}$. Elemen pada baris ke-1 matriks $A$ adalah...",
+                o: ["A. $0,\\; 1,\\; 0$", "B. $4,\\; 2,\\; 3$", "C. $1,\\; 5,\\; 0$", "D. $0,\\; 4,\\; 1$", "E. $1,\\; 2,\\; 5$"],
+                a: 0,
+                p: "Baris ke-1 adalah susunan elemen horizontal paling atas, yaitu $0$, $1$, dan $0$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Diketahui \\(\\begin{bmatrix} x & 5 \\\\ -1 & y \\end{bmatrix} = \\begin{bmatrix} 3 & 5 \\\\ -1 & -7 \\end{bmatrix}\\). Tentukan nilai x + y.", 
-                o: ["A. -4", "B. -2", "C. 4", "D. 10", "E. -10"], 
-                a: 0, 
-                p: "Dari kesamaan matriks diperoleh x = 3 dan y = -7. Maka x + y = 3 + (-7) = -4." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui matriks $B = \\begin{bmatrix} 8 & 5 & 4 \\\\ 2 & -3 & 8 \\end{bmatrix}$. Elemen pada baris ke-2 matriks $B$ adalah...",
+                o: ["A. $2,\\; -3,\\; 8$", "B. $8,\\; 5,\\; 4$", "C. $8,\\; 2$", "D. $5,\\; -3$", "E. $4,\\; 8$"],
+                a: 0,
+                p: "Baris ke-2 pada matriks $B$ terdiri atas elemen $2$, $-3$, dan $8$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai x dari persamaan \\(\\begin{bmatrix} 2x - 4 \\\\ 6 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 6 \\end{bmatrix}\\).", 
-                o: ["A. 3", "B. 2", "C. 4", "D. 5", "E. 1"], 
-                a: 0, 
-                p: "Dari kesamaan baris pertama: 2x - 4 = 2 → 2x = 6 → x = 3." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Ordo dari matriks $A = \\begin{bmatrix} 0 & 1 & 0 \\\\ 4 & 2 & 3 \\\\ 1 & 5 & 0 \\end{bmatrix}$ dan matriks $B = \\begin{bmatrix} 8 & 5 & 4 \\\\ 2 & -3 & 8 \\end{bmatrix}$ berturut-turut adalah...",
+                o: ["A. $3 \\times 3$ dan $2 \\times 3$", "B. $2 \\times 3$ dan $3 \\times 3$", "C. $3 \\times 2$ dan $2 \\times 2$", "D. $3 \\times 3$ dan $3 \\times 2$", "E. $2 \\times 2$ dan $3 \\times 3$"],
+                a: 0,
+                p: "Ordo ditentukan oleh banyak baris $\\times$ banyak kolom: matriks $A$ memiliki $3$ baris dan $3$ kolom ($3 \\times 3$), sedangkan matriks $B$ memiliki $2$ baris dan $3$ kolom ($2 \\times 3$)."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai z jika \\(\\begin{bmatrix} z - 2 \\end{bmatrix} = \\begin{bmatrix} 3z \\end{bmatrix}\\).", 
-                o: ["A. -1", "B. 1", "C. -2", "D. 2", "E. 0"], 
-                a: 0, 
-                p: "z - 2 = 3z → -2 = 3z - z → 2z = -2 → z = -1." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Rumus penentuan ordo suatu matriks dengan $m$ baris dan $n$ kolom adalah...",
+                o: ["A. $\\text{Ordo} = \\text{baris} \\times \\text{kolom}$", "B. $\\text{Ordo} = \\text{kolom} - \\text{baris}$", "C. $\\text{Ordo} = \\text{baris} + \\text{kolom}$", "D. $\\text{Ordo} = \\text{kolom} : \\text{baris}$", "E. $\\text{Ordo} = \\text{baris}^2 + \\text{kolom}^2$"],
+                a: 0,
+                p: "Ordo matriks selalu ditulis sebagai hasil perkalian ukuran baris dikali kolom ($m \\times n$)."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Diketahui \\(\\begin{bmatrix} 6z \\\\ 8 \\end{bmatrix} = \\begin{bmatrix} 2y \\\\ 8 \\end{bmatrix}\\). Jika z = -1, tentukan nilai y.", 
-                o: ["A. -3", "B. 3", "C. -6", "D. 6", "E. -1"], 
-                a: 0, 
-                p: "6z = 2y → 6(-1) = 2y → -6 = 2y → y = -3." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Jika suatu matriks memiliki $7$ baris dan $5$ kolom, maka ordo matriks tersebut adalah...",
+                o: ["A. $7 \\times 5$", "B. $5 \\times 7$", "C. $12 \\times 12$", "D. $7 + 5$", "E. $35 \\times 1$"],
+                a: 0,
+                p: "Banyak baris adalah $7$ dan banyak kolom adalah $5$, sehingga ordonya $7 \\times 5$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Jika \\(\\begin{bmatrix} 2 & 8 & z-2 \\\\ 6z & -6 & 8 \\end{bmatrix} = \\begin{bmatrix} 2x-4 & 8 & 3z \\\\ 2y & -6 & 8 \\end{bmatrix}\\), tentukan nilai x, y, dan z.", 
-                o: ["A. x = 3, y = -3, z = -1", "B. x = 3, y = 3, z = 1", "C. x = 1, y = -1, z = -1", "D. x = 4, y = -2, z = 0", "E. x = 2, y = -3, z = -1"], 
-                a: 0, 
-                p: "1) z - 2 = 3z → 2z = -2 → z = -1. 2) 2x - 4 = 2 → 2x = 6 → x = 3. 3) 2y = 6z = 6(-1) = -6 → y = -3." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Notasi $a_{23}$ pada sebuah matriks menyatakan elemen yang terletak pada...",
+                o: ["A. Baris ke-2 dan kolom ke-3", "B. Baris ke-3 dan kolom ke-2", "C. Baris ke-2 dan kolom ke-2", "D. Baris ke-3 dan kolom ke-3", "E. Baris ke-1 dan kolom ke-5"],
+                a: 0,
+                p: "Indeks pertama menyatakan baris (ke-2) dan indeks kedua menyatakan kolom (ke-3)."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai a dan b dari \\(\\begin{bmatrix} a+b & 3 \\\\ 1 & a-b \\end{bmatrix} = \\begin{bmatrix} 7 & 3 \\\\ 1 & 3 \\end{bmatrix}\\).", 
-                o: ["A. a = 5, b = 2", "B. a = 4, b = 3", "C. a = 6, b = 1", "D. a = 5, b = 3", "E. a = 3, b = 2"], 
-                a: 0, 
-                p: "Sistem persamaan: a + b = 7 dan a - b = 3. Jumlahkan kedua persamaan: 2a = 10 → a = 5. Substitusi: 5 + b = 7 → b = 2." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui matriks $A = \\begin{bmatrix} 5 & 4 & 1 & 0 & 9 \\\\ 5 & 4 & 0 & 1 & 8 \\\\ 5 & 3 & 2 & 0 & 8 \\end{bmatrix}$. Nilai dari elemen $a_{23}$ adalah...",
+                o: ["A. $0$", "B. $2$", "C. $4$", "D. $1$", "E. $8$"],
+                a: 0,
+                p: "Pada baris ke-2 ($5,\\; 4,\\; 0,\\; 1,\\; 8$), elemen di kolom ke-3 adalah $0$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Diketahui \\(\\begin{bmatrix} 3x \\\\ 4y \\end{bmatrix} = \\begin{bmatrix} 12 \\\\ -16 \\end{bmatrix}\\). Tentukan nilai x · y.", 
-                o: ["A. -16", "B. 16", "C. -12", "D. 12", "E. -8"], 
-                a: 0, 
-                p: "3x = 12 → x = 4. 4y = -16 → y = -4. Nilai x · y = 4 · (-4) = -16." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Berdasarkan matriks $A$ pada baris ke-3 dengan elemen $5,\\; 3,\\; 2,\\; 0,\\; 8$, elemen pada kolom ke-2 adalah...",
+                o: ["A. $3$", "B. $5$", "C. $2$", "D. $0$", "E. $8$"],
+                a: 0,
+                p: "Elemen pada baris ke-3 kolom ke-2 ($a_{32}$) adalah $3$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai k jika \\(\\begin{bmatrix} 5 & 2k-1 \\end{bmatrix} = \\begin{bmatrix} 5 & 9 \\end{bmatrix}\\).", 
-                o: ["A. 5", "B. 4", "C. 6", "D. 3", "E. 2"], 
-                a: 0, 
-                p: "2k - 1 = 9 → 2k = 10 → k = 5." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Transpos matriks $A$ (ditulis $A^T$) diperoleh dengan cara...",
+                o: ["A. Mengubah baris menjadi kolom dan kolom menjadi baris secara berurutan", "B. Mengalikan setiap elemen matriks dengan angka nol secara keseluruhan", "C. Menjumlahkan seluruh elemen diagonal utama dengan diagonal samping", "D. Menukar tanda positif menjadi negatif pada semua elemen ganjil", "E. Menghapus baris pertama dan kolom terakhir dari matriks asal"],
+                a: 0,
+                p: "Transpos matriks ($A^T$) memindahkan elemen baris ke-$i$ menjadi kolom ke-$i$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Jika \\(\\begin{bmatrix} x+y & 2 \\\\ 4 & x-y \\end{bmatrix} = \\begin{bmatrix} 8 & 2 \\\\ 4 & 2 \\end{bmatrix}\\), tentukan nilai x.", 
-                o: ["A. 5", "B. 3", "C. 4", "D. 6", "E. 2"], 
-                a: 0, 
-                p: "x + y = 8 dan x - y = 2. Dijumlahkan: 2x = 10 → x = 5." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui matriks $P = \\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}$. Transpos matriks $P$ ($P^T$) adalah...",
+                o: ["A. $\\begin{bmatrix} 4 & 0 \\\\ -5 & -1 \\end{bmatrix}$", "B. $\\begin{bmatrix} -5 & 4 \\\\ -1 & 0 \\end{bmatrix}$", "C. $\\begin{bmatrix} -4 & 5 \\\\ 0 & 1 \\end{bmatrix}$", "D. $\\begin{bmatrix} 0 & -1 \\\\ 4 & -5 \\end{bmatrix}$", "E. $\\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}$"],
+                a: 0,
+                p: "Baris pertama $[4,\\; -5]$ menjadi kolom pertama, dan baris kedua $[0,\\; -1]$ menjadi kolom kedua sehingga $P^T = \\begin{bmatrix} 4 & 0 \\\\ -5 & -1 \\end{bmatrix}$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai p dari \\(\\begin{bmatrix} 3p-5 & 0 \\end{bmatrix} = \\begin{bmatrix} 10 & 0 \\end{bmatrix}\\).", 
-                o: ["A. 5", "B. 3", "C. 15", "D. -5", "E. 4"], 
-                a: 0, 
-                p: "3p - 5 = 10 → 3p = 15 → p = 5." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui matriks kolom $Q = \\begin{bmatrix} 2 \\\\ -3 \\\\ 0 \\end{bmatrix}$. Hasil transpos dari matriks $Q$ ($Q^T$) adalah...",
+                o: ["A. $\\begin{bmatrix} 2 & -3 & 0 \\end{bmatrix}$", "B. $\\begin{bmatrix} 0 & -3 & 2 \\end{bmatrix}$", "C. $\\begin{bmatrix} -2 & 3 & 0 \\end{bmatrix}$", "D. $\\begin{bmatrix} 2 \\\\ 3 \\\\ 0 \\end{bmatrix}$", "E. $\\begin{bmatrix} 2 & 3 & 0 \\end{bmatrix}$"],
+                a: 0,
+                p: "Matriks berordo $3 \\times 1$ jika ditransposkan menjadi matriks baris berordo $1 \\times 3$, yaitu $\\begin{bmatrix} 2 & -3 & 0 \\end{bmatrix}$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Diketahui \\(\\begin{bmatrix} 4 & 2a \\\\ 3b & -1 \\end{bmatrix} = \\begin{bmatrix} 4 & -8 \\\\ 15 & -1 \\end{bmatrix}\\). Tentukan nilai a + b.", 
-                o: ["A. 1", "B. -1", "C. 9", "D. -9", "E. 5"], 
-                a: 0, 
-                p: "2a = -8 → a = -4. 3b = 15 → b = 5. Nilai a + b = -4 + 5 = 1." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Dari kesamaan dua matriks $\\begin{bmatrix} 4 & -2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 4 & a \\\\ b & 1 \\end{bmatrix}$, nilai $a$ dan $b$ berturut-turut adalah...",
+                o: ["A. $a = -2$ dan $b = 0$", "B. $a = 0$ dan $b = -2$", "C. $a = 2$ dan $b = 0$", "D. $a = 4$ dan $b = 1$", "E. $a = -2$ dan $b = 1$"],
+                a: 0,
+                p: "Berdasarkan kesamaan elemen yang seletak: $a = -2$ dan $b = 0$."
             },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Jika \\(\\begin{bmatrix} x^2 & 9 \\end{bmatrix} = \\begin{bmatrix} 16 & 9 \\end{bmatrix}\\) dengan x > 0, tentukan nilai x.", 
-                o: ["A. 4", "B. -4", "C. 16", "D. 2", "E. 8"], 
-                a: 0, 
-                p: "x² = 16 → x = ±4. Karena disyaratkan x > 0, maka x = 4." 
-            },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Diketahui \\(\\begin{bmatrix} 2x+1 & -3 \\\\ 5 & y-4 \\end{bmatrix} = \\begin{bmatrix} 7 & -3 \\\\ 5 & 2 \\end{bmatrix}\\). Tentukan nilai x dan y.", 
-                o: ["A. x = 3, y = 6", "B. x = 3, y = 2", "C. x = 4, y = 6", "D. x = 2, y = 6", "E. x = 3, y = -2"], 
-                a: 0, 
-                p: "2x + 1 = 7 → 2x = 6 → x = 3. y - 4 = 2 → y = 6." 
-            },
-            { 
-                kategori: "Kesamaan Dua Matriks", 
-                q: "Tentukan nilai x - y jika \\(\\begin{bmatrix} 3x & 10 \\\\ -2 & 5y \\end{bmatrix} = \\begin{bmatrix} 9 & 10 \\\\ -2 & -20 \\end{bmatrix}\\).", 
-                o: ["A. 7", "B. -1", "C. 1", "D. -7", "E. 5"], 
-                a: 0, 
-                p: "3x = 9 → x = 3. 5y = -20 → y = -4. Maka x - y = 3 - (-4) = 7." 
+            {
+                kategori: "1. Matriks, Ordo & Elemen",
+                q: "Diketahui kesamaan matriks $\\begin{bmatrix} 2 & 8 & z-2 \\\\ 6z & -6 & 8 \\end{bmatrix} = \\begin{bmatrix} 2x-4 & 8 & 3z \\\\ 2y & -6 & 8 \\end{bmatrix}$. Nilai $x$ yang memenuhi persamaan tersebut adalah...",
+                o: ["A. $x = 3$", "B. $x = 2$", "C. $x = -3$", "D. $x = 6$", "E. $x = 1$"],
+                a: 0,
+                p: "Dari elemen baris 1 kolom 1: $2x - 4 = 2 \\Rightarrow 2x = 6 \\Rightarrow x = 3$."
             },
 
-            // --- BAGIAN 2: TRANSPOS MATRIKS (16 - 25) ---
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Tentukan transpos dari P = \\(\\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 4 & 0 \\\\ -5 & -1 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} -1 & 0 \\\\ -5 & 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -4 & 5 \\\\ 0 & 1 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 0 & -1 \\\\ 4 & -5 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Transpos matriks mengubah baris menjadi kolom. Baris 1 [4, -5] menjadi Kolom 1, Baris 2 [0, -1] menjadi Kolom 2." 
+            // Bagian 2: Operasi Penjumlahan, Pengurangan, Skalar & Perkalian Matriks (Soal 14 - 25)
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Syarat utama agar dua buah matriks dapat dijumlahkan atau dikurangkan adalah...",
+                o: ["A. Memiliki ordo yang sama (banyak baris dan kolom sama)", "B. Seluruh elemen matriks harus bernilai bilangan genap", "C. Salah satu matriks harus berupa matriks identitas satuan", "D. Banyak kolom matriks pertama sama dengan banyak baris matriks kedua", "E. Determinan kedua matriks harus bernilai sama dengan nol"],
+                a: 0,
+                p: "Penjumlahan dan pengurangan matriks hanya dapat dilakukan pada matriks yang berordo sama dengan mengoperasikan elemen yang seletak."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Tentukan transpos dari Q = \\(\\begin{bmatrix} 2 \\\\ -3 \\\\ 0 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 2 & -3 & 0 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 0 & -3 & 2 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -2 & 3 & 0 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 2 \\\\ -3 \\\\ 0 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 3 & -2 & 0 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Matriks kolom berordo 3x1 diubah menjadi matriks baris berordo 1x3: [[2, -3, 0]]." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Diketahui matriks $A = \\begin{bmatrix} 6 & 7 \\\\ 8 & 9 \\end{bmatrix}$ dan $B = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$. Hasil dari $A - B$ adalah...",
+                o: ["A. $\\begin{bmatrix} 5 & 5 \\\\ 5 & 5 \\end{bmatrix}$", "B. $\\begin{bmatrix} 7 & 9 \\\\ 11 & 13 \\end{bmatrix}$", "C. $\\begin{bmatrix} 5 & 9 \\\\ 5 & 13 \\end{bmatrix}$", "D. $\\begin{bmatrix} 6 & 5 \\\\ 5 & 5 \\end{bmatrix}$", "E. $\\begin{bmatrix} 7 & 5 \\\\ 11 & 5 \\end{bmatrix}$"],
+                a: 0,
+                p: "Kurangkan elemen seletak: $\\begin{bmatrix} 6-1 & 7-2 \\\\ 8-3 & 9-4 \\end{bmatrix} = \\begin{bmatrix} 5 & 5 \\\\ 5 & 5 \\end{bmatrix}$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Jika R = \\(\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}\\), tentukan Rᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 3 \\\\ 2 \\\\ 1 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -1 \\\\ -2 \\\\ -3 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 1 & 3 \\\\ 2 & 0 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Transpos dari matriks baris 1x3 adalah matriks kolom 3x1." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Berdasarkan matriks $A = \\begin{bmatrix} 6 & 7 \\\\ 8 & 9 \\end{bmatrix}$ dan $B = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, hasil dari $A + B$ adalah...",
+                o: ["A. $\\begin{bmatrix} 7 & 9 \\\\ 11 & 13 \\end{bmatrix}$", "B. $\\begin{bmatrix} 5 & 5 \\\\ 5 & 5 \\end{bmatrix}$", "C. $\\begin{bmatrix} 6 & 9 \\\\ 11 & 12 \\end{bmatrix}$", "D. $\\begin{bmatrix} 7 & 5 \\\\ 5 & 13 \\end{bmatrix}$", "E. $\\begin{bmatrix} 8 & 10 \\\\ 12 & 14 \\end{bmatrix}$"],
+                a: 0,
+                p: "Jumlahkan elemen seletak: $\\begin{bmatrix} 6+1 & 7+2 \\\\ 8+3 & 9+4 \\end{bmatrix} = \\begin{bmatrix} 7 & 9 \\\\ 11 & 13 \\end{bmatrix}$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Diketahui A = \\(\\begin{bmatrix} 5 & 6 & 7 \\\\ 1 & 2 & 3 \\end{bmatrix}\\). Tentukan Aᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} 5 & 1 \\\\ 6 & 2 \\\\ 7 & 3 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 5 & 6 \\\\ 1 & 2 \\\\ 7 & 3 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 1 & 5 \\\\ 2 & 6 \\\\ 3 & 7 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 7 & 3 \\\\ 6 & 2 \\\\ 5 & 1 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 5 & 6 & 7 \\\\ 1 & 2 & 3 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Matriks berordo 2x3 jika ditransposkan menjadi berordo 3x2 dengan mengubah baris menjadi kolom." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Diketahui matriks $P = \\begin{bmatrix} 1 & 4 & 8 \\\\ 5 & 7 & 6 \\\\ 3 & 2 & 9 \\end{bmatrix}$ dan $Q = \\begin{bmatrix} 9 & 2 & 5 \\\\ 3 & 6 & 8 \\\\ 7 & 4 & 1 \\end{bmatrix}$. Elemen baris ke-2 kolom ke-2 dari $P + Q$ adalah...",
+                o: ["A. $13$", "B. $14$", "C. $10$", "D. $12$", "E. $8$"],
+                a: 0,
+                p: "Pada baris ke-2 kolom ke-2: $7 + 6 = 13$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Tentukan (Pᵀ)ᵀ jika P = \\(\\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 4 & -5 \\\\ 0 & -1 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 4 & 0 \\\\ -5 & -1 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -4 & 5 \\\\ 0 & 1 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -1 & -5 \\\\ 0 & 4 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 0 & -1 \\\\ 4 & -5 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Berdasarkan sifat transpos matriks: transpos dari transpos suatu matriks adalah matriks itu sendiri, (Pᵀ)ᵀ = P." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Pada perkalian matriks dengan skalar, setiap elemen matriks dikalikan dengan bilangan skalar tersebut. Jika $3 \\times \\begin{bmatrix} 5 & 4 \\\\ 7 & -3 \\end{bmatrix}$, maka hasilnya adalah...",
+                o: ["A. $\\begin{bmatrix} 15 & 12 \\\\ 21 & -9 \\end{bmatrix}$", "B. $\\begin{bmatrix} 8 & 7 \\\\ 10 & 0 \\end{bmatrix}$", "C. $\\begin{bmatrix} 15 & 4 \\\\ 7 & -9 \\end{bmatrix}$", "D. $\\begin{bmatrix} 5 & 12 \\\\ 21 & -3 \\end{bmatrix}$", "E. $\\begin{bmatrix} -15 & -12 \\\\ -21 & 9 \\end{bmatrix}$"],
+                a: 0,
+                p: "Kalikan $3$ ke setiap elemen: $3(5)=15$, $3(4)=12$, $3(7)=21$, dan $3(-3)=-9$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Diketahui B = \\(\\begin{bmatrix} -2 & 0 \\\\ 3 & 1 \\\\ 4 & -5 \\end{bmatrix}\\). Tentukan Bᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} -2 & 3 & 4 \\\\ 0 & 1 & -5 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 0 & 1 & -5 \\\\ -2 & 3 & 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -2 & 0 & 3 \\\\ 1 & 4 & -5 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 4 & 3 & -2 \\\\ -5 & 1 & 0 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -2 & 0 \\\\ 3 & 1 \\\\ 4 & -5 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Baris-baris pada B menjadi kolom-kolom pada Bᵀ: baris 1 [-2, 0] → kolom 1, baris 2 [3, 1] → kolom 2, baris 3 [4, -5] → kolom 3." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Diketahui matriks $R = \\begin{bmatrix} 10 & -20 & 5 \\\\ 10 & 0 & -40 \\end{bmatrix}$. Nilai dari $\\frac{2}{5}R$ adalah...",
+                o: ["A. $\\begin{bmatrix} 4 & -8 & 2 \\\\ 4 & 0 & -16 \\end{bmatrix}$", "B. $\\begin{bmatrix} 20 & -40 & 10 \\\\ 20 & 0 & -80 \\end{bmatrix}$", "C. $\\begin{bmatrix} 5 & -10 & 2 \\\\ 5 & 0 & -20 \\end{bmatrix}$", "D. $\\begin{bmatrix} 4 & 8 & -2 \\\\ 4 & 0 & 16 \\end{bmatrix}$", "E. $\\begin{bmatrix} 2 & -4 & 1 \\\\ 2 & 0 & -8 \\end{bmatrix}$"],
+                a: 0,
+                p: "Kalikan setiap elemen dengan $\\frac{2}{5}$: $\\frac{20}{5}=4$, $\\frac{-40}{5}=-8$, $\\frac{10}{5}=2$, $\\frac{20}{5}=4$, $0$, dan $\\frac{-80}{5}=-16$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Jika K = \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\), tentukan Kᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} a & c \\\\ b & d \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} d & c \\\\ b & a \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} d & b \\\\ c & a \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -a & -c \\\\ -b & -d \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Mengubah elemen baris menjadi elemen kolom: baris 1 [a, b] jadi kolom 1, baris 2 [c, d] jadi kolom 2." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Syarat agar perkalian dua matriks $A_{m \\times n} \\times B_{p \\times q}$ dapat dilakukan adalah...",
+                o: ["A. Banyak kolom matriks $A$ sama dengan banyak baris matriks $B$ ($n = p$)", "B. Banyak baris matriks $A$ sama dengan banyak kolom matriks $B$ ($m = q$)", "C. Ordo kedua matriks harus sama persis ($m = p$ dan $n = q$)", "D. Jumlah seluruh elemen matriks $A$ sama dengan matriks $B$", "E. Kedua matriks harus merupakan matriks persegi berordo sama"],
+                a: 0,
+                p: "Perkalian $A_{m \\times n} \\times B_{p \\times q}$ terdefinisi jika $n = p$, dan hasilnya berordo $m \\times q$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Diketahui M = \\(\\begin{bmatrix} 3 & -1 \\\\ 2 & 4 \\end{bmatrix}\\). Tentukan matriks N jika N = Mᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} 3 & 2 \\\\ -1 & 4 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 3 & -1 \\\\ 2 & 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 4 & 2 \\\\ -1 & 3 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -3 & 1 \\\\ -2 & -4 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 2 & 4 \\\\ 3 & -1 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Transpos dari M mengubah baris 1 [3, -1] menjadi kolom 1 dan baris 2 [2, 4] menjadi kolom 2." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Jika matriks berordo $2 \\times 2$ dikalikan dengan matriks berordo $2 \\times 2$, maka matriks hasil perkaliannya berordo...",
+                o: ["A. $2 \\times 2$", "B. $4 \\times 4$", "C. $2 \\times 1$", "D. $1 \\times 2$", "E. $3 \\times 3$"],
+                a: 0,
+                p: "Ordo hasil dari $(2 \\times 2) \\times (2 \\times 2)$ adalah $2 \\times 2$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Tentukan nilai x jika \\(\\begin{bmatrix} 2x & 0 \\\\ 1 & 3 \\end{bmatrix}^T = \\begin{bmatrix} 8 & 1 \\\\ 0 & 3 \\end{bmatrix}\\).", 
-                o: ["A. 4", "B. 2", "C. 8", "D. 1", "E. 3"], 
-                a: 0, 
-                p: "Transpos ruas kiri = [[2x, 1], [0, 3]]. Berdasarkan kesamaan matriks: 2x = 8 → x = 4." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Hitunglah hasil perkalian matriks $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\end{bmatrix}$...",
+                o: ["A. $\\begin{bmatrix} 19 & 22 \\\\ 43 & 50 \\end{bmatrix}$", "B. $\\begin{bmatrix} 5 & 12 \\\\ 21 & 32 \\end{bmatrix}$", "C. $\\begin{bmatrix} 14 & 16 \\\\ 38 & 44 \\end{bmatrix}$", "D. $\\begin{bmatrix} 19 & 43 \\\\ 22 & 50 \\end{bmatrix}$", "E. $\\begin{bmatrix} 12 & 14 \\\\ 28 & 32 \\end{bmatrix}$"],
+                a: 0,
+                p: "Baris $\\times$ kolom: $(1\\cdot 5 + 2\\cdot 7) = 19$, $(1\\cdot 6 + 2\\cdot 8) = 22$, $(3\\cdot 5 + 4\\cdot 7) = 43$, dan $(3\\cdot 6 + 4\\cdot 8) = 50$."
             },
-            { 
-                kategori: "Transpos Matriks", 
-                q: "Diketahui A = \\(\\begin{bmatrix} 3 & x \\\\ 5 & 2 \\end{bmatrix}\\) dan B = \\(\\begin{bmatrix} 3 & 5 \\\\ -1 & 2 \\end{bmatrix}\\). Jika A = Bᵀ, tentukan nilai x.", 
-                o: ["A. -1", "B. 5", "C. 1", "D. -5", "E. 3"], 
-                a: 0, 
-                p: "Bᵀ = [[3, -1], [5, 2]]. Karena A = Bᵀ, maka x = -1." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Hitunglah hasil perkalian matriks $\\begin{bmatrix} 2 & -4 & 7 \\\\ 5 & 6 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 8 \\\\ -1 \\\\ 10 \\end{bmatrix}$...",
+                o: ["A. $\\begin{bmatrix} 90 \\\\ 64 \\end{bmatrix}$", "B. $\\begin{bmatrix} 16 \\\\ 40 \\end{bmatrix}$", "C. $\\begin{bmatrix} 82 \\\\ 76 \\end{bmatrix}$", "D. $\\begin{bmatrix} 90 & 64 \\end{bmatrix}$", "E. $\\begin{bmatrix} 64 \\\\ 90 \\end{bmatrix}$"],
+                a: 0,
+                p: "Baris 1: $2(8) + (-4)(-1) + 7(10) = 16 + 4 + 70 = 90$. Baris 2: $5(8) + 6(-1) + 3(10) = 40 - 6 + 30 = 64$."
             },
-
-            // --- BAGIAN 3: PERKALIAN SKALAR MATRIKS (26 - 35) ---
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Hitung 3 × \\(\\begin{bmatrix} 5 & 4 \\\\ 2 & -3 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 15 & 12 \\\\ 6 & -9 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 15 & 4 \\\\ 2 & -9 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 8 & 7 \\\\ 5 & 0 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 15 & 12 \\\\ 6 & 9 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 5 & 12 \\\\ 6 & -3 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan setiap elemen matriks dengan skalar 3: [3(5)=15, 3(4)=12], [3(2)=6, 3(-3)=-9]." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Jika $A$ berordo $2 \\times 3$ dan $B$ berordo $3 \\times 1$, maka ordo matriks hasil perkalian $A \\times B$ adalah...",
+                o: ["A. $2 \\times 1$", "B. $3 \\times 3$", "C. $2 \\times 3$", "D. $1 \\times 2$", "E. $3 \\times 1$"],
+                a: 0,
+                p: "Pada $(2 \\times 3) \\times (3 \\times 1)$, kolom $A$ sama dengan baris $B$ ($3 = 3$), sehingga ordo hasilnya $2 \\times 1$."
             },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Diketahui R = \\(\\begin{bmatrix} 10 & -20 & 5 \\\\ -10 & 0 & -40 \\end{bmatrix}\\). Tentukan \\(\\frac{2}{5}\\) R.", 
-                o: ["A. \\(\\begin{bmatrix} 4 & -8 & 2 \\\\ -4 & 0 & -16 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 4 & -8 & 5 \\\\ -4 & 0 & -40 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 2 & -4 & 1 \\\\ -2 & 0 & -8 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 10 & -20 & 2 \\\\ -10 & 0 & -16 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 5 & -10 & 2 \\\\ -5 & 0 & -20 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan tiap elemen dengan 2/5: [10(2/5)=4, -20(2/5)=-8, 5(2/5)=2], [-10(2/5)=-4, 0, -40(2/5)=-16]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Hitung -2 × \\(\\begin{bmatrix} -3 & 1 \\\\ 4 & -5 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 6 & -2 \\\\ -8 & 10 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 6 & 2 \\\\ 8 & 10 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -6 & -2 \\\\ -8 & -10 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 6 & -2 \\\\ 8 & -10 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 3 & -1 \\\\ -4 & 5 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan setiap elemen dengan -2: [-2(-3)=6, -2(1)=-2], [-2(4)=-8, -2(-5)=10]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Tentukan \\(\\frac{1}{3}\\) × \\(\\begin{bmatrix} 9 & -6 \\\\ 12 & 15 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 3 & -2 \\\\ 4 & 5 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 3 & 2 \\\\ 4 & 5 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 9 & -2 \\\\ 4 & 15 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 3 & -6 \\\\ 12 & 5 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 1 & -2 \\\\ 4 & 3 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Bagi seluruh elemen dengan 3: [9/3=3, -6/3=-2], [12/3=4, 15/3=5]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Jika A = \\(\\begin{bmatrix} 2 & -4 \\\\ 6 & 8 \\end{bmatrix}\\), tentukan \\(\\frac{1}{2}\\) A.", 
-                o: ["A. \\(\\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 2 & -2 \\\\ 3 & 8 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 4 & -8 \\\\ 12 & 16 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -1 & 2 \\\\ -3 & -4 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan setiap elemen dengan 1/2: [2/2=1, -4/2=-2], [6/2=3, 8/2=4]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Hitung 5 × \\(\\begin{bmatrix} 0 & -1 \\\\ 2 & 3 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 0 & -5 \\\\ 10 & 15 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 5 & -5 \\\\ 10 & 15 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 0 & -1 \\\\ 10 & 15 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 0 & -5 \\\\ 2 & 3 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 0 & 5 \\\\ -10 & -15 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan setiap elemen dengan 5: [5(0)=0, 5(-1)=-5], [5(2)=10, 5(3)=15]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Diketahui B = \\(\\begin{bmatrix} 15 & -30 \\\\ 45 & 60 \\end{bmatrix}\\). Tentukan \\(\\frac{1}{15}\\) B.", 
-                o: ["A. \\(\\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 15 & -2 \\\\ 3 & 60 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 1 & -30 \\\\ 45 & 4 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 0 & -2 \\\\ 3 & 4 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Bagi seluruh elemen dengan 15: [15/15=1, -30/15=-2], [45/15=3, 60/15=4]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Hitung -\\(\\frac{3}{4}\\) × \\(\\begin{bmatrix} 8 & -12 \\\\ -16 & 4 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} -6 & 9 \\\\ 12 & -3 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} -6 & -9 \\\\ 12 & 3 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 6 & -9 \\\\ -12 & 3 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -6 & 9 \\\\ -12 & 3 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 8 & -9 \\\\ 12 & 4 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan tiap elemen dengan -3/4: 8(-3/4)=-6, -12(-3/4)=9, -16(-3/4)=12, 4(-3/4)=-3." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Jika P = \\(\\begin{bmatrix} 2 & 4 \\\\ -6 & 0 \\end{bmatrix}\\), tentukan 2 Pᵀ.", 
-                o: ["A. \\(\\begin{bmatrix} 4 & -12 \\\\ 8 & 0 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 4 & 8 \\\\ -12 & 0 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 4 & 4 \\\\ -6 & 0 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 2 & -6 \\\\ 4 & 0 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -4 & 12 \\\\ -8 & 0 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Cari Pᵀ = [[2, -6], [4, 0]]. Lalu kalikan 2: [[2(2), 2(-6)], [2(4), 2(0)]] = [[4, -12], [8, 0]]." 
-            },
-            { 
-                kategori: "Perkalian Skalar Matriks", 
-                q: "Hitung 4 × \\(\\begin{bmatrix} 1 & -2 & 3 \\\\ 0 & 5 & -1 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 4 & -8 & 12 \\\\ 0 & 20 & -4 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 4 & -2 & 12 \\\\ 0 & 5 & -4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 4 & -8 & 3 \\\\ 0 & 20 & -1 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 1 & -8 & 12 \\\\ 0 & 20 & -4 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 4 & 8 & -12 \\\\ 0 & -20 & 4 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Kalikan seluruh elemen dengan 4: [4(1)=4, 4(-2)=-8, 4(3)=12], [4(0)=0, 4(5)=20, 4(-1)=-4]." 
+            {
+                kategori: "2. Operasi Matriks",
+                q: "Pada perkalian dua matriks $A \\times B$, sifat komutatif ($A \\times B = B \\times A$) secara umum...",
+                o: ["A. Tidak selalu berlaku", "B. Selalu berlaku untuk semua matriks", "C. Hanya berlaku jika elemennya nol semua", "D. Menghasilkan nilai determinan negatif", "E. Menghapus ordo pada matriks hasil"],
+                a: 0,
+                p: "Perkalian matriks bersifat asosiatif dan distributif, tetapi tidak bersifat komutatif ($AB \\neq BA$ secara umum)."
             },
 
-            // --- BAGIAN 4: PERKALIAN ANTA-MATRIKS (36 - 50) ---
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 19 & 22 \\\\ 43 & 50 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 5 & 12 \\\\ 21 & 32 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 19 & 50 \\\\ 22 & 43 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 20 & 22 \\\\ 40 & 50 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 15 & 18 \\\\ 35 & 40 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 1(5)+2(7) = 19. B1K2: 1(6)+2(8) = 22. B2K1: 3(5)+4(7) = 43. B2K2: 3(6)+4(8) = 50." 
+            // Bagian 3: Determinan, Invers & Penyelesaian SPLDV (Soal 26 - 38)
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Rumus determinan matriks berordo $2 \\times 2$, $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, adalah...",
+                o: ["A. $\\det(A) = ad - bc$", "B. $\\det(A) = ab - cd$", "C. $\\det(A) = ad + bc$", "D. $\\det(A) = ac - bd$", "E. $\\det(A) = a + b + c + d$"],
+                a: 0,
+                p: "Determinan matriks $2 \\times 2$ adalah hasil kali diagonal utama ($ad$) dikurangi hasil kali diagonal sekunder ($bc$)."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 2 & -4 & 7 \\\\ 5 & 6 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 8 \\\\ -1 \\\\ 10 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 90 \\\\ 64 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 64 \\\\ 90 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 70 \\\\ 50 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 90 \\\\ 54 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 80 \\\\ 64 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Elemen 1: 2(8) + (-4)(-1) + 7(10) = 16 + 4 + 70 = 90. Elemen 2: 5(8) + 6(-1) + 3(10) = 40 - 6 + 30 = 64." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Diketahui matriks $P = \\begin{bmatrix} 5 & -2 \\\\ -9 & 3 \\end{bmatrix}$. Nilai determinan matriks $P$ adalah...",
+                o: ["A. $-3$", "B. $33$", "C. $3$", "D. $-33$", "E. $15$"],
+                a: 0,
+                p: "$\\det(P) = (5)(3) - (-2)(-9) = 15 - 18 = -3$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Tentukan hasil dari \\(\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 4 & 0 \\\\ 1 & 2 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 9 & 2 \\\\ 3 & 6 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 8 & 0 \\\\ 0 & 6 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 9 & 0 \\\\ 3 & 6 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 8 & 2 \\\\ 3 & 6 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 9 & 2 \\\\ 0 & 6 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 2(4)+1(1)=9. B1K2: 2(0)+1(2)=2. B2K1: 0(4)+3(1)=3. B2K2: 0(0)+3(2)=6." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Aturan yang umum digunakan untuk menghitung determinan matriks persegi berordo $3 \\times 3$ adalah...",
+                o: ["A. Aturan Sarrus (atau ekspansi baris/kolom)", "B. Teorema Pythagoras segitiga siku-siku", "C. Rumus kuadratik persamaan lingkaran", "D. Aturan deret geometri tak hingga", "E. Rumus luas permukaan tabung"],
+                a: 0,
+                p: "Determinan matriks $3 \\times 3$ dapat dicari menggunakan aturan Sarrus atau ekspansi baris/kolom."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 3 & -1 \\end{bmatrix} \\times \\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 1 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 11 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 6 & -5 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 1 & 0 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -1 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Perkalian matriks (1x2) × (2x1) menghasilkan matriks 1x1: 3(2) + (-1)(5) = 6 - 5 = 1." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Dalam aturan Sarrus untuk determinan matriks $3 \\times 3$, hasil kali diagonal yang mengarah ke kanan bawah bertanda...",
+                o: ["A. Positif ($+$)", "B. Negatif ($-$)", "C. Selalu nol ($0$)", "D. Pangkat dua ($^2$)", "E. Akar kuadrat"],
+                a: 0,
+                p: "Diagonal ke arah kanan bawah bertanda positif ($+$), sedangkan diagonal ke arah kiri bawah bertanda negatif ($-$)."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\times \\begin{bmatrix} 7 & -3 \\\\ 2 & 5 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 7 & -3 \\\\ 2 & 5 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 7 & 0 \\\\ 0 & 5 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -7 & 3 \\\\ -2 & -5 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 14 & -6 \\\\ 4 & 10 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Matriks [[1, 0], [0, 1]] adalah matriks identitas I. Berlaku sifat I × A = A." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Diketahui matriks $A = \\begin{bmatrix} -3 & 1 & 2 \\\\ 0 & 2 & -4 \\\\ 4 & -2 & 0 \\end{bmatrix}$. Nilai determinan matriks $A$ adalah...",
+                o: ["A. $-8$", "B. $8$", "C. $-24$", "D. $24$", "E. $0$"],
+                a: 0,
+                p: "Dengan aturan Sarrus: $(-3\\cdot 2\\cdot 0 + 1(-4)4 + 2\\cdot 0(-2)) - (4\\cdot 2\\cdot 2 + (-2)(-4)(-3) + 0\\cdot 0\\cdot 1) = (0 - 16 + 0) - (16 - 24 + 0) = -16 - (-8) = -8$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Tentukan hasil dari \\(\\begin{bmatrix} -1 & 2 \\\\ 4 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 0 & 1 \\\\ -2 & 5 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} -4 & 9 \\\\ -6 & 19 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 0 & 2 \\\\ -8 & 15 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -4 & 9 \\\\ 6 & 19 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 4 & -9 \\\\ 6 & -19 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -4 & 1 \\\\ -6 & 12 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: -1(0)+2(-2) = -4. B1K2: -1(1)+2(5) = 9. B2K1: 4(0)+3(-2) = -6. B2K2: 4(1)+3(5) = 19." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Adjoin dari matriks berordo $2 \\times 2$, $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, adalah...",
+                o: ["A. $\\text{adj}(A) = \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$", "B. $\\text{adj}(A) = \\begin{bmatrix} a & c \\\\ b & d \\end{bmatrix}$", "C. $\\text{adj}(A) = \\begin{bmatrix} -a & b \\\\ c & -d \\end{bmatrix}$", "D. $\\text{adj}(A) = \\begin{bmatrix} d & b \\\\ c & a \\end{bmatrix}$", "E. $\\text{adj}(A) = \\begin{bmatrix} -d & b \\\\ c & -a \\end{bmatrix}$"],
+                a: 0,
+                p: "Untuk matriks $2 \\times 2$, tukar posisi diagonal utama ($a$ dan $d$) serta beri tanda negatif pada elemen diagonal lainnya ($b$ dan $c$)."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 2 & 3 \\\\ 1 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 8 \\\\ 9 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 5 \\\\ 6 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 8 \\\\ 8 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 2 & 6 \\\\ 1 & 8 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 9 \\\\ 8 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Baris 1: 2(1) + 3(2) = 2 + 6 = 8. Baris 2: 1(1) + 4(2) = 1 + 8 = 9." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Rumus invers matriks berordo $2 \\times 2$, $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ (dengan $\\det(A) \\neq 0$), adalah...",
+                o: ["A. $A^{-1} = \\frac{1}{ad - bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$", "B. $A^{-1} = \\frac{1}{ad + bc} \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$", "C. $A^{-1} = (ad - bc) \\begin{bmatrix} d & b \\\\ c & a \\end{bmatrix}$", "D. $A^{-1} = \\frac{1}{ab - cd} \\begin{bmatrix} d & -c \\\\ -b & a \\end{bmatrix}$", "E. $A^{-1} = \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$"],
+                a: 0,
+                p: "Invers matriks $2 \\times 2$ adalah $\\frac{1}{\\det(A)} \\times \\text{adj}(A) = \\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 5 & 1 & 2 \\\\ 3 & 0 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 2 \\\\ 1 \\\\ 3 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 17 \\\\ 18 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 15 \\\\ 18 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 17 \\\\ 12 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 10 \\\\ 12 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 18 \\\\ 17 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Baris 1: 5(2) + 1(1) + 2(3) = 10 + 1 + 6 = 17. Baris 2: 3(2) + 0(1) + 4(3) = 6 + 0 + 12 = 18." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Suatu matriks dikatakan tidak memiliki invers (matriks singular) apabila...",
+                o: ["A. Nilai determinannya sama dengan nol ($\\det = 0$)", "B. Nilai determinannya merupakan bilangan bulat positif", "C. Elemen-elemennya terdiri dari bilangan pecahan", "D. Banyak baris sama dengan banyak kolom", "E. Matriks tersebut memiliki transpos"],
+                a: 0,
+                p: "Jika $\\det(A) = 0$, penyebut $\\frac{1}{\\det(A)}$ tidak terdefinisi sehingga matriks tidak mempunyai invers."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Tentukan hasil dari \\(\\begin{bmatrix} 0 & -2 \\\\ 3 & 1 \\end{bmatrix} \\times \\begin{bmatrix} 4 & 5 \\\\ -1 & 0 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 2 & 0 \\\\ 11 & 15 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 0 & 0 \\\\ -3 & 0 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 2 & 10 \\\\ 11 & 15 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 2 & 0 \\\\ 12 & 15 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} -2 & 0 \\\\ -11 & -15 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 0(4)+(-2)(-1)=2. B1K2: 0(5)+(-2)(0)=0. B2K1: 3(4)+1(-1)=11. B2K2: 3(5)+1(0)=15." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Diketahui matriks $B = \\begin{bmatrix} 5 & 10 \\\\ 2 & 4 \\end{bmatrix}$. Determinan matriks $B$ adalah...",
+                o: ["A. $0$", "B. $40$", "C. $20$", "D. $-20$", "E. $10$"],
+                a: 0,
+                p: "$\\det(B) = (5)(4) - (10)(2) = 20 - 20 = 0$, sehingga matriks $B$ tidak memiliki invers."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 3 & 2 \\\\ 1 & 0 \\end{bmatrix} \\times \\begin{bmatrix} 3 & 2 \\\\ 1 & 0 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 11 & 6 \\\\ 3 & 2 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 9 & 4 \\\\ 1 & 0 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 11 & 6 \\\\ 1 & 2 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 9 & 6 \\\\ 3 & 2 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 11 & 4 \\\\ 3 & 0 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 3(3)+2(1)=11. B1K2: 3(2)+2(0)=6. B2K1: 1(3)+0(1)=3. B2K2: 1(2)+0(0)=2." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Diketahui matriks $P = \\begin{bmatrix} 4 & -7 \\\\ 3 & -5 \\end{bmatrix}$. Nilai determinan matriks $P$ adalah...",
+                o: ["A. $1$", "B. $-41$", "C. $41$", "D. $-1$", "E. $20$"],
+                a: 0,
+                p: "$\\det(P) = (4)(-5) - (-7)(3) = -20 - (-21) = -20 + 21 = 1$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Tentukan elemen baris pertama kolom pertama dari \\(\\begin{bmatrix} 6 & -1 \\\\ 2 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 2 & 4 \\\\ 5 & 0 \\end{bmatrix}\\).", 
-                o: ["A. 7", "B. 24", "C. -1", "D. 19", "E. 12"], 
-                a: 0, 
-                p: "Elemen baris 1 kolom 1 diperoleh dari perkalian Baris 1 × Kolom 1 = 6(2) + (-1)(5) = 12 - 5 = 7." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Dalam menyelesaikan Sistem Persamaan Linear Dua Variabel (SPLDV) berbentuk $AX = B$ menggunakan invers matriks, rumus mencari matriks variabel $X = \\begin{bmatrix} x \\\\ y \\end{bmatrix}$ adalah...",
+                o: ["A. $X = A^{-1}B$", "B. $X = A + B$", "C. $X = A - B$", "D. $X = B A^{-1}$", "E. $X = \\det(A) \\cdot B$"],
+                a: 0,
+                p: "Karena $AX = B$, kalikan kedua ruas di sebelah kiri dengan $A^{-1}$ sehingga diperoleh $X = A^{-1}B$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 1 & -1 & 0 \\\\ 2 & 1 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 3 \\\\ -2 \\\\ 1 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} 5 \\\\ 7 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 5 \\\\ 4 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 1 \\\\ 7 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 3 \\\\ 8 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 5 \\\\ 5 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Baris 1: 1(3) + (-1)(-2) + 0(1) = 3 + 2 + 0 = 5. Baris 2: 2(3) + 1(-2) + 3(1) = 6 - 2 + 3 = 7." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Berdasarkan contoh SPLDV pada catatan: $5x + 3y = 4$ dan $3x + 2y = 3$ (dengan $\\det(A) = 10 - 9 = 1$), penyelesaian nilai $x$ dan $y$ adalah...",
+                o: ["A. $x = -1$ dan $y = 3$", "B. $x = 1$ dan $y = -3$", "C. $x = 3$ dan $y = -1$", "D. $x = -3$ dan $y = 1$", "E. $x = 2$ dan $y = 1$"],
+                a: 0,
+                p: "Dari perhitungan $X = A^{-1}B = \\frac{1}{1}\\begin{bmatrix} 2 & -3 \\\\ -3 & 5 \\end{bmatrix}\\begin{bmatrix} 4 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 8 - 9 \\\\ -12 + 15 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix}$, diperoleh $x = -1$ dan $y = 3$."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Diketahui A = \\(\\begin{bmatrix} 2 & 0 \\\\ 1 & 3 \\end{bmatrix}\\) dan B = \\(\\begin{bmatrix} 1 & 5 \\\\ 0 & 2 \\end{bmatrix}\\). Tentukan A × B.", 
-                o: ["A. \\(\\begin{bmatrix} 2 & 10 \\\\ 1 & 11 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 6 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 2 & 10 \\\\ 1 & 6 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 3 & 5 \\\\ 1 & 5 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 2 & 5 \\\\ 1 & 11 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 2(1)+0(0)=2. B1K2: 2(5)+0(2)=10. B2K1: 1(1)+3(0)=1. B2K2: 1(5)+3(2)=11." 
+            {
+                kategori: "3. Determinan, Invers & SPLDV",
+                q: "Selain menyelesaikan SPLDV, determinan dan invers matriks juga berguna dalam matematika untuk...",
+                o: ["A. Menyelesaikan sistem persamaan linear dan transformasi geometri (seperti luas bangun datar)", "B. Menghitung jumlah kata dalam sebuah paragraf bahasa Indonesia", "C. Menentukan urutan abjad dalam daftar pustaka buku", "D. Mengukur suhu udara menggunakan termometer ruangan", "E. Mengatur tata letak slide pada presentasi"],
+                a: 0,
+                p: "Seperti tertulis pada catatan, determinan dan invers matriks dipakai untuk sistem persamaan linear dan transformasi geometri/luas bangun datar."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Hitung \\(\\begin{bmatrix} 4 & 1 \\end{bmatrix} \\times \\begin{bmatrix} -2 & 3 \\\\ 1 & 5 \\end{bmatrix}\\).", 
-                o: ["A. \\(\\begin{bmatrix} -7 & 17 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} -8 & 5 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} -7 & 15 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} -9 & 17 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 7 & -17 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "Elemen 1: 4(-2) + 1(1) = -8 + 1 = -7. Elemen 2: 4(3) + 1(5) = 12 + 5 = 17." 
+
+            // Bagian 4: Fungsi, Domain/Kodomain/Range & Operasi Fungsi Aljabar (Soal 39 - 50)
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Dalam pemetaan fungsi dari himpunan $A$ ke himpunan $B$, himpunan daerah asal yang ada pada bagian $A$ disebut...",
+                o: ["A. Domain", "B. Range", "C. Invers", "D. Determinan", "E. Transpos"],
+                a: 0,
+                p: "Domain adalah himpunan daerah asal (pada diagram panah di catatan, daerah asal berada di bagian kiri/himpunan $A$)."
             },
-            { 
-                kategori: "Perkalian Antar-Matriks", 
-                q: "Diketahui A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\). Hitung A² (yaitu A × A).", 
-                o: ["A. \\(\\begin{bmatrix} 7 & 10 \\\\ 15 & 22 \\end{bmatrix}\\)", "B. \\(\\begin{bmatrix} 1 & 4 \\\\ 9 & 16 \\end{bmatrix}\\)", "C. \\(\\begin{bmatrix} 7 & 10 \\\\ 12 & 22 \\end{bmatrix}\\)", "D. \\(\\begin{bmatrix} 7 & 8 \\\\ 15 & 20 \\end{bmatrix}\\)", "E. \\(\\begin{bmatrix} 8 & 10 \\\\ 15 & 22 \\end{bmatrix}\\)"], 
-                a: 0, 
-                p: "B1K1: 1(1)+2(3)=7. B1K2: 1(2)+2(4)=10. B2K1: 3(1)+4(3)=15. B2K2: 3(2)+4(4)=22." 
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Himpunan daerah hasil (nilai $y$ atau $f(x)$ yang diperoleh dari pasangan anggotanya) disebut...",
+                o: ["A. Range", "B. Domain", "C. Kodomain", "D. Ordo", "E. Skalar"],
+                a: 0,
+                p: "Range adalah himpunan hasil/bayangan yang diperoleh dari pemetaan anggota domain."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Diketahui fungsi $f(x) = 3x + 1$. Nilai dari $f(3)$ adalah...",
+                o: ["A. $10$", "B. $13$", "C. $16$", "D. $9$", "E. $4$"],
+                a: 0,
+                p: "Substitusikan $x = 3$: $f(3) = 3(3) + 1 = 9 + 1 = 10$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Diketahui fungsi $f(x) = 3x + 1$. Nilai dari $f(4)$ dan $f(5)$ berturut-turut adalah...",
+                o: ["A. $13$ dan $16$", "B. $10$ dan $13$", "C. $12$ dan $15$", "D. $16$ dan $19$", "E. $11$ dan $14$"],
+                a: 0,
+                p: "$f(4) = 3(4) + 1 = 13$, dan $f(5) = 3(5) + 1 = 16$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Jika fungsi $f(x) = 3x + 1$ diterapkan pada domain $\\{3, 4, 5\\}$, maka himpunan range-nya adalah...",
+                o: ["A. $\\{10, 13, 16\\}$", "B. $\\{3, 4, 5\\}$", "C. $\\{9, 12, 15\\}$", "D. $\\{11, 14, 17\\}$", "E. $\\{1, 4, 7\\}$"],
+                a: 0,
+                p: "Hasil pemetaan untuk $x = 3, 4, 5$ berturut-turut adalah $10$, $13$, dan $16$, sehingga range $= \\{10, 13, 16\\}$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Diketahui fungsi $f(x) = x^2 - 4x + 2$ dan $g(x) = x - 2$. Bentuk dari $(f + g)(x) = f(x) + g(x)$ adalah...",
+                o: ["A. $x^2 - 3x$", "B. $x^2 - 5x + 4$", "C. $x^2 - 4x + 4$", "D. $x^2 + 3x$", "E. $x^2 - 3x + 4$"],
+                a: 0,
+                p: "$(f + g)(x) = (x^2 - 4x + 2) + (x - 2) = x^2 + (-4x + x) + (2 - 2) = x^2 - 3x$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Diketahui $f(x) = x^2 - 4x + 2$ dan $g(x) = x - 2$. Bentuk dari $(f - g)(x) = f(x) - g(x)$ adalah...",
+                o: ["A. $x^2 - 5x + 4$", "B. $x^2 - 3x$", "C. $x^2 - 5x$", "D. $x^2 - 3x + 4$", "E. $x^2 + 5x - 4$"],
+                a: 0,
+                p: "$(f - g)(x) = (x^2 - 4x + 2) - (x - 2) = x^2 - 4x + 2 - x + 2 = x^2 - 5x + 4$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Diketahui $f(x) = x^2 - 4x + 2$ dan $g(x) = x - 2$. Bentuk perkalian fungsi $(f \\cdot g)(x) = f(x) \\cdot g(x)$ adalah...",
+                o: ["A. $x^3 - 6x^2 + 10x - 4$", "B. $x^3 - 4x^2 + 2x - 4$", "C. $x^2 - 5x + 4$", "D. $x^3 + 6x^2 - 10x + 4$", "E. $x^2 - 3x$"],
+                a: 0,
+                p: "Kalikan $(x^2 - 4x + 2)(x - 2) = x^3 - 2x^2 - 4x^2 + 8x + 2x - 4 = x^3 - 6x^2 + 10x - 4$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Pada pembagian fungsi $\\left(\\frac{f}{g}\\right)(x) = \\frac{f(x)}{g(x)}$ dengan $f(x) = x^2 - 4x + 2$ dan $g(x) = x - 2$, hasil baginya pada catatan adalah...",
+                o: ["A. Tidak habis dibagi (bersisa $-2$, hasil bagi $x - 2$)", "B. Selalu sama dengan $1$ untuk semua $x$", "C. $x^2 - 4x + 2$ tanpa sisa", "D. $x + 2$ habis dibagi", "E. $0$ untuk semua nilai $x$"],
+                a: 0,
+                p: "Pembagian bersusun $(x^2 - 4x + 2) : (x - 2)$ menghasilkan hasil bagi $(x - 2)$ dan sisa $-2$ (tidak habis dibagi)."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Dalam operasi perpangkatan bilangan berpangkat $x^m \\cdot x^n$ yang digunakan pada perkalian fungsi aljabar, aturan pangkat yang benar adalah...",
+                o: ["A. $x^{m + n}$", "B. $x^{m - n}$", "C. $x^{m \\cdot n}$", "D. $x^{m : n}$", "E. $(x^m)^n$"],
+                a: 0,
+                p: "Perkalian dua bentuk pangkat dengan basis sama menjumlahkan pangkatnya: $x^m \\cdot x^n = x^{m+n}$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Jika suatu fungsi dinyatakan dalam pasangan terurut $\\{(3, 10), (4, 13), (5, 16)\\}$, maka daerah asal (domain) fungsi tersebut adalah...",
+                o: ["A. $\\{3, 4, 5\\}$", "B. $\\{10, 13, 16\\}$", "C. $\\{3, 10, 4, 13\\}$", "D. $\\{13, 16\\}$", "E. $\\{10, 16\\}$"],
+                a: 0,
+                p: "Komponen pertama pada setiap pasangan terurut $(x, f(x))$ merupakan anggota domain, yaitu $\\{3, 4, 5\\}$."
+            },
+            {
+                kategori: "4. Fungsi & Operasi Fungsi",
+                q: "Berdasarkan pasangan terurut $\\{(3, 10), (4, 13), (5, 16)\\}$, nilai fungsi saat $x = 4$ adalah...",
+                o: ["A. $13$", "B. $10$", "C. $16$", "D. $4$", "E. $3$"],
+                a: 0,
+                p: "Pasangan untuk $x = 4$ adalah $(4, 13)$, sehingga $f(4) = 13$."
             }
         ];
 
@@ -514,7 +526,7 @@
             }
         }
 
-        // ENGINE PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -539,17 +551,22 @@
             };
         }
 
+        // FUNGSI HELPER RENDER MATHJAX DINAMIS
+        function typesetMath() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch((err) => console.log('MathJax error:', err));
+            }
+        }
+
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
-            // 1. Acak urutan soal
             const shuffledSoal = shuffleArray([...bankSoal]);
             const selectedSoal = shuffledSoal.slice(0, maxCount);
             
-            // 2. Acak urutan opsi A-E untuk tiap soal
             quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
             
             currentIdx = 0;
@@ -569,7 +586,7 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Matriks";
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Matematika (Catatan MM)";
             document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
@@ -643,10 +660,8 @@
 
             document.getElementById('backBtn').disabled = (currentIdx === 0);
 
-            // PEMICU MATHJAX UNTUK MERENDER ULANG RUMUS/MATRIKS PADA DOM
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                MathJax.typesetPromise();
-            }
+            // Render ulang rumus matematika menggunakan MathJax
+            typesetMath();
         }
 
         function handleTempSelection(optIdx) {
