@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis PVS & KKPL 3 - EDUPINTAR</title>
-    <!-- Hubungkan Google Fonts -->
+    <title>Kuis PVS (HTML, PHP & Database) - EDUPINTAR</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Hubungkan berkas CSS Modular Eksternal -->
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,24 +35,20 @@
             
             <!-- SECTION 1: SETUP KELOLA SOAL -->
             <div id="setup-section">
-                <h2 class="setup-title">Simulasi Kuis: PVS & KKPL 3</h2>
-                <p class="setup-subtitle">Atur jumlah soal tryout berdasarkan kisi-kisi: XAMPP, Projek PHP, Variabel, Database, Koneksi, Kode Secret, Form, hingga Perbedaan Array/Assoc & Select pada Tabel.</p>
+                <h2 class="setup-title">Simulasi Kuis: PVS (Catatan Web & Database)</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai catatan PVS: Tag Form & Atributnya, POST/GET/FILES/REQUEST, Input Gambar, Tabel, Tag Img, Variabel & Pengertian PHP, Perulangan, CRUD, Koneksi, Field & Database.</p>
                 
                 <div class="input-soal-wrapper">
-                    <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 40)</label>
+                    <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
                     <div class="input-soal-flex">
-                        <input type="number" id="questionCountInput" class="input-soal-field" value="10" min="1" max="40">
-                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan pilihan jawaban diacak secara dinamis setiap kali kuis dimulai.</p>
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
                     </div>
                     <div class="info-materi-list">
-                        <div>✓ 1. Pengoperasian XAMPP & Server Lokal</div>
-                        <div>✓ 2. Menjalankan Projek PHP di Browser</div>
-                        <div>✓ 3. Variabel & Sintaks Dasar PHP</div>
-                        <div>✓ 4. Database MySQL & SQL Dasar</div>
-                        <div>✓ 5. Koneksi Database (mysqli)</div>
-                        <div>✓ 6. Kode Secret, Sesi & Keamanan</div>
-                        <div>✓ 7. Form HTML & Pengolahan Data</div>
-                        <div>✓ 8. Perbedaan Assoc, Array & Select pada Tabel</div>
+                        <div>✓ 1. Tag Form & Atribut, Input Gambar, Tabel & Tag Img</div>
+                        <div>✓ 2. Perbedaan POST & GET, $_FILES dan $_REQUEST</div>
+                        <div>✓ 3. Pengertian PHP, Variabel PHP & Perulangan</div>
+                        <div>✓ 4. CRUD, Koneksi Database, Field & Konsep Database</div>
                     </div>
                 </div>
                 <div class="button-group" style="border:none; padding-top:0;">
@@ -64,8 +60,8 @@
             <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
             <div id="quiz-section" style="display: none;">
                 <div class="progress-container">
-                    <span id="currentSubjectTag">Mata Pelajaran: PVS & KKPL 3</span>
-                    <span id="progressText">Soal 1 dari 10</span>
+                    <span id="currentSubjectTag">Mata Pelajaran: PVS (Catatan)</span>
+                    <span id="progressText">Soal 1 dari 50</span>
                 </div>
                 <div class="progress-bar-outer">
                     <div class="progress-bar-inner" id="progressBar"></div>
@@ -87,7 +83,7 @@
             <div id="result-section" class="result-container" style="display: none;">
                 <div class="trophy-icon">🏆</div>
                 <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
-                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi PVS & KKPL 3.</p>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi PVS.</p>
                 <div class="score-num" id="scoreValue">0</div>
                 <div class="stats-grid">
                     <div class="stat-box">
@@ -118,348 +114,360 @@
         <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- BANK DATA PVS & KKPL 3 -->
+    <!-- BANK DATA 50 SOAL PVS (SESUAI CATATAN) -->
     <script>
         const bankSoal = [
-            // --- KISI-KISI 1: PENGOPERASIAN XAMPP ---
+            // Bagian 1: Tag Form & Atributnya + Tag Form Elemen (Soal 1 - 10)
             {
-                kategori: "Pengoperasian XAMPP",
-                q: "Modul utama pada XAMPP Control Panel yang wajib diaktifkan (Start) untuk menjalankan skrip bahasa PHP adalah...",
-                o: [
-                    "A. Apache",
-                    "B. MySQL",
-                    "C. FileZilla",
-                    "D. Mercury",
-                    "E. Tomcat"
-                ],
+                kategori: "1. Tag Form & Atributnya",
+                q: "Fungsi utama dari tag <code>&lt;form&gt;</code> pada dokumen HTML adalah untuk...",
+                o: ["A. Membuat wadah formulir interaktif untuk menerima dan mengirimkan input pengguna", "B. Menghubungkan basis data MySQL secara langsung ke dalam peramban web", "C. Menjalankan perulangan logika pemrograman di sisi server database", "D. Mengatur ukuran resolusi layar monitor pada perangkat komputer", "E. Menyimpan file gambar berformat PNG ke dalam folder sistem"],
                 a: 0,
-                p: "Modul Apache bertindak sebagai web server lokal yang memproses berkas berekstensi .php."
+                p: "Tag &lt;form&gt; membungkus berbagai elemen input (seperti text, password, radio, checkbox, submit) agar data bisa dikirim dan diproses."
             },
             {
-                kategori: "Pengoperasian XAMPP",
-                q: "Modul pada XAMPP Control Panel yang berfungsi sebagai sistem manajemen database relasional (DBMS) adalah...",
-                o: [
-                    "A. MySQL",
-                    "B. Apache",
-                    "C. FileZilla",
-                    "D. Mercury",
-                    "E. NetMail"
-                ],
+                kategori: "1. Tag Form & Atributnya",
+                q: "Atribut pada tag <code>&lt;form&gt;</code> yang berfungsi menentukan alamat URL atau file tujuan pemrosesan data formulir adalah...",
+                o: ["A. <code>action</code>", "B. <code>method</code>", "C. <code>enctype</code>", "D. <code>placeholder</code>", "E. <code>readonly</code>"],
                 a: 0,
-                p: "Modul MySQL digunakan untuk mengelola basis data aplikasi web."
+                p: "Atribut action menentukan ke mana data form dikirim saat disubmit (misalnya action=\"proses.php\")."
             },
             {
-                kategori: "Pengoperasian XAMPP",
-                q: "Direktori folder utama di dalam instalasi XAMPP tempat kita harus menyimpan folder proyek web PHP agar terbaca oleh server adalah...",
-                o: [
-                    "A. htdocs",
-                    "B. www",
-                    "C. public_html",
-                    "D. php_data",
-                    "E. web_root"
-                ],
+                kategori: "1. Tag Form & Atributnya",
+                q: "Atribut pada tag <code>&lt;form&gt;</code> yang menentukan metode pengiriman data HTTP (seperti GET atau POST) adalah...",
+                o: ["A. <code>method</code>", "B. <code>action</code>", "C. <code>target</code>", "D. <code>maxlength</code>", "E. <code>required</code>"],
                 a: 0,
-                p: "Folder 'htdocs' adalah direktori root utama tempat Apache membaca dokumen web lokal."
-            },
-
-            // --- KISI-KISI 2: MENJALANKAN PROJEK PHP ---
-            {
-                kategori: "Menjalankan Projek PHP",
-                q: "URL pengetikan di browser yang benar untuk mengakses folder proyek bernama 'latihan_php' di dalam localhost adalah...",
-                o: [
-                    "A. http://localhost/latihan_php/",
-                    "B. file:///C:/xampp/htdocs/latihan_php/index.php",
-                    "C. php://localhost/latihan_php",
-                    "D. http://127.0.0.1:htdocs/latihan_php",
-                    "E. server/latihan_php"
-                ],
-                a: 0,
-                p: "Proyek PHP harus dijalankan melalui server lokal dengan awalan 'http://localhost/' atau 'http://127.0.0.1/'."
+                p: "Atribut method menentukan cara data dikirimkan, yaitu GET atau POST."
             },
             {
-                kategori: "Menjalankan Projek PHP",
-                q: "Mengapa berkas PHP tidak boleh dijalankan langsung secara mentah menggunakan protokol 'file:///' di browser tanpa menyalakan Apache?",
-                o: [
-                    "A. Karena kode PHP memerlukan pengolahan parser dari web server (Apache), jika tidak kode akan tampil mentah atau kosong",
-                    "B. Karena browser tidak mendukung ekstensi huruf .php",
-                    "C. Karena ukuran file PHP terlalu besar untuk dibuka langsung",
-                    "D. Karena direktori Windows mengunci file PHP",
-                    "E. Karena koneksi internet terputus"
-                ],
+                kategori: "1. Tag Form & Atributnya",
+                q: "Saat form digunakan untuk mengunggah file atau gambar ke server, atribut <code>enctype</code> yang wajib ditambahkan pada tag <code>&lt;form&gt;</code> adalah...",
+                o: ["A. <code>enctype=\"multipart/form-data\"</code>", "B. <code>enctype=\"text/plain\"</code>", "C. <code>enctype=\"application/json\"</code>", "D. <code>enctype=\"image/jpeg\"</code>", "E. <code>enctype=\"no-cache\"</code>"],
                 a: 0,
-                p: "PHP adalah server-side language, sehingga butuh web server seperti Apache untuk menerjemahkannya menjadi HTML sebelum dikirim ke browser."
-            },
-
-            // --- KISI-KISI 3: VARIABEL PHP ---
-            {
-                kategori: "Variabel PHP",
-                q: "Simbol khusus yang wajib diletakkan di depan nama variabel pada bahasa pemrograman PHP adalah...",
-                o: [
-                    "A. Tanda Dollar ($)",
-                    "B. Tanda At (@)",
-                    "C. Tanda Pound (#)",
-                    "D. Tanda Persen (%)",
-                    "E. Tanda Ampersand (&)"
-                ],
-                a: 0,
-                p: "Setiap penamaan variabel di PHP diawali dengan tanda dollar ($), contohnya: `$nama`."
+                p: "Pengunggahan file/gambar memerlukan enctype=\"multipart/form-data\" agar data biner file dapat dikirim dengan benar."
             },
             {
-                kategori: "Variabel PHP",
-                q: "Perintah PHP yang digunakan untuk menampilkan nilai dari sebuah variabel ke layar browser adalah...",
-                o: [
-                    "A. echo",
-                    "B. print_r",
-                    "C. var_dump",
-                    "D. Semua jawaban benar",
-                    "E. console.log"
-                ],
-                a: 3,
-                p: "Perintah echo, print_r, maupun var_dump dapat digunakan untuk menampilkan isi variabel di PHP sesuai kebutuhan debugging atau cetak teks."
+                kategori: "1. Tag Form & Atributnya",
+                q: "Atribut <code>name</code> pada elemen input di dalam form sangat penting di PHP karena berfungsi sebagai...",
+                o: ["A. Kunci (key) nama variabel untuk mengambil nilai input di skrip PHP", "B. Warna latar belakang kotak input saat diklik pengguna", "C. Kecepatan koneksi internet saat mengirim data ke server", "D. Nama tabel utama di dalam basis data secara otomatis", "E. Jumlah baris maksimal pada tabel HTML"],
+                a: 0,
+                p: "Nilai atribut name (misalnya name=\"username\") menjadi kunci saat diakses di PHP seperti $_POST['username'] atau $_GET['username']."
             },
             {
-                kategori: "Variabel PHP",
-                q: "Manakah aturan penamaan variabel di bawah ini yang BENAR di dalam PHP?",
-                o: [
-                    "A. \$nama_siswa = 'Budi';",
-                    "B. \$123siswa = 'Budi';",
-                    "C. \$nama-siswa = 'Budi';",
-                    "D. \$nama siswa = 'Budi';",
-                    "E. \var nama = 'Budi';"
-                ],
+                kategori: "1. Tag Form & Atributnya",
+                q: "Atribut <code>required</code> pada elemen input HTML berfungsi untuk...",
+                o: ["A. Mewajibkan pengguna mengisi kolom tersebut sebelum form dapat dikirim", "B. Menyembunyikan teks yang diketikkan menjadi tanda bintang", "C. Mengunci nilai input agar tidak dapat diubah sama sekali", "D. Menghapus seluruh isi form ketika tombol reset ditekan", "E. Mengubah tipe input menjadi tombol kirim otomatis"],
                 a: 0,
-                p: "Nama variabel PHP diawali huruf/underscore setelah tanda $, tidak boleh diawali angka, dan tidak boleh mengandung spasi atau tanda hubung minus."
+                p: "Atribut required memberikan validasi dasar di peramban agar field tidak dibiarkan kosong saat submit."
+            },
+            {
+                kategori: "1. Tag Form & Atributnya",
+                q: "Elemen HTML yang digunakan di dalam <code>&lt;form&gt;</code> untuk membuat kotak teks isian panjang (lebih dari satu baris) adalah...",
+                o: ["A. <code>&lt;textarea&gt;</code>", "B. <code>&lt;select&gt;</code>", "C. <code>&lt;table&gt;</code>", "D. <code>&lt;img&gt;</code>", "E. <code>&lt;br&gt;</code>"],
+                a: 0,
+                p: "Tag &lt;textarea&gt; digunakan untuk input teks multi-baris, seperti alamat lengkap atau deskripsi."
+            },
+            {
+                kategori: "1. Tag Form & Atributnya",
+                q: "Elemen HTML yang digunakan di dalam <code>&lt;form&gt;</code> untuk membuat menu pilihan turun-bawah (dropdown) adalah...",
+                o: ["A. <code>&lt;select&gt;</code> dan <code>&lt;option&gt;</code>", "B. <code>&lt;tr&gt;</code> dan <code>&lt;td&gt;</code>", "C. <code>&lt;ul&gt;</code> dan <code>&lt;li&gt;</code>", "D. <code>&lt;head&gt;</code> dan <code>&lt;body&gt;</code>", "E. <code>&lt;div&gt;</code> dan <code>&lt;span&gt;</code>"],
+                a: 0,
+                p: "Kombinasi &lt;select&gt; dan &lt;option&gt; membentuk daftar pilihan dropdown pada formulir."
+            },
+            {
+                kategori: "1. Tag Form & Atributnya",
+                q: "Atribut <code>placeholder</code> pada elemen <code>&lt;input type=\"text\"&gt;</code> berfungsi untuk...",
+                o: ["A. Menampilkan teks petunjuk/contoh samar di dalam kotak sebelum diketik", "B. Mengirimkan data secara rahasia tanpa melalui protokol HTTP", "C. Menentukan ukuran lebar file gambar yang diunggah", "D. Membuat koneksi baru ke server basis data MySQL", "E. Mengulang perintah perulangan di dalam kode PHP"],
+                a: 0,
+                p: "Placeholder menampilkan petunjuk singkat di dalam input yang akan hilang ketika pengguna mulai mengetik."
+            },
+            {
+                kategori: "1. Tag Form & Atributnya",
+                q: "Perbedaan antara <code>&lt;input type=\"radio\"&gt;</code> dan <code>&lt;input type=\"checkbox\"&gt;</code> pada form adalah...",
+                o: ["A. Radio untuk memilih satu opsi dalam satu kelompok, sedangkan checkbox bisa memilih lebih dari satu", "B. Radio hanya untuk angka, sedangkan checkbox hanya untuk mengunggah file gambar", "C. Radio mengirim data lewat GET, sedangkan checkbox selalu lewat POST", "D. Radio membuat tabel, sedangkan checkbox membuat tombol kirim form", "E. Keduanya memiliki fungsi dan perilaku pilihan yang identik"],
+                a: 0,
+                p: "Radio button (dengan name yang sama) membatasi satu pilihan saja, sedangkan checkbox memungkinkan banyak pilihan."
             },
 
-            // --- KISI-KISI 4: DATABASE ---
+            // Bagian 2: Perbedaan POST dan GET + $_FILES dan $_REQUEST (Soal 11 - 18)
             {
-                kategori: "Database",
-                q: "Perintah bahasa SQL yang digunakan untuk mengambil atau menampilkan data dari sebuah tabel database adalah...",
-                o: [
-                    "A. SELECT",
-                    "B. INSERT",
-                    "C. UPDATE",
-                    "D. DELETE",
-                    "E. DROP"
-                ],
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Perbedaan utama antara metode pengiriman data <code>GET</code> dan <code>POST</code> pada form adalah...",
+                o: ["A. GET mengirim data lewat query string URL, sedangkan POST mengirim data di body request HTTP", "B. GET hanya untuk mengunggah gambar, sedangkan POST hanya untuk membaca teks", "C. GET selalu terenkripsi sandi, sedangkan POST menampilkan sandi di bilah judul", "D. GET tidak bisa dibaca PHP, sedangkan POST tidak bisa menerima input form", "E. GET menghapus basis data, sedangkan POST membuat tabel baru otomatis"],
                 a: 0,
-                p: "Perintah `SELECT` digunakan untuk query pengambilan data dari tabel database."
+                p: "Metode GET menempelkan parameter ke URL (?nama=nilai), sedangkan POST mengirimkannya melalui badan permintaan HTTP sehingga tidak tampil langsung di URL."
             },
             {
-                kategori: "Database",
-                q: "Aplikasi berbasis web bawaan XAMPP yang digunakan untuk mengelola database MySQL secara visual melalui browser dinamakan...",
-                o: [
-                    "A. phpMyAdmin",
-                    "B. MySQL Manager",
-                    "C. SQL Server Studio",
-                    "D. DB Browser",
-                    "E. AdminSQL"
-                ],
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Mengapa metode <code>POST</code> lebih disarankan untuk mengirim data sensitif (seperti kata sandi) atau data berukuran besar?",
+                o: ["A. Karena data tidak tampil langsung di alamat URL dan tidak memiliki batas panjang query URL yang ketat", "B. Karena POST secara otomatis mengenkripsi seluruh basis data di server", "C. Karena POST membuat halaman web tidak memerlukan server sama sekali", "D. Karena POST hanya menyimpan data sementara di memori peramban", "E. Karena GET selalu gagal saat form memiliki lebih dari dua input"],
                 a: 0,
-                p: "phpMyAdmin adalah antarmuka berbasis web populer untuk administrasi MySQL/MariaDB."
+                p: "POST tidak menampilkan nilai input di URL sehingga lebih rapi dan aman dari paparan langsung di address bar/riwayat URL."
             },
             {
-                kategori: "Database",
-                q: "Perintah SQL yang digunakan untuk menyisipkan atau memasukkan data baru ke dalam tabel database adalah...",
-                o: [
-                    "A. INSERT INTO",
-                    "B. ADD DATA",
-                    "C. UPDATE TABLE",
-                    "D. CREATE RECORD",
-                    "E. PUT INTO"
-                ],
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Kapan metode <code>GET</code> paling sesuai digunakan dalam aplikasi web?",
+                o: ["A. Saat melakukan pencarian, filter halaman, atau navigasi tautan yang aman di-bookmark/dibagikan", "B. Saat mengunggah file gambar besar ke direktori penyimpanan server", "C. Saat mengubah atau menghapus data sensitif di dalam basis data", "D. Saat mengirim kredensial login rahasia pengguna", "E. Saat memproses pembayaran transaksi keuangan"],
                 a: 0,
-                p: "Format baku penambahan data di SQL adalah `INSERT INTO nama_tabel (...) VALUES (...)`."
-            },
-
-            // --- KISI-KISI 5: KONEKSI ---
-            {
-                kategori: "Koneksi",
-                q: "Fungsi bawaan PHP yang paling direkomendasikan untuk membuka sambungan koneksi ke database MySQL adalah...",
-                o: [
-                    "A. mysqli_connect()",
-                    "B. mysql_open()",
-                    "C. connect_db()",
-                    "D. db_connect()",
-                    "E. open_sql()"
-                ],
-                a: 0,
-                p: "Fungsi `mysqli_connect('host', 'user', 'pass', 'db')` digunakan untuk menghubungkan skrip PHP dengan database MySQL."
+                p: "GET cocok untuk permintaan baca/pencarian/filter karena parameter di URL mudah dibagikan atau dimuat ulang."
             },
             {
-                kategori: "Koneksi",
-                q: "Parameter apa saja yang umumnya wajib disertakan secara berurutan di dalam fungsi `mysqli_connect()`?",
-                o: [
-                    "A. Hostname, Username, Password, Nama Database",
-                    "B. Nama Database, Hostname, Password",
-                    "C. Username, Password, Port",
-                    "D. IP Server, Table Name, Key",
-                    "E. URL Website, Admin Email"
-                ],
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Variabel superglobal pada PHP yang digunakan untuk menampung data file yang diunggah melalui form adalah...",
+                o: ["A. <code>$_FILES</code>", "B. <code>$_GET</code>", "C. <code>$_POST</code>", "D. <code>$_COOKIE</code>", "E. <code>$_ENV</code>"],
                 a: 0,
-                p: "Urutan parameter standar mysqli_connect adalah: server/host, username database, password, dan nama database tujuan."
+                p: "Data file upload diakses melalui array superglobal $_FILES, seperti $_FILES['foto']['name'] dan $_FILES['foto']['tmp_name']."
             },
             {
-                kategori: "Koneksi",
-                q: "Fungsi PHP untuk mendeteksi apakah terjadi kegagalan saat menghubungkan PHP ke database MySQL adalah...",
-                o: [
-                    "A. mysqli_connect_error()",
-                    "B. mysqli_error()",
-                    "C. check_error()",
-                    "D. db_failed()",
-                    "E. sql_error_log()"
-                ],
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Pada array <code>$_FILES['gambar']</code> di PHP, indeks <code>['tmp_name']</code> merujuk pada...",
+                o: ["A. Lokasi sementara file yang diunggah di server sebelum dipindahkan dengan move_uploaded_file()", "B. Ukuran tinggi gambar dalam satuan piksel layar monitor", "C. Nama tabel tempat menyimpan teks di dalam database", "D. Jenis metode pengiriman form yang dipakai pengguna", "E. Kode warna latar belakang halaman HTML"],
                 a: 0,
-                p: "`mysqli_connect_error()` mengembalikan pesan deskripsi kesalahan jika koneksi database gagal."
+                p: "$_FILES['gambar']['tmp_name'] berisi path file sementara di server yang nantinya dipindahkan ke folder tujuan menggunakan move_uploaded_file()."
+            },
+            {
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Variabel superglobal PHP yang secara bawaan menampung gabungan data dari <code>$_GET</code>, <code>$_POST</code>, dan <code>$_COOKIE</code> adalah...",
+                o: ["A. <code>$_REQUEST</code>", "B. <code>$_FILES</code>", "C. <code>$_SERVER</code>", "D. <code>$_SESSION</code>", "E. <code>$GLOBALS</code>"],
+                a: 0,
+                p: "$_REQUEST dapat membaca data yang dikirim melalui GET, POST, maupun cookie."
+            },
+            {
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Fungsi PHP standar yang digunakan untuk memindahkan file hasil unggahan dari lokasi sementara (<code>tmp_name</code>) ke folder tujuan di server adalah...",
+                o: ["A. <code>move_uploaded_file()</code>", "B. <code>mysqli_connect()</code>", "C. <code>str_replace()</code>", "D. <code>header()</code>", "E. <code>count()</code>"],
+                a: 0,
+                p: "move_uploaded_file($tmpName, $tujuan) memindahkan file yang tervalidasi sebagai file unggahan ke folder yang ditentukan."
+            },
+            {
+                kategori: "2. POST, GET, $_FILES & $_REQUEST",
+                q: "Jika sebuah form memakai <code>method=\"post\"</code> dengan input <code>&lt;input type=\"text\" name=\"kota\"&gt;</code>, cara mengambil nilainya di PHP adalah...",
+                o: ["A. <code>$_POST['kota']</code>", "B. <code>$_FILES['kota']</code>", "C. <code>$kota_post</code>", "D. <code>&lt;kota&gt;</code>", "E. <code>mysqli_query('kota')</code>"],
+                a: 0,
+                p: "Karena form dikirim menggunakan method=\"post\", nilainya diakses melalui $_POST['kota'] (atau $_REQUEST['kota'])."
             },
 
-            // --- KISI-KISI 6: KODE SECRET ---
+            // Bagian 3: Input Gambar, Tabel HTML & Tag Img (Soal 19 - 27)
             {
-                kategori: "Kode Secret",
-                q: "Fungsi PHP yang wajib dipanggil di baris paling atas halaman web sebelum kita dapat menggunakan dan membaca data sesi (`$_SESSION`) adalah...",
-                o: [
-                    "A. session_start()",
-                    "B. init_session()",
-                    "C. start_cookie()",
-                    "D. session_begin()",
-                    "E. auth_open()"
-                ],
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Cara membuat elemen input khusus untuk memilih dan mengunggah file gambar pada form HTML adalah...",
+                o: ["A. <code>&lt;input type=\"file\" name=\"foto\" accept=\"image/*\"&gt;</code>", "B. <code>&lt;img type=\"file\" name=\"foto\"&gt;</code>", "C. <code>&lt;input type=\"image-upload\" src=\"foto\"&gt;</code>", "D. <code>&lt;table type=\"file\" name=\"foto\"&gt;</code>", "E. <code>&lt;form type=\"file\" name=\"foto\"&gt;</code>"],
                 a: 0,
-                p: "`session_start()` harus dipanggil sebelum ada output HTML apa pun untuk menginisialisasi atau melanjutkan sesi pengguna."
+                p: "Input file menggunakan tag &lt;input type=\"file\"&gt;, dan atribut accept=\"image/*\" membantu membatasi pilihan dialog file ke format gambar."
             },
             {
-                kategori: "Kode Secret",
-                q: "Di dalam pengembangan aplikasi web, variabel superglobal apa yang lazim digunakan untuk menyimpan informasi rahasia atau status login (kode secret/autentikasi pengguna)?",
-                o: [
-                    "A. $_SESSION",
-                    "B. $_GET",
-                    "C. $_POST",
-                    "D. $_COOKIE_SECURE",
-                    "E. $_GLOBALS_SECRET"
-                ],
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Agar fitur input gambar pada form HTML dapat terkirim dengan benar ke skrip PHP, dua hal yang harus diperhatikan pada form adalah...",
+                o: ["A. Menggunakan method=\"post\" dan atribut enctype=\"multipart/form-data\"", "B. Menggunakan method=\"get\" dan menghapus atribut name pada input", "C. Mengubah ekstensi file HTML menjadi file gambar JPG", "D. Menghapus tombol submit dari dalam tag form", "E. Menulis kode SQL INSERT di dalam tag meta"],
                 a: 0,
-                p: "`$_SESSION` aman disimpan di sisi server sehingga ideal untuk menjaga hak akses halaman rahasia/admin."
+                p: "Unggah berkas memerlukan method=\"post\" dan enctype=\"multipart/form-data\", serta atribut name pada &lt;input type=\"file\"&gt;."
             },
             {
-                kategori: "Kode Secret",
-                q: "Fungsi keamanan bawaan PHP yang disarankan untuk mengenkripsi (hashing) password pengguna sebelum disimpan ke database adalah...",
-                o: [
-                    "A. password_hash()",
-                    "B. md5_encrypt()",
-                    "C. sha1_secure()",
-                    "D. crypt_pass()",
-                    "E. secret_code()"
-                ],
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Tag HTML yang digunakan untuk memulai dan mengakhiri pembuatan struktur tabel adalah...",
+                o: ["A. <code>&lt;table&gt;...&lt;/table&gt;</code>", "B. <code>&lt;form&gt;...&lt;/form&gt;</code>", "C. <code>&lt;loop&gt;...&lt;/loop&gt;</code>", "D. <code>&lt;db&gt;...&lt;/db&gt;</code>", "E. <code>&lt;script&gt;...&lt;/script&gt;</code>"],
                 a: 0,
-                p: "`password_hash()` menghasilkan string hash yang kuat dan aman untuk penyimpanan kata sandi."
-            },
-
-            // --- KISI-KISI 7: FORM ---
-            {
-                kategori: "Form",
-                q: "Atribut pada tag `<form>` yang berfungsi untuk menentukan metode pengiriman data (seperti GET atau POST) dinamakan...",
-                o: [
-                    "A. method",
-                    "B. action",
-                    "C. target",
-                    "D. enctype",
-                    "E. type"
-                ],
-                a: 0,
-                p: "Atribut `method` menentukan mekanisme pengiriman data form (GET atau POST)."
+                p: "Tag &lt;table&gt; membungkus baris (&lt;tr&gt;) serta sel header (&lt;th&gt;) dan sel data (&lt;td&gt;)."
             },
             {
-                kategori: "Form",
-                q: "Atribut pada elemen `<input>` form HTML yang menjadi kunci/indeks utama agar nilainya dapat dibaca di dalam array `$_POST['...']` PHP adalah...",
-                o: [
-                    "A. name",
-                    "B. id",
-                    "C. class",
-                    "D. placeholder",
-                    "E. value"
-                ],
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Dalam tabel HTML, tag <code>&lt;tr&gt;</code> berfungsi untuk membuat...",
+                o: ["A. Satu baris tabel (table row)", "B. Satu kolom vertikal penuh di seluruh halaman", "C. Garis batas luar berwarna tebal pada tabel", "D. Judul halaman pada tab peramban web", "E. Koneksi ke basis data relasional"],
                 a: 0,
-                p: "Atribut `name` sangat krusial karena nama inilah yang menjadi key di dalam variabel superglobal $_POST atau$_GET."
+                p: "TR (Table Row) mendefinisikan satu baris mendatar pada tabel HTML."
             },
             {
-                kategori: "Form",
-                q: "Apa perbedaan mendasar antara method `GET` dan `POST` pada pengiriman data form?",
-                o: [
-                    "A. GET menampilkan data di URL address bar, sedangkan POST menyembunyikannya di dalam body HTTP request",
-                    "B. GET lebih aman untuk password, POST untuk pencarian",
-                    "C. GET hanya bisa untuk angka, POST untuk teks",
-                    "D. Tidak ada bedanya sama sekali",
-                    "E. POST dijalankan di client-side, GET di server-side"
-                ],
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Perbedaan antara tag <code>&lt;th&gt;</code> dan <code>&lt;td&gt;</code> pada tabel HTML adalah...",
+                o: ["A. &lt;th&gt; untuk sel kepala/judul kolom (biasanya tebal dan rata tengah), sedangkan &lt;td&gt; untuk sel isi data", "B. &lt;th&gt; untuk membuat baris kosong, sedangkan &lt;td&gt; untuk membuat tombol kirim", "C. &lt;th&gt; hanya dipakai di PHP, sedangkan &lt;td&gt; hanya dipakai di CSS", "D. &lt;th&gt; untuk menyisipkan gambar, sedangkan &lt;td&gt; untuk membuat daftar", "E. Tidak ada perbedaan antara &lt;th&gt; dan &lt;td&gt;"],
                 a: 0,
-                p: "Metode GET menempelkan data di query string URL, sementara POST mengirimkan data secara tersembunyi."
+                p: "TH (Table Header) menandai header/judul kolom atau baris, sedangkan TD (Table Data) berisi nilai data pada sel."
+            },
+            {
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Tag HTML yang digunakan untuk menampilkan gambar pada halaman web adalah...",
+                o: ["A. <code>&lt;img&gt;</code>", "B. <code>&lt;image&gt;</code>", "C. <code>&lt;pic&gt;</code>", "D. <code>&lt;photo&gt;</code>", "E. <code>&lt;media&gt;</code>"],
+                a: 0,
+                p: "Tag untuk menampilkan gambar di HTML adalah &lt;img&gt;."
+            },
+            {
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Atribut wajib pada tag <code>&lt;img&gt;</code> yang menentukan alamat atau lokasi sumber file gambar adalah...",
+                o: ["A. <code>src</code>", "B. <code>href</code>", "C. <code>action</code>", "D. <code>method</code>", "E. <code>type</code>"],
+                a: 0,
+                p: "Atribut src (source) berisi path atau URL file gambar, misalnya &lt;img src=\"uploads/foto.jpg\" alt=\"Foto\"&gt;."
+            },
+            {
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Fungsi atribut <code>alt</code> pada tag <code>&lt;img&gt;</code> adalah...",
+                o: ["A. Menyediakan teks alternatif jika gambar gagal dimuat dan membantu aksesibilitas", "B. Mengatur kecepatan perputaran video di latar belakang", "C. Menghapus file gambar dari folder penyimpanan server", "D. Menjalankan perintah perulangan pada skrip PHP", "E. Membuat kolom baru di dalam basis data"],
+                a: 0,
+                p: "Atribut alt (alternative text) tampil ketika gambar tidak dapat dimuat serta membantu pembaca layar (screen reader)."
+            },
+            {
+                kategori: "3. Input Gambar, Tabel & Tag Img",
+                q: "Untuk menampilkan daftar data dari hasil query PHP ke dalam bentuk baris-baris tabel HTML, pendekatan yang tepat adalah...",
+                o: ["A. Melakukan perulangan (seperti while atau foreach) untuk mencetak tag &lt;tr&gt; dan &lt;td&gt; tiap baris data", "B. Menulis satu tag &lt;td&gt; statis tanpa menghubungkannya ke data hasil query", "C. Menyimpan seluruh data ke dalam tag &lt;title&gt; halaman HTML", "D. Menghapus seluruh elemen HTML dan hanya menampilkan teks polos", "E. Mengganti tag &lt;table&gt; dengan tag &lt;input type=\"password\"&gt;"],
+                a: 0,
+                p: "Data dari hasil pembacaan baris record biasanya diiterasi menggunakan perulangan untuk menghasilkan baris &lt;tr&gt; dan sel &lt;td&gt; secara dinamis."
             },
 
-            // --- KISI-KISI 8: PERBEDAAN ASSOC DENGAN ARRAY DAN SELECT KETIKA MENGGUNAKAN TABLE ---
+            // Bagian 4: Pengertian PHP, Variabel PHP & Perulangan (Soal 28 - 38)
             {
-                kategori: "Assoc, Array & Select Tabel",
-                q: "Apakah perbedaan utama antara `mysqli_fetch_array()` dan `mysqli_fetch_assoc()` ketika mengambil hasil query database?",
-                o: [
-                    "A. fetch_assoc() hanya mengembalikan array asosiatif (indeks nama kolom), sedangkan fetch_array() dapat mengembalikan indeks asosiatif sekaligus indeks angka (numeric)",
-                    "B. fetch_assoc() khusus untuk insert, fetch_array untuk select",
-                    "C. fetch_assoc() lebih lambat dibanding fetch_array()",
-                    "D. fetch_assoc() hanya untuk tabel bersarang",
-                    "E. Tidak ada perbedaan fungsi"
-                ],
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Pengertian PHP yang paling tepat dalam pengembangan aplikasi web adalah...",
+                o: ["A. Bahasa pemrograman sisi server (server-side scripting) yang banyak dipakai untuk web dinamis", "B. Bahasa markah murni untuk menyusun struktur paragraf tanpa logika server", "C. Perangkat keras jaringan untuk menghubungkan kabel LAN antar-komputer", "D. Sistem operasi utama untuk menjalankan aplikasi perkantoran desktop", "E. Format kompresi arsip file gambar beresolusi tinggi"],
                 a: 0,
-                p: "`mysqli_fetch_assoc()` menghasilkan array dengan kunci nama kolom database saja, sementara `mysqli_fetch_array()` menyediakan keduanya (nama kolom dan indeks angka)."
+                p: "PHP (Hypertext Preprocessor) dieksekusi di sisi server untuk menghasilkan konten web dinamis, mengolah form, dan berinteraksi dengan database."
             },
             {
-                kategori: "Assoc, Array & Select Tabel",
-                q: "Ketika kita ingin menampilkan data dari database ke dalam baris tabel HTML (`<tr>` dan `<td>`), fungsi fetch manakah yang paling sering digunakan agar pemanggilan kolom lebih mudah dibaca berdasarkan nama kolomnya?",
-                o: [
-                    "A. mysqli_fetch_assoc()",
-                    "B. mysqli_fetch_row()",
-                    "C. mysqli_fetch_lengths()",
-                    "D. mysqli_num_rows()",
-                    "E. mysqli_affected_rows()"
-                ],
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Blok kode PHP standar di dalam berkas <code>.php</code> diawali dan diakhiri dengan penanda...",
+                o: ["A. <code>&lt;?php</code> dan <code>?&gt;</code>", "B. <code>&lt;php&gt;</code> dan <code>&lt;/php&gt;</code>", "C. <code>&lt;script&gt;</code> dan <code>&lt;/script&gt;</code>", "D. <code>/*</code> dan <code>*/</code>", "E. <code>&lt;!--</code> dan <code>--&gt;</code>"],
                 a: 0,
-                p: "`mysqli_fetch_assoc()` sangat populer dalam rendering tabel HTML karena kita bisa memanggil data dengan `$row['nama_kolom']`."
+                p: "Kode PHP ditulis di antara tag pembuka &lt;?php dan tag penutup ?&gt;."
             },
             {
-                kategori: "Assoc, Array & Select Tabel",
-                q: "Perhatikan potongan kode berikut: `$result = mysqli_query($koneksi, \"SELECT * FROM siswa\");` Peran dari perintah SQL `SELECT` di sini sebelum ditampilkan ke tabel HTML adalah...",
-                o: [
-                    "A. Memilih dan mengambil seluruh kumpulan data baris dari tabel 'siswa' di database",
-                    "B. Menghapus tabel siswa",
-                    "C. Membuat database baru bernama siswa",
-                    "D. Mengubah struktur kolom tabel",
-                    "E. Mengamankan password login"
-                ],
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Aturan penulisan nama variabel pada bahasa pemrograman PHP yang benar adalah...",
+                o: ["A. Diawali tanda dolar (<code>$</code>), tidak boleh diawali angka, dan bersifat case-sensitive", "B. Diawali tanda pagar (<code>#</code>) dan selalu diawali dengan angka", "C. Boleh menggunakan spasi di tengah nama variabel tanpa tanda kutip", "D. Tidak peka huruf besar/kecil sehingga $nama sama dengan $NAMA", "E. Harus diakhiri tanda titik koma di setiap hurufnya"],
                 a: 0,
-                p: "Perintah `SELECT` mengambil data dari database yang nantinya di-looping menggunakan `while` untuk dicetak ke dalam elemen `<td>` dan `<tr>` tabel HTML."
+                p: "Variabel di PHP diawali simbol $ (misalnya $nama, $harga), case-sensitive, dan tidak boleh dimulai dengan angka atau spasi."
             },
             {
-                kategori: "Assoc, Array & Select Tabel",
-                q: "Jika kita menggunakan `mysqli_fetch_row()`, bagaimana cara mengakses kolom pertama dari hasil query tabel database?",
-                o: [
-                    "A. \$row[0]",
-                    "B. \$row['id']",
-                    "C. \$row['kolom_1']",
-                    "D. \$row.first",
-                    "E. \$row[1]"
-                ],
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Contoh penulisan variabel dan pengisian nilai string yang valid di PHP adalah...",
+                o: ["A. <code>$jurusan = \"PPLG\";</code>", "B. <code>jurusan = \"PPLG\";</code>", "C. <code>$1jurusan = \"PPLG\";</code>", "D. <code>$nama jurusan = \"PPLG\";</code>", "E. <code>#jurusan = \"PPLG\";</code>"],
                 a: 0,
-                p: "`mysqli_fetch_row()` menghasilkan array numerik, sehingga kolom pertama diakses menggunakan indeks angka nol (`$row[0]`)."
+                p: "Variabel $jurusan diawali $, diikuti nama valid, diberi nilai string dalam tanda kutip, dan diakhiri titik koma (;)."
             },
             {
-                kategori: "Assoc, Array & Select Tabel",
-                q: "Struktur perulangan (looping) manakah yang paling ideal dikombinasikan dengan `mysqli_fetch_assoc()` untuk merender banyak baris data ke dalam tabel HTML?",
-                o: [
-                    "A. while",
-                    "B. switch",
-                    "C. if-else",
-                    "D. do-until",
-                    "E. break"
-                ],
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Fungsi dari struktur perulangan (looping) dalam pemrograman PHP adalah untuk...",
+                o: ["A. Menjalankan blok kode secara berulang selama kondisi terpenuhi atau untuk setiap elemen data", "B. Menghentikan seluruh layanan server web secara permanen", "C. Mengubah tipe file gambar menjadi dokumen teks biasa", "D. Mengganti nama kolom pada struktur tabel basis data", "E. Menghapus seluruh tanda baca pada halaman HTML"],
                 a: 0,
-                p: "Perulangan `while ($row = mysqli_fetch_assoc($result))` digunakan untuk melintasi setiap baris data database hingga habis dan mencetaknya ke baris tabel HTML."
+                p: "Perulangan menghemat penulisan kode berulang dengan mengeksekusi instruksi sesuai kondisi atau iterasi array/data."
+            },
+            {
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Struktur perulangan PHP yang terdiri atas tiga bagian utama (inisialisasi, kondisi, dan increment/decrement) dalam satu baris kepala adalah...",
+                o: ["A. <code>for</code>", "B. <code>switch</code>", "C. <code>include</code>", "D. <code>require</code>", "E. <code>echo</code>"],
+                a: 0,
+                p: "Perulangan for memiliki format for (inisialisasi; kondisi; perubahan) { ... }."
+            },
+            {
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Perbedaan utama antara perulangan <code>while</code> dan <code>do...while</code> pada PHP adalah...",
+                o: ["A. do...while menjalankan blok kode minimal satu kali sebelum mengecek kondisi, sedangkan while mengecek kondisi di awal", "B. while hanya bisa dipakai untuk array asosiatif, sedangkan do...while hanya untuk angka desimal", "C. do...while tidak pernah berhenti meskipun kondisinya bernilai salah", "D. while selalu menjalankan kode sepuluh kali tanpa melihat kondisi", "E. Tidak ada perbedaan antara while dan do...while"],
+                a: 0,
+                p: "Pada do...while, kondisi diperiksa di akhir sehingga blok kode dieksekusi minimal sekali; pada while, kondisi diperiksa di awal."
+            },
+            {
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Struktur perulangan PHP yang paling praktis digunakan untuk menelusuri setiap elemen pada sebuah array adalah...",
+                o: ["A. <code>foreach</code>", "B. <code>goto</code>", "C. <code>break</code>", "D. <code>define</code>", "E. <code>isset</code>"],
+                a: 0,
+                p: "Perulangan foreach dirancang khusus untuk mengiterasi setiap item pada array atau objek."
+            },
+            {
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Pernyataan kontrol di dalam perulangan PHP yang berfungsi untuk menghentikan/keluar dari perulangan secara langsung adalah...",
+                o: ["A. <code>break</code>", "B. <code>continue</code>", "C. <code>echo</code>", "D. <code>var_dump</code>", "E. <code>trim</code>"],
+                a: 0,
+                p: "Statement break menghentikan perulangan yang sedang berjalan, sedangkan continue melewati sisa iterasi saat ini dan lanjut ke iterasi berikutnya."
+            },
+            {
+                kategori: "4. Pengertian PHP, Variabel & Perulangan",
+                q: "Jika terdapat kode <code>for ($i = 1; $i &lt;= 3; $i++) { echo $i . \" \"; }</code>, keluaran yang tampil adalah...",
+                o: ["A. <code>1 2 3 </code>", "B. <code>0 1 2 3 4</code>", "C. <code>3 2 1</code>", "D. <code>1 1 1</code>", "E. <code>2 4 6</code>"],
+                a: 0,
+                p: "Variabel $i berjalan mulai dari 1, 2, hingga 3 sehingga mencetak 1 2 3."
+            },
+
+            // Bagian 5: CRUD, Koneksi, Field & Database (Soal 39 - 50)
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Singkatan dari <strong>CRUD</strong> dalam pengelolaan data aplikasi dan basis data adalah...",
+                o: ["A. Create, Read, Update, Delete", "B. Copy, Reset, Upload, Download", "C. Connect, Run, Undo, Draw", "D. Column, Row, Union, Distinct", "E. Compile, Render, Use, Deploy"],
+                a: 0,
+                p: "CRUD adalah empat operasi dasar pengelolaan data: Create (tambah/insert), Read (baca/select), Update (ubah), dan Delete (hapus)."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Dalam operasi CRUD dan SQL, pasangan yang tepat antara operasi CRUD dengan perintah SQL-nya adalah...",
+                o: ["A. Create = INSERT, Read = SELECT, Update = UPDATE, Delete = DELETE", "B. Create = DROP, Read = ALTER, Update = TRUNCATE, Delete = GRANT", "C. Create = SELECT, Read = INSERT, Update = DELETE, Delete = UPDATE", "D. Create = SHOW, Read = USE, Update = CREATE, Delete = READ", "E. Create = DELETE, Read = UPDATE, Update = SELECT, Delete = INSERT"],
+                a: 0,
+                p: "Operasi tambah data memakai INSERT, baca data memakai SELECT, ubah data memakai UPDATE, dan hapus data memakai DELETE."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Fungsi utama file koneksi (misalnya menggunakan <code>mysqli_connect()</code>) pada aplikasi web PHP adalah untuk...",
+                o: ["A. Menghubungkan skrip PHP dengan server basis data agar pertukaran data dapat dilakukan", "B. Mengubah warna tema gelap menjadi terang pada seluruh peramban", "C. Menggantikan fungsi HTML dalam menampilkan teks di layar", "D. Mengompres ukuran file video agar tidak memakan ruang disk", "E. Mengatur tata letak margin pada dokumen cetak"],
+                a: 0,
+                p: "Koneksi database diperlukan agar PHP dapat mengirim query dan menerima data dari server basis data (seperti MySQL/MariaDB)."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Parameter utama yang umumnya dibutuhkan pada fungsi <code>mysqli_connect()</code> adalah...",
+                o: ["A. Host (nama server), username, password, dan nama database", "B. Nama font, ukuran huruf, warna teks, dan lebar margin", "C. Alamat email pengirim, subjek pesan, dan lampiran PDF", "D. Nama file CSS, resolusi gambar, dan durasi animasi", "E. Nomor versi browser dan bahasa sistem operasi"],
+                a: 0,
+                p: "mysqli_connect($host, $user, $pass, $db) menghubungkan ke host database menggunakan kredensial pengguna dan nama basis data."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Pengertian dari <strong>field</strong> pada sebuah tabel basis data adalah...",
+                o: ["A. Kolom yang merepresentasikan satu atribut atau jenis informasi tertentu pada data", "B. Satu baris lengkap berisi data satu entitas atau catatan (record)", "C. Perangkat lunak peramban untuk membuka halaman web", "D. Tombol kirim pada formulir pendaftaran HTML", "E. Tanda kurung siku pada penulisan array PHP"],
+                a: 0,
+                p: "Dalam tabel database, field adalah kolom (misalnya id_siswa, nama, kelas, foto), sedangkan satu baris data disebut record."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Kunci utama (<strong>Primary Key</strong>) pada sebuah field tabel database berfungsi untuk...",
+                o: ["A. Menandai setiap baris data secara unik agar tidak duplikat dan mudah diidentifikasi", "B. Menghapus seluruh isi tabel secara otomatis setiap kali halaman dibuka", "C. Mengubah tipe data angka menjadi gambar secara langsung", "D. Mempercepat kecepatan ketikan pengguna pada keyboard", "E. Menyembunyikan seluruh kolom tabel dari administrator"],
+                a: 0,
+                p: "Primary key (sering dipasangkan dengan AUTO_INCREMENT pada ID) menjaga keunikan tiap record dalam tabel."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Tipe data yang tepat pada field database untuk menyimpan teks pendek seperti nama atau judul, serta angka bulat secara berturut-turut adalah...",
+                o: ["A. <code>VARCHAR</code> dan <code>INT</code>", "B. <code>IMAGE</code> dan <code>LOOP</code>", "C. <code>FORM</code> dan <code>TABLE</code>", "D. <code>ECHO</code> dan <code>GET</code>", "E. <code>HTML</code> dan <code>CSS</code>"],
+                a: 0,
+                p: "VARCHAR umumnya digunakan untuk teks berpanjang bervariasi, sedangkan INT digunakan untuk bilangan bulat (integer)."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Pengertian dari <strong>database</strong> (basis data) secara umum adalah...",
+                o: ["A. Kumpulan data terorganisasi yang disimpan dan dikelola agar mudah diakses, diperbarui, dan dikelola", "B. Kumpulan gambar animasi yang diputar berulang pada layar", "C. Satu tag HTML untuk membuat kotak teks isian pendek", "D. Nama variabel sementara yang hanya ada saat perulangan", "E. Dokumen panduan tata letak halaman presentasi"],
+                a: 0,
+                p: "Database menyimpan data secara terstruktur sehingga aplikasi dapat melakukan penyimpanan, pencarian, pembaruan, dan penghapusan data."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Mengapa klausa <code>WHERE</code> sangat penting saat menjalankan perintah SQL <code>UPDATE</code> atau <code>DELETE</code>?",
+                o: ["A. Agar perubahan atau penghapusan hanya mengenai baris data spesifik yang dimaksud, bukan seluruh isi tabel", "B. Agar perintah SQL dapat berjalan tanpa koneksi ke basis data", "C. Agar seluruh nama kolom pada tabel berubah menjadi huruf kapital", "D. Agar file gambar terunggah otomatis ke folder sistem", "E. Agar perulangan while berhenti di iterasi pertama"],
+                a: 0,
+                p: "Tanpa klausa WHERE (misalnya WHERE id = 5), UPDATE atau DELETE dapat mengubah atau menghapus seluruh record pada tabel."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Pada aplikasi CRUD data produk yang menyertakan foto produk, kolom/field pada tabel database biasanya menyimpan...",
+                o: ["A. Nama file atau path lokasi gambar yang tersimpan di server", "B. Seluruh kode program peramban web pengguna", "C. Rumus perulangan for beserta seluruh variabelnya", "D. Pengaturan resolusi monitor milik pengunjung", "E. Riwayat tombol keyboard yang ditekan"],
+                a: 0,
+                p: "Umumnya file gambar disimpan di direktori server (misalnya folder uploads/) dan nama/path filenya dicatat pada field tabel database."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Alur yang tepat ketika pengguna mengisi form tambah data (Create) di halaman web hingga tersimpan ke database adalah...",
+                o: ["A. Isi form HTML &rarr; kirim data (POST/GET) &rarr; proses &amp; validasi di PHP &rarr; jalankan query INSERT ke database", "B. Buka database &rarr; ketik kode HTML &rarr; matikan server &rarr; hapus tabel", "C. Tulis tag &lt;img&gt; &rarr; tutup browser &rarr; abaikan koneksi database", "D. Jalankan perulangan &rarr; hapus variabel PHP &rarr; lewati validasi input", "E. Ganti ekstensi file &rarr; ubah nama tabel &rarr; tanpa query SQL"],
+                a: 0,
+                p: "Form HTML menerima input, mengirimkannya ke skrip PHP, lalu PHP memprosesnya dan menyimpannya ke database melalui query INSERT."
+            },
+            {
+                kategori: "5. CRUD, Koneksi, Field & Database",
+                q: "Jika koneksi ke database gagal saat menjalankan skrip PHP, langkah yang baik dilakukan adalah...",
+                o: ["A. Menangani kondisi gagal koneksi dan menampilkan pesan kesalahan yang informatif/aman", "B. Membiarkan skrip berjalan tanpa pengecekan error sama sekali", "C. Menghapus seluruh file proyek aplikasi web secara otomatis", "D. Mengganti semua tag HTML menjadi komentar", "E. Mengabaikan hasil pemeriksaan koneksi"],
+                a: 0,
+                p: "Pengecekan status koneksi membantu mendeteksi kesalahan konfigurasi (host, user, password, atau nama database) sejak dini."
             }
         ];
 
@@ -468,7 +476,7 @@
         let answersState = [];
         let tempSelectedIdx = null;
 
-        // TEMA GELAP / TERANG
+        // MANAJEMEN TEMA (DARK / LIGHT)
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const themeToggleIcon = document.getElementById('themeToggleIcon');
         const themeToggleText = document.getElementById('themeToggleText');
@@ -499,7 +507,7 @@
             }
         }
 
-        // ENGINE FUNGSI PENGACAK
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -508,7 +516,7 @@
             return array;
         }
 
-        // FUNGSI PENGACAK PILIHAN JAWABAN (A, B, C, D, E) & PEMBARUAN KUNCI JAWABAN
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
         function randomizeQuestionOptions(question) {
             const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
             const correctText = rawOptions[question.a];
@@ -527,7 +535,7 @@
         function initiateQuiz() {
             const countInput = document.getElementById('questionCountInput');
             let maxCount = parseInt(countInput.value);
-            if(isNaN(maxCount) || maxCount < 1) maxCount = 10;
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
             if(maxCount > bankSoal.length) maxCount = bankSoal.length;
 
             const shuffledSoal = shuffleArray([...bankSoal]);
@@ -552,8 +560,8 @@
             const percent = ((currentIdx + 1) / totalQuestions) * 100;
             document.getElementById('progressBar').style.width = `${percent}%`;
 
-            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "PVS & KKPL 3";
-            document.getElementById('questionText').textContent = activeQuestion.q;
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "PVS (Catatan)";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
@@ -591,7 +599,7 @@
                 badge.textContent = String.fromCharCode(65 + optIdx);
 
                 const textSpan = document.createElement('span');
-                textSpan.textContent = optStr.substring(3);
+                textSpan.innerHTML = optStr.substring(3);
 
                 btn.appendChild(badge);
                 btn.appendChild(textSpan);

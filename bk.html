@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bimbingan Konseling (BK) - EDUPINTAR</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Berkas CSS Eksternal EDUPINTAR -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Portal -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-section">
+                <div class="logo-box">E</div>
+                <div class="logo-title">
+                    <h1>EDUPINTAR</h1>
+                    <p>Dashboard Tryout Mandiri</p>
+                </div>
+            </a>
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <span id="themeToggleIcon">🌙</span>
+                <span id="themeToggleText">Mode Malam</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Inti Aplikasi Kuis -->
+    <main>
+        <div class="quiz-card">
+            
+            <!-- SECTION 1: SETUP KELOLA SOAL -->
+            <div id="setup-section">
+                <h2 class="setup-title">Simulasi Kuis: Bimbingan Konseling Kelas XI</h2>
+                <p class="setup-subtitle">Latihan 50 soal pilihan ganda sesuai materi Pengembangan Diri (BK) Kelas XI: Landasan Hidup Religius, Perilaku Etis, Kematangan Emosi, Kematangan Intelektual, Kesadaran Tanggung Jawab, dan Kesadaran Gender.</p>
+                
+                <div class="input-soal-wrapper">
+                    <label for="questionCountInput" class="input-soal-label">Berapa jumlah soal tryout? (Maks 50)</label>
+                    <div class="input-soal-flex">
+                        <input type="number" id="questionCountInput" class="input-soal-field" value="25" min="1" max="50">
+                        <p style="font-size: 0.85rem; color: var(--text-muted)">Soal dan opsi jawaban (A-E) diacak otomatis setiap kali kuis dimulai.</p>
+                    </div>
+                    <div class="info-materi-list">
+                        <div>✓ Bab 1 & 2: Landasan Hidup Religius & Landasan Perilaku Etis</div>
+                        <div>✓ Bab 3 & 4: Kematangan Emosi & Kematangan Intelektual</div>
+                        <div>✓ Bab 5: Kesadaran Tanggung Jawab & Interaksi Sosial</div>
+                        <div>✓ Bab 6: Kesadaran Gender & Peran Sosial Sehari-hari</div>
+                    </div>
+                </div>
+                <div class="button-group" style="border:none; padding-top:0;">
+                    <a href="index.html" class="btn-secondary" style="text-decoration:none">← Kembali</a>
+                    <button class="btn-primary" onclick="initiateQuiz()">Mulai Kuis</button>
+                </div>
+            </div>
+
+            <!-- SECTION 2: LEMBAR INTERFACE JALANNYA KUIS -->
+            <div id="quiz-section" style="display: none;">
+                <div class="progress-container">
+                    <span id="currentSubjectTag">Mata Pelajaran: Bimbingan Konseling Kelas XI</span>
+                    <span id="progressText">Soal 1 dari 50</span>
+                </div>
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="progressBar"></div>
+                </div>
+                <div class="question-meta" id="questionMeta">Kategori Soal</div>
+                <div class="question-text" id="questionText">Memuat narasi pertanyaan kuis di sini...</div>
+                <ul class="options-list" id="optionsContainer"></ul>
+                
+                <!-- Box Hasil & Pembahasan Kuis -->
+                <div id="feedbackBox" class="explanation-box" style="display: none;"></div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" id="backBtn" onclick="navigatePrev()">Kembali</button>
+                    <button class="btn-primary" id="actionBtn" onclick="handlePrimaryAction()" disabled>Cek Jawaban</button>
+                </div>
+            </div>
+
+            <!-- SECTION 3: REKAPITULASI HASIL EVALUASI -->
+            <div id="result-section" class="result-container" style="display: none;">
+                <div class="trophy-icon">🏆</div>
+                <h2 class="setup-title">Evaluasi Hasil Akhir</h2>
+                <p class="setup-subtitle">Lembar hasil capaian pemahaman materi Bimbingan Konseling Kelas XI.</p>
+                <div class="score-num" id="scoreValue">0</div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-title">Skor Kuis</div>
+                        <div class="stat-box-num" id="statScore">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Benar</div>
+                        <div class="stat-box-num" id="statCorrect" style="color:var(--success-color)">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-box-title">Jawaban Salah</div>
+                        <div class="stat-box-num" id="statWrong" style="color:var(--danger-color)">0</div>
+                    </div>
+                </div>
+                <div class="button-group" style="justify-content: center; gap: 1rem;">
+                    <button class="btn-secondary" onclick="location.reload()">Ulangi Kuis</button>
+                    <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-block">Dashboard Utama</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Hak Cipta -->
+    <footer>
+        <p class="company-brand">SUPPORT BY GGPP STUDIO</p>
+        <p>© 2026 GGPP STUDIO. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- BANK DATA 50 SOAL BIMBINGAN KONSELING (PENGEMBANGAN DIRI KELAS XI) -->
+    <script>
+        const bankSoal = [
+            // Bab 1: Landasan Hidup Religius (Soal 1 - 9)
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Peran nilai-nilai agama dalam kehidupan manusia sebagai makhluk Tuhan yang paling tepat adalah...",
+                o: ["A. Memberikan arah moral, ketenangan batin, dan pedoman bersikap dalam menghadapi kehidupan", "B. Membatasi seseorang untuk belajar ilmu pengetahuan dan berprestasi di sekolah", "C. Menjadikan individu bersikap tertutup dan menolak berinteraksi dengan sesama", "D. Menggantikan tanggung jawab pribadi dalam mengambil keputusan sehari-hari", "E. Membenarkan tindakan merugikan orang lain demi kepentingan pribadi"],
+                a: 0,
+                p: "Agama memberi pedoman nilai, makna hidup, serta ketenangan spiritual dalam menjalani peran sebagai makhluk ciptaan Tuhan."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Dalam layanan bimbingan dan konseling, peran nilai agama membantu peserta didik untuk...",
+                o: ["A. Menemukan ketenangan, kejujuran, dan penguatan diri saat menghadapi masalah atau dilema", "B. Menghindari komunikasi terbuka dengan guru BK maupun orang tua di rumah", "C. Menyalahkan orang lain atas seluruh kesalahan yang dilakukan sendiri", "D. Bersikap sombong karena merasa paling benar dibandingkan teman sebaya", "E. Mengabaikan aturan sekolah dan norma sosial di lingkungan sekitar"],
+                a: 0,
+                p: "Nilai religius memperkuat ketabahan, kejujuran, dan sikap positif dalam proses pengembangan diri dan konseling."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Sikap yang menunjukkan upaya 'menjaga konsistensi beragama' dalam kehidupan sehari-hari di sekolah adalah...",
+                o: ["A. Menjalankan ibadah secara rutin, berkata jujur, dan menghormati teman berbeda keyakinan", "B. Beribadah hanya ketika sedang menghadapi ulangan atau berada dalam kesulitan saja", "C. Memaksakan kebiasaan ibadah sendiri kepada orang lain dengan cara kasar", "D. Menyontek saat ujian lalu merasa bersalah hanya sebentar tanpa memperbaiki diri", "E. Mengolok-olok cara beribadah orang lain di media sosial maupun langsung"],
+                a: 0,
+                p: "Konsistensi beragama tampak dari kebiasaan ibadah yang ajek serta akhlak terpuji dan toleransi dalam keseharian."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Kesadaran manusia sebagai makhluk Tuhan yang memiliki akal dan hati nurani mendorong seseorang untuk...",
+                o: ["A. Mempertanggungjawabkan setiap perbuatan serta menebar kebaikan bagi sesama dan alam", "B. Bertindak sesuka hati tanpa memikirkan akibatnya bagi diri sendiri maupun orang lain", "C. Menganggap dirinya paling berkuasa di atas segala aturan sosial dan hukum", "D. Bersikap apatis terhadap penderitaan dan kesulitan orang di sekitarnya", "E. Menjadikan emosi sesaat sebagai satu-satunya dasar bertindak"],
+                a: 0,
+                p: "Makhluk Tuhan yang berakal budi dituntut menimbang baik-buruk tindakan dan menjaga keseimbangan relasi dengan Tuhan, sesama, dan lingkungan."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Ketika seorang siswa mengalami kekecewaan akibat hasil belajar kurang maksimal, landasan hidup religius membantunya dengan cara...",
+                o: ["A. Menerima hasil dengan lapang dada, berdoa, lalu mengevaluasi dan berusaha lebih giat lagi", "B. Putus asa total dan berhenti bersekolah tanpa mencari solusi yang sehat", "C. Melampiaskan amarah kepada teman sekelas atau merusak fasilitas sekolah", "D. Menganggap usaha belajar tidak lagi berguna untuk masa depan", "E. Menutup diri dari semua dukungan positif keluarga dan guru"],
+                a: 0,
+                p: "Sikap religius yang matang menumbuhkan tawakal, ketenangan, dan motivasi untuk memperbaiki usaha secara konstruktif."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Bentuk pengamalan nilai religius yang selaras dengan kehidupan bermasyarakat di lingkungan sekolah adalah...",
+                o: ["A. Menjaga kerukunan, saling menolong, dan bersikap adil tanpa membeda-bedakan", "B. Memilih berteman hanya dengan kelompok yang memiliki status sosial sama", "C. Menyebarkan rumor tidak benar demi menjatuhkan reputasi teman", "D. Mengambil barang milik orang lain tanpa izin karena merasa butuh", "E. Bersikap masa bodoh saat melihat teman mengalami perundungan"],
+                a: 0,
+                p: "Nilai agama yang hidup dalam diri tercermin pada kepedulian, keadilan, dan sikap saling menghargai antarwarga sekolah."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Mengapa konsistensi nilai religius penting dipertahankan saat remaja mulai terpapar pengaruh pergaulan luas dan media digital?",
+                o: ["A. Menjadi benteng nilai agar tidak mudah terbawa arus perilaku negatif atau merugikan", "B. Agar dapat merasa lebih unggul dan merendahkan orang lain di dunia maya", "C. Supaya tidak perlu lagi belajar berpikir kritis terhadap informasi baru", "D. Untuk membenarkan sikap menghakimi orang lain secara terbuka", "E. Agar terlepas dari aturan tata tertib yang berlaku di sekolah"],
+                a: 0,
+                p: "Landasan religius yang kokoh membantu remaja menyaring pengaruh pergaulan dan media sosial sesuai nilai kebaikan."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Contoh perilaku yang mencerminkan keseimbangan antara ibadah ritual dan akhlak sosial adalah...",
+                o: ["A. Rajin beribadah sekaligus bersikap santun, amanah, dan membantu teman yang kesulitan", "B. Rajin beribadah namun sering berbohong dan merugikan orang lain", "C. Menjaga sopan santun hanya di depan guru tetapi bersikap kasar di belakang", "D. Memamerkan kebaikan di media sosial untuk mencari pujian semata", "E. Melalaikan kewajiban belajar dan tugas yang telah disepakati"],
+                a: 0,
+                p: "Kehidupan religius yang utuh menyatukan ketaatan beribadah dengan perilaku jujur, peduli, dan bertanggung jawab."
+            },
+            {
+                kategori: "Bab 1: Landasan Hidup Religius",
+                q: "Dalam menghadapi perbedaan pandangan di kelas, sikap yang mencerminkan kedewasaan religius adalah...",
+                o: ["A. Mendengarkan dengan hormat, mengendalikan emosi, dan mencari titik temu secara damai", "B. Memaksakan pendapat sendiri hingga memicu pertengkaran di kelas", "C. Menganggap perbedaan pendapat sebagai ancaman permusuhan pribadi", "D. Meninggalkan diskusi dengan sikap meremehkan peserta lain", "E. Menyimpan dendam berkepanjangan terhadap teman yang berbeda pendapat"],
+                a: 0,
+                p: "Kedewasaan religius mendorong sikap damai, saling menghargai, dan penyelesaian perbedaan secara bijaksana."
+            },
+
+            // Bab 2: Landasan Perilaku Etis (Soal 10 - 17)
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Hakikat perilaku etis dalam kehidupan sehari-hari adalah tindakan yang...",
+                o: ["A. Selaras dengan prinsip moral, kepantasan, dan kebaikan bersama tanpa merugikan pihak lain", "B. Dilakukan hanya demi keuntungan sesaat meskipun melanggar hak orang lain", "C. Mengabaikan aturan kesopanan selama tidak ada yang mengawasi", "D. Mengutamakan kepentingan diri sendiri di atas keadilan bersama", "E. Berubah-ubah tanpa pertimbangan nilai kebenaran dan tanggung jawab"],
+                a: 0,
+                p: "Perilaku etis berlandaskan kesadaran moral, kejujuran, penghormatan terhadap hak orang lain, serta tanggung jawab."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Aspek-aspek etis yang perlu dipertimbangkan sebelum seseorang melakukan suatu tindakan antara lain...",
+                o: ["A. Kejujuran, keadilan, dampak terhadap orang lain, serta kesesuaian dengan norma yang berlaku", "B. Popularitas sesaat, keuntungan pribadi semata, dan menghindari tanggung jawab", "C. Keinginan membalas dendam dan mencari perhatian berlebihan", "D. Kebiasaan menunda kewajiban dan melanggar kesepakatan", "E. Tekanan teman sebaya yang mengajak pada hal merugikan"],
+                a: 0,
+                p: "Pertimbangan etis mencakup integritas/kejujuran, keadilan, kepedulian terhadap dampak sosial, dan kepatuhan pada norma."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Berbagai norma yang berlaku dalam masyarakat (seperti norma agama, kesusilaan, kesopanan, dan hukum) berfungsi untuk...",
+                o: ["A. Mengatur perilaku manusia agar tercipta ketertiban, keamanan, dan keharmonisan bersama", "B. Membatasi kreativitas positif dan perkembangan potensi diri individu", "C. Memberikan hak istimewa bagi kelompok tertentu untuk melanggar aturan", "D. Menimbulkan konflik antarwarga dalam kehidupan sehari-hari", "E. Menghapuskan sanksi atas pelanggaran yang merugikan orang lain"],
+                a: 0,
+                p: "Norma menjadi pedoman perilaku bersama agar hubungan sosial berjalan tertib, adil, dan saling menghormati."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Menjadikan norma sebagai rujukan dalam pengambilan keputusan berarti...",
+                o: ["A. Menimbang pilihan tindakan berdasarkan nilai kebenaran, aturan, dan dampak bagi banyak pihak", "B. Memilih jalan pintas yang melanggar tata tertib demi hasil instan", "C. Mengabaikan suara hati nurani saat menghadapi situasi dilematis", "D. Meniru tindakan tidak terpuji hanya karena banyak yang melakukannya", "E. Menolak menerima konsekuensi atas pilihan yang dibuat sendiri"],
+                a: 0,
+                p: "Pengambilan keputusan yang etis mengacu pada norma dan nilai luhur serta mempertimbangkan konsekuensinya."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Manfaat menerapkan perilaku etis dalam kehidupan sehari-hari bagi diri sendiri adalah...",
+                o: ["A. Menumbuhkan kepercayaan orang lain, ketenangan hati, dan reputasi positif yang berkelanjutan", "B. Membuat orang lain merasa tidak nyaman dan sulit mempercayai kita", "C. Menambah daftar masalah akibat pelanggaran aturan yang berulang", "D. Menjauhkan diri dari hubungan pertemanan yang sehat", "E. Mempersulit proses pengembangan diri di masa depan"],
+                a: 0,
+                p: "Perilaku etis membangun integritas pribadi, kepercayaan sosial, dan rasa tenang karena bertindak sesuai nilai benar."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Contoh perilaku etis seorang pelajar dalam mengerjakan tugas atau penilaian di sekolah adalah...",
+                o: ["A. Mengerjakan tugas dengan usaha sendiri dan mencantumkan sumber jika mengutip referensi", "B. Menyalin jawaban teman secara utuh lalu mengakuinya sebagai hasil kerja sendiri", "C. Meminta orang lain mengerjakan seluruh tugas tanpa mau memahami materinya", "D. Menyembunyikan informasi penting kelompok demi menonjolkan diri sendiri", "E. Melanggar aturan ujian karena ingin mendapat nilai tinggi dengan mudah"],
+                a: 0,
+                p: "Kejujuran akademik dan menghargai karya/sumber merupakan wujud nyata perilaku etis pelajar."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Ketika menemukan dompet atau barang berharga milik orang lain di lingkungan sekolah, tindakan yang mencerminkan perilaku etis adalah...",
+                o: ["A. Mengamankannya dan segera menyerahkannya kepada guru piket, pihak sekolah, atau pemiliknya", "B. Menyimpannya diam-diam untuk dipakai sendiri tanpa berusaha mencari pemiliknya", "C. Membiarkannya begitu saja meskipun tahu ada identitas pemilik di dalamnya", "D. Membagikan isinya kepada teman tanpa izin pemiliknya", "E. Menjadikannya bahan candaan di lingkungan sekitar"],
+                a: 0,
+                p: "Mengembalikan barang temuan menunjukkan kejujuran, kepedulian, dan penghormatan terhadap hak milik orang lain."
+            },
+            {
+                kategori: "Bab 2: Landasan Perilaku Etis",
+                q: "Perbedaan utama antara bersikap etis dan sekadar mengikuti dorongan sesaat adalah...",
+                o: ["A. Sikap etis mempertimbangkan nilai kebenaran dan dampak jangka panjang, sedangkan dorongan sesaat mengikuti emosi/keinginan instan", "B. Sikap etis tidak pernah melibatkan pertimbangan moral, sedangkan dorongan sesaat selalu benar", "C. Dorongan sesaat selalu memperhatikan hak orang lain, sedangkan sikap etis mengabaikannya", "D. Sikap etis hanya berlaku saat dewasa, sedangkan dorongan sesaat berlaku selamanya", "E. Keduanya tidak memiliki perbedaan dalam proses pengambilan keputusan"],
+                a: 0,
+                p: "Perilaku etis menuntut kesadaran moral dan pertimbangan dampak, bukan sekadar reaksi impulsif sesaat."
+            },
+
+            // Bab 3: Kematangan Emosi (Soal 18 - 25)
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Emosi dalam diri manusia secara alami merupakan...",
+                o: ["A. Respons psikologis dan fisiologis terhadap situasi, peristiwa, atau pikiran tertentu", "B. Sifat buruk yang harus dihilangkan seluruhnya agar manusia tidak berperasaan", "C. Tanda kelemahan mental yang hanya dialami oleh anak kecil", "D. Proses menghafal rumus pelajaran di dalam kelas", "E. Keadaan ketika seseorang tidak mampu merasakan senang maupun sedih"],
+                a: 0,
+                p: "Emosi adalah bagian alami dari diri manusia yang muncul sebagai respons terhadap pengalaman dan rangsangan tertentu."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Ciri individu yang memiliki kematangan emosi (emosi matang) dalam kehidupan sehari-hari adalah...",
+                o: ["A. Mampu mengenali emosi diri, mengelolanya secara wajar, dan merespons masalah dengan tenang", "B. Mudah meledak marah dan menyalahkan orang lain setiap kali menghadapi masalah", "C. Menekan semua perasaan secara tidak sehat hingga meledak secara tiba-tiba", "D. Bertindak gegabah tanpa memikirkan akibat emosional maupun sosialnya", "E. Sulit menerima kritik yang membangun dari orang terdekat"],
+                a: 0,
+                p: "Kematangan emosi ditandai oleh kemampuan mengelola perasaan secara sehat, mengendalikan impuls, dan bersikap proporsional."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Hakikat konflik dalam hubungan antarpribadi atau kelompok dapat dipahami sebagai...",
+                o: ["A. Kondisi perbedaan kepentingan, kebutuhan, pandangan, atau harapan yang perlu dikelola secara sehat", "B. Keadaan yang selalu harus diselesaikan dengan kekerasan fisik maupun verbal", "C. Bukti bahwa dua orang tidak mungkin lagi berteman atau bekerja sama", "D. Sesuatu yang harus dihindari dengan cara memutus komunikasi selamanya", "E. Kesalahan yang pasti disebabkan oleh satu pihak saja tanpa proses dialog"],
+                a: 0,
+                p: "Konflik adalah bagian wajar dari dinamika interaksi manusia yang dapat menjadi sarana pendewasaan jika dikelola dengan tepat."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Penyesuaian diri individu yang sehat terhadap lingkungan sekolah maupun pergaulan ditunjukkan melalui...",
+                o: ["A. Kemampuan beradaptasi dengan aturan dan tuntutan baru secara positif tanpa kehilangan jati diri", "B. Meniru seluruh perilaku negatif kelompok agar diterima dalam pergaulan", "C. Menolak segala bentuk perubahan dan aturan baru secara kaku", "D. Menghindari seluruh tanggung jawab sosial karena merasa cemas berlebihan", "E. Menuntut lingkungan selalu menyesuaikan diri dengan kemauan pribadi saja"],
+                a: 0,
+                p: "Penyesuaian diri yang baik memadukan kemampuan beradaptasi secara realistis dengan menjaga nilai dan kesehatan mental diri."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Saat merasa kesal karena berbeda pendapat dengan teman kelompok, langkah yang mencerminkan kematangan emosi adalah...",
+                o: ["A. Menarik napas sejenak, menenangkan diri, lalu menyampaikan pendapat secara santun", "B. Langsung berteriak dan merendahkan ide teman di depan anggota kelompok", "C. Membanting buku atau keluar dari kelompok secara tiba-tiba tanpa komunikasi", "D. Menyebarkan ketidaksukaan kepada orang lain di luar kelompok", "E. Memaksakan kehendak agar teman mengalah karena merasa paling benar"],
+                a: 0,
+                p: "Mengelola gejolak emosi sebelum berbicara membantu menjaga komunikasi tetap sehat dan konstruktif."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Langkah yang tepat untuk mengelola konflik dengan teman secara konstruktif adalah...",
+                o: ["A. Berdialog terbuka, saling mendengarkan inti masalah, dan mencari solusi bersama yang adil", "B. Memperpanjang pertengkaran dan mengungkit kesalahan masa lalu", "C. Mengajak pihak lain untuk memihak dan memperkeruh suasana", "D. Mengabaikan masalah hingga membesar menjadi permusuhan lama", "E. Mengutamakan ego untuk memenangkan perdebatan semata"],
+                a: 0,
+                p: "Penyelesaian konflik yang matang menekankan komunikasi jujur, empati, dan pencarian jalan tengah yang saling menghargai."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Ketika memasuki lingkungan kelas atau organisasi baru, siswa yang melakukan penyesuaian diri secara positif akan...",
+                o: ["A. Mempelajari aturan yang berlaku, bersikap terbuka, dan menjalin relasi yang saling mendukung", "B. Menutup diri sepenuhnya dan curiga terhadap semua orang baru", "C. Melanggar aturan demi menunjukkan keberanian semu", "D. Bergantung penuh pada orang lain tanpa mau belajar mandiri", "E. Mengeluh secara terus-menerus tanpa berusaha beradaptasi"],
+                a: 0,
+                p: "Penyesuaian diri yang sehat membantu individu merasa nyaman, berfungsi optimal, dan membangun relasi yang baik."
+            },
+            {
+                kategori: "Bab 3: Kematangan Emosi",
+                q: "Mengapa mengenali jenis emosi yang sedang dirasakan (seperti cemas, kecewa, atau marah) penting dalam kematangan emosi?",
+                o: ["A. Agar individu dapat memilih cara merespons yang tepat, bukan sekadar bereaksi secara impulsif", "B. Supaya emosi negatif dapat disembunyikan selamanya tanpa pernah dipahami", "C. Agar orang lain selalu menebak perasaan kita tanpa perlu komunikasi", "D. Untuk menghindari seluruh tanggung jawab atas tindakan yang diambil", "E. Karena emosi positif tidak pernah muncul dalam kehidupan sehari-hari"],
+                a: 0,
+                p: "Kesadaran emosi (self-awareness) menjadi dasar untuk mengatur reaksi dan memilih perilaku yang lebih bijak."
+            },
+
+            // Bab 4: Kematangan Intelektual (Soal 26 - 33)
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Pengambilan keputusan individu merdeka dalam kematangan intelektual berarti...",
+                o: ["A. Memutuskan pilihan secara sadar, mandiri, dan bertanggung jawab atas dasar pertimbangan yang matang", "B. Selalu mengikuti pilihan orang lain tanpa berpikir dan tanpa memahami risikonya", "C. Memilih sesuatu secara acak hanya untuk menghindari proses berpikir", "D. Memaksakan keputusan kepada orang lain tanpa dasar alasan yang jelas", "E. Melepaskan tanggung jawab ketika keputusan membawa konsekuensi"],
+                a: 0,
+                p: "Individu merdeka mampu menentukan pilihan secara otonom, rasional, dan siap menerima konsekuensi dari keputusannya."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Pengambilan keputusan secara objektif menggunakan konsep ilmu pengetahuan ditandai dengan...",
+                o: ["A. Mengandalkan fakta, data, informasi terverifikasi, serta logika yang dapat dipertanggungjawabkan", "B. Mengutamakan prasangka, gosip yang belum jelas, dan emosi sesaat", "C. Menolak bukti ilmiah meskipun sudah terbukti kebenarannya", "D. Mengambil kesimpulan tergesa-gesa dari satu informasi sepihak", "E. Mencampuradukkan rumor media sosial dengan fakta yang teruji"],
+                a: 0,
+                p: "Keputusan yang objektif berpijak pada data, penalaran logis, dan pemahaman konsep pengetahuan yang relevan."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Langkah pertama yang bijak sebelum mengambil keputusan penting terkait pilihan belajar atau proyek adalah...",
+                o: ["A. Mengumpulkan informasi yang akurat dan memahami permasalahan secara menyeluruh", "B. Langsung memutuskan tanpa membandingkan alternatif pilihan", "C. Mengabaikan konsekuensi jangka pendek maupun jangka panjang", "D. Mengikuti opini viral tanpa mengecek kebenarannya", "E. Meniru keputusan teman meskipun kondisi dan minat berbeda"],
+                a: 0,
+                p: "Pemahaman masalah dan pengumpulan informasi yang valid membantu menghasilkan pilihan yang lebih tepat."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Dalam menghadapi informasi yang beragam atau berita yang belum pasti kebenarannya, kematangan intelektual mendorong siswa untuk...",
+                o: ["A. Memverifikasi sumber informasi, berpikir kritis, dan membedakan fakta dari opini", "B. Langsung menyebarkannya ke banyak grup sebelum mengecek kebenarannya", "C. Menerima mentah-mentah semua informasi yang sesuai dengan keinginan pribadi", "D. Menolak semua informasi baru tanpa mau mengkaji isinya", "E. Menjadikan asumsi pribadi sebagai bukti mutlak"],
+                a: 0,
+                p: "Berpikir kritis dan objektif mencegah kesalahan pengambilan keputusan akibat informasi keliru atau bias."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Hubungan antara kematangan intelektual dan tanggung jawab dalam mengambil keputusan adalah...",
+                o: ["A. Semakin matang cara berpikir seseorang, semakin siap ia menimbang dampak dan memikul tanggung jawab pilihannya", "B. Semakin pintar seseorang, semakin bebas ia menyalahkan orang lain atas pilihannya", "C. Kematangan intelektual membuat seseorang tidak perlu lagi mempertimbangkan risiko", "D. Pengambilan keputusan yang matang tidak berkaitan dengan konsekuensi tindakan", "E. Keputusan yang objektif selalu bebas dari evaluasi ulang"],
+                a: 0,
+                p: "Kemerdekaan berpikir selalu berjalan beriringan dengan kesediaan menanggung akibat dari keputusan yang dipilih."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Contoh penerapan cara berpikir objektif dalam menyelesaikan masalah kelompok adalah...",
+                o: ["A. Mengevaluasi tiap usulan berdasarkan kelebihan, kekurangan, dan kesesuaian dengan tujuan tugas", "B. Menolak usulan anggota tertentu hanya karena tidak terlalu akrab", "C. Memilih ide paling rumit tanpa melihat waktu dan kemampuan tim", "D. Mengabaikan data pendukung yang bertentangan dengan keinginan awal", "E. Memutuskan sepihak tanpa mendiskusikan dampaknya pada anggota lain"],
+                a: 0,
+                p: "Objektivitas terlihat ketika penilaian didasarkan pada kriteria yang jelas, rasional, dan relevan dengan tujuan."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Ketika sebuah keputusan ternyata kurang optimal setelah dijalankan, sikap yang menunjukkan kematangan intelektual adalah...",
+                o: ["A. Mengevaluasi penyebabnya secara objektif dan memperbaiki langkah pada kesempatan berikutnya", "B. Menyangkal kenyataan dan menyalahkan keadaan secara terus-menerus", "C. Berhenti belajar dan tidak mau lagi mencoba membuat keputusan", "D. Menutupi kesalahan dengan kebohongan baru", "E. Mengulangi cara yang sama persis tanpa perbaikan"],
+                a: 0,
+                p: "Evaluasi diri yang objektif mengubah pengalaman kurang berhasil menjadi bahan pembelajaran yang berharga."
+            },
+            {
+                kategori: "Bab 4: Kematangan Intelektual",
+                q: "Mengapa mempertimbangkan berbagai alternatif solusi sebelum memilih keputusan sangat penting?",
+                o: ["A. Memungkinkan pembandingan risiko, manfaat, dan kelayakan sebelum menentukan pilihan terbaik", "B. Membuat proses pengambilan keputusan menjadi tidak pernah selesai", "C. Mengharuskan seseorang mengambil semua pilihan sekaligus", "D. Menghapus kebutuhan akan informasi dan data pendukung", "E. Menjamin tidak ada lagi pertimbangan etika yang diperlukan"],
+                a: 0,
+                p: "Membandingkan alternatif membantu memilih solusi yang paling realistis, efektif, dan bertanggung jawab."
+            },
+
+            // Bab 5: Kesadaran Tanggung Jawab (Soal 34 - 41)
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Makna kesetaraan manusia sebagai individu merdeka dalam kehidupan sosial adalah...",
+                o: ["A. Setiap manusia memiliki martabat dan hak dasar yang setara untuk dihormati serta mengembangkan diri", "B. Sebagian manusia berhak merendahkan martabat orang lain karena kedudukan atau kekayaan", "C. Kebebasan individu berarti boleh melanggar hak dan kebebasan orang lain", "D. Kesetaraan menuntut semua orang harus memiliki kemampuan fisik yang sama persis", "E. Individu merdeka tidak terikat oleh aturan dan kesepakatan bersama"],
+                a: 0,
+                p: "Kesetaraan berarti setiap individu setara dalam harkat dan martabat manusia serta berhak memperoleh perlakuan yang adil."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Hakikat berinteraksi antarmanusia dalam kehidupan bermasyarakat pada dasarnya adalah...",
+                o: ["A. Hubungan timbal balik yang saling memengaruhi, menghormati, dan menumbuhkan kerja sama", "B. Hubungan sepihak di mana satu orang selalu mengatur orang lain tanpa kompromi", "C. Persaingan tidak sehat untuk saling menjatuhkan di lingkungan sosial", "D. Pertemuan fisik singkat tanpa makna dan tanpa kepedulian sosial", "E. Upaya menghindari keterlibatan dalam kehidupan bersama"],
+                a: 0,
+                p: "Interaksi sosial yang sehat bertumpu pada komunikasi, saling menghargai, dan kerja sama yang saling menguatkan."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Prinsip hubungan antara hak dan kewajiban manusia yang paling tepat adalah...",
+                o: ["A. Hak dan kewajiban berjalan seimbang; kewajiban ditunaikan sebelum atau seiring menuntut hak", "B. Seseorang boleh menuntut hak sebesar-besarnya tanpa mau menjalankan kewajiban", "C. Kewajiban hanya berlaku bagi orang lain, sedangkan hak hanya milik diri sendiri", "D. Hak dapat diperoleh dengan cara merampas hak milik orang lain", "E. Kewajiban tidak berkaitan sama sekali dengan ketertiban bersama"],
+                a: 0,
+                p: "Kesadaran tanggung jawab menuntut keseimbangan antara pemenuhan kewajiban dan penggunaan hak secara beradab."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Manfaat interaksi sosial yang positif bagi kehidupan manusia antara lain...",
+                o: ["A. Memperluas wawasan, menumbuhkan empati, membangun dukungan sosial, dan memperkuat kerja sama", "B. Menimbulkan sikap tertutup, prasangka buruk, dan isolasi sosial", "C. Menghilangkan kebutuhan untuk saling memahami dan menghargai", "D. Memicu konflik berkepanjangan akibat kurangnya komunikasi", "E. Menghambat kemampuan bekerja sama dalam tim"],
+                a: 0,
+                p: "Interaksi sosial yang sehat memperkaya sudut pandang, empati, solidaritas, serta keterampilan sosial."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Contoh perwujudan tanggung jawab siswa terkait hak dan kewajiban di sekolah adalah...",
+                o: ["A. Menjaga fasilitas sekolah, mengikuti pembelajaran dengan sungguh-sungguh, dan menghormati hak belajar teman", "B. Menuntut fasilitas lengkap namun mencoret-coret meja dan merusak peralatan kelas", "C. Membuat keributan saat teman sedang berdiskusi atau presentasi di depan kelas", "D. Datang terlambat terus-menerus tanpa berusaha memperbaiki kebiasaan", "E. Membiarkan sampah berserakan di kelas setelah jam istirahat selesai"],
+                a: 0,
+                p: "Menjalankan kewajiban sebagai pelajar dan menjaga hak orang lain merupakan inti kesadaran tanggung jawab."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Sikap yang mencerminkan penghargaan terhadap kesetaraan manusia dalam pergaulan sehari-hari adalah...",
+                o: ["A. Memperlakukan semua teman dengan hormat dan adil tanpa diskriminasi latar belakang", "B. Mengejek teman karena perbedaan logat, ekonomi, atau penampilan fisik", "C. Mengucilkan anggota kelompok yang pendapatnya berbeda", "D. Merasa paling berhak memimpin tanpa mau mendengarkan anggota lain", "E. Membeda-bedakan perlakuan secara tidak adil berdasarkan kepentingan pribadi"],
+                a: 0,
+                p: "Menghargai kesetaraan berarti menjunjung martabat setiap orang dan bersikap inklusif serta adil."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Dalam kerja kelompok, sikap individu yang memiliki kesadaran tanggung jawab tinggi ditunjukkan dengan...",
+                o: ["A. Menyelesaikan bagian tugas sesuai kesepakatan tepat waktu dan saling membantu bila ada kendala", "B. Menghilang saat pembagian tugas namun ingin namanya tetap tercantum di hasil akhir", "C. Mengerjakan bagian sendiri secara asal-asalan tanpa peduli hasil keseluruhan tim", "D. Menyalahkan anggota lain ketika tugas kelompok terlambat dikumpulkan", "E. Menolak berkomunikasi dengan anggota tim hingga hari pengumpulan"],
+                a: 0,
+                p: "Tanggung jawab dalam kerja sama tampak dari komitmen menuntaskan peran, komunikasi aktif, dan sikap saling mendukung."
+            },
+            {
+                kategori: "Bab 5: Kesadaran Tanggung Jawab",
+                q: "Mengapa interaksi sosial yang sehat membantu seseorang berkembang sebagai individu merdeka?",
+                o: ["A. Memberi ruang belajar empati, menguji gagasan, dan menghormati kebebasan orang lain", "B. Membuat seseorang kehilangan kemampuan berpikir sendiri sepenuhnya", "C. Memaksa semua orang memiliki pendapat yang seragam tanpa ruang diskusi", "D. Menggantikan tanggung jawab pribadi dengan ketergantungan penuh", "E. Membatasi seseorang untuk berbuat baik di luar kelompoknya"],
+                a: 0,
+                p: "Interaksi yang sehat mengasah kepekaan sosial sekaligus membantu individu bertumbuh secara mandiri dan beradab."
+            },
+
+            // Bab 6: Kesadaran Gender (Soal 42 - 50)
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Pengertian 'gender' yang paling tepat dalam kajian pengembangan diri dan sosial adalah...",
+                o: ["A. Pembagian peran, perilaku, tanggung jawab, dan karakteristik sosial-budaya yang dilekatkan pada laki-laki dan perempuan", "B. Ciri biologis bawaan sejak lahir yang tidak dapat berubah pada laki-laki dan perempuan", "C. Perbedaan ukuran tinggi badan dan kekuatan otot semata", "D. Jenis mata pelajaran wajib di jenjang sekolah menengah atas", "E. Aturan lalu lintas di jalan raya perkotaan"],
+                a: 0,
+                p: "Gender berkaitan dengan peran, relasi, dan konstruksi sosial-budaya yang dapat berkembang sesuai konteks budaya dan zaman."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Kesadaran gender dalam kehidupan sehari-hari ditunjukkan melalui sikap...",
+                o: ["A. Memberi kesempatan, penghargaan, dan tanggung jawab yang adil bagi laki-laki maupun perempuan", "B. Membatasi potensi seseorang hanya karena stereotip peran gender tertentu", "C. Menganggap satu gender selalu lebih rendah daripada gender lainnya", "D. Memaksakan peran kaku yang merugikan perkembangan individu", "E. Mengabaikan keadilan dan saling menghormati dalam relasi sosial"],
+                a: 0,
+                p: "Kesadaran gender mendorong keadilan, kesetaraan kesempatan, dan penghapusan stereotip yang membatasi potensi."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Kesadaran gender dalam keberagaman peran sosial berarti memahami bahwa...",
+                o: ["A. Peran domestik, sosial, maupun publik dapat dijalankan secara setara sesuai kapasitas dan kesepakatan", "B. Perempuan hanya boleh berada di ranah domestik dan laki-laki hanya boleh di ranah publik", "C. Keberagaman peran harus dihapuskan agar semua orang melakukan hal yang sama persis", "D. Kemampuan memimpin hanya dimiliki oleh satu gender tertentu saja", "E. Tanggung jawab keluarga tidak dapat dibagi secara adil dan saling mendukung"],
+                a: 0,
+                p: "Dalam keberagaman peran sosial, individu dinilai berdasarkan kemampuan, kepedulian, dan tanggung jawab, bukan sekadar stereotip."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Contoh penerapan kesadaran gender dalam peran sehari-hari di rumah atau di sekolah adalah...",
+                o: ["A. Berbagi tugas piket kelas atau pekerjaan rumah tangga secara adil antara siswa laki-laki dan perempuan", "B. Mewajibkan hanya siswa perempuan yang membersihkan kelas sedangkan siswa laki-laki dibebaskan", "C. Melarang siswa perempuan mengikuti kegiatan kepemimpinan atau ekstrakurikuler tertentu", "D. Melarang siswa laki-laki mengekspresikan kepedulian atau emosi secara sehat", "E. Menertawakan teman yang memilih minat atau hobi di luar stereotip umum"],
+                a: 0,
+                p: "Pembagian tugas dan kesempatan secara adil mencerminkan kesadaran gender yang sehat dalam keseharian."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Dampak negatif dari stereotip gender yang kaku bagi perkembangan remaja adalah...",
+                o: ["A. Membatasi pilihan cita-cita, minat, dan ekspresi potensi diri yang sehat", "B. Meningkatkan rasa percaya diri dan keadilan bagi semua pihak", "C. Memperkuat kerja sama yang setara di lingkungan belajar", "D. Mendorong keterbukaan dan saling menghargai perbedaan", "E. Memudahkan penyelesaian masalah secara adil dan inklusif"],
+                a: 0,
+                p: "Stereotip yang membatasi dapat menghambat remaja mengenali dan mengembangkan minat serta potensinya secara optimal."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Sikap yang tepat ketika melihat teman merendahkan orang lain berdasarkan stereotip gender adalah...",
+                o: ["A. Menolak sikap merendahkan tersebut secara santun dan mendorong saling menghargai", "B. Ikut menertawakan agar dianggap kompak oleh teman-teman", "C. Membalas dengan hinaan yang sama kasarnya", "D. Membenarkan perlakuan tidak adil tersebut tanpa berpikir kritis", "E. Menjadikannya bahan ejekan berulang di media sosial"],
+                a: 0,
+                p: "Menegakkan sikap saling menghormati membantu menciptakan lingkungan yang aman dan adil bagi semua."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Dalam memilih bidang studi, karier, atau kegiatan pengembangan diri, kesadaran gender membantu individu untuk...",
+                o: ["A. Menyesuaikan pilihan dengan minat, bakat, dan kompetensi diri tanpa terhambat batasan stereotip", "B. Memilih bidang tertentu hanya karena paksaan stereotip sosial", "C. Meragukan kemampuan diri sendiri hanya karena anggapan keliru tentang gender", "D. Mengabaikan potensi pribadi demi memenuhi ekspektasi yang tidak adil", "E. Menutup peluang belajar di bidang yang diminati"],
+                a: 0,
+                p: "Setiap individu berhak mengembangkan bakat dan cita-cita sesuai potensi serta minatnya secara setara."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Inti dari kesadaran gender dalam pengembangan diri remaja adalah...",
+                o: ["A. Saling menghormati, bersikap adil, dan memberi ruang tumbuh yang setara bagi setiap individu", "B. Menciptakan persaingan tidak setara antara laki-laki dan perempuan", "C. Menyamakan segala sesuatu tanpa memperhatikan keadilan dan proporsi", "D. Mempertahankan ketidakadilan peran dalam kehidupan sehari-hari", "E. Mengabaikan nilai kemanusiaan dalam berinteraksi"],
+                a: 0,
+                p: "Kesadaran gender berlandaskan keadilan, penghargaan martabat manusia, dan kesempatan berkembang yang setara."
+            },
+            {
+                kategori: "Bab 6: Kesadaran Gender",
+                q: "Bagaimana peran konseling dan pengembangan diri membantu siswa memahami kesadaran gender secara sehat?",
+                o: ["A. Membantu siswa mengenali nilai kesetaraan, mengelola prasangka, dan bersikap adil dalam relasi sosial", "B. Mengarahkan siswa untuk bersikap diskriminatif terhadap teman sebaya", "C. Membatasi siswa untuk berdiskusi mengenai peran sosial secara positif", "D. Menanamkan rasa superioritas terhadap kelompok tertentu", "E. Mengabaikan pentingnya saling menghargai dalam pergaulan"],
+                a: 0,
+                p: "Pengembangan diri membekali siswa dengan pemahaman sikap adil, empati, dan relasi sosial yang saling menghormati."
+            }
+        ];
+
+        let quizQuestions = [];
+        let currentIdx = 0;
+        let answersState = [];
+        let tempSelectedIdx = null;
+
+        // MANAJEMEN TEMA (DARK / LIGHT)
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+        }
+
+        function setTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (themeToggleIcon && themeToggleText) {
+                if (theme === 'dark') {
+                    themeToggleIcon.textContent = '☀️';
+                    themeToggleText.textContent = 'Mode Siang';
+                } else {
+                    themeToggleIcon.textContent = '🌙';
+                    themeToggleText.textContent = 'Mode Malam';
+                }
+            }
+        }
+
+        // ENGINE PENGACAK (FISHER-YATES SHUFFLE)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // PENGACAK OPSI JAWABAN DINAMIS (A-E)
+        function randomizeQuestionOptions(question) {
+            const rawOptions = question.o.map(opt => opt.replace(/^[A-E]\.\s*/, ''));
+            const correctText = rawOptions[question.a];
+
+            const shuffledRaw = shuffleArray([...rawOptions]);
+            const newOptions = shuffledRaw.map((txt, idx) => `${String.fromCharCode(65 + idx)}. ${txt}`);
+            const newCorrectIndex = shuffledRaw.indexOf(correctText);
+
+            return {
+                ...question,
+                o: newOptions,
+                a: newCorrectIndex
+            };
+        }
+
+        function initiateQuiz() {
+            const countInput = document.getElementById('questionCountInput');
+            let maxCount = parseInt(countInput.value);
+            if(isNaN(maxCount) || maxCount < 1) maxCount = 25;
+            if(maxCount > bankSoal.length) maxCount = bankSoal.length;
+
+            const shuffledSoal = shuffleArray([...bankSoal]);
+            const selectedSoal = shuffledSoal.slice(0, maxCount);
+            
+            quizQuestions = selectedSoal.map(q => randomizeQuestionOptions(q));
+            
+            currentIdx = 0;
+            answersState = new Array(maxCount).fill(null);
+            tempSelectedIdx = null;
+
+            document.getElementById('setup-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const activeQuestion = quizQuestions[currentIdx];
+            const totalQuestions = quizQuestions.length;
+
+            document.getElementById('progressText').textContent = `Soal ${currentIdx + 1} dari ${totalQuestions}`;
+            const percent = ((currentIdx + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            document.getElementById('questionMeta').textContent = activeQuestion.kategori || "Bimbingan Konseling Kelas XI";
+            document.getElementById('questionText').innerHTML = activeQuestion.q;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const confirmedAnswer = answersState[currentIdx];
+
+            activeQuestion.o.forEach((optStr, optIdx) => {
+                const li = document.createElement('li');
+                const btn = document.createElement('button');
+                btn.className = 'option-button';
+                
+                if (confirmedAnswer !== null) {
+                    btn.disabled = true;
+                    
+                    if (optIdx === activeQuestion.a) {
+                        btn.style.borderColor = 'var(--success-color)';
+                        btn.style.backgroundColor = 'var(--success-bg)';
+                        btn.style.color = 'var(--success-color)';
+                    } else if (optIdx === confirmedAnswer) {
+                        btn.style.borderColor = 'var(--danger-color)';
+                        btn.style.backgroundColor = 'var(--danger-bg)';
+                        btn.style.color = 'var(--danger-color)';
+                    } else {
+                        btn.style.opacity = '0.5';
+                    }
+                } else {
+                    if (tempSelectedIdx === optIdx) {
+                        btn.classList.add('selected');
+                    }
+                    btn.onclick = () => handleTempSelection(optIdx);
+                }
+
+                const badge = document.createElement('span');
+                badge.className = 'option-badge';
+                badge.textContent = String.fromCharCode(65 + optIdx);
+
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = optStr.substring(3);
+
+                btn.appendChild(badge);
+                btn.appendChild(textSpan);
+                li.appendChild(btn);
+                container.appendChild(li);
+            });
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const actionBtn = document.getElementById('actionBtn');
+
+            if (confirmedAnswer !== null) {
+                feedbackBox.style.display = 'block';
+                if (confirmedAnswer === activeQuestion.a) {
+                    feedbackBox.className = 'explanation-box correct';
+                    feedbackBox.innerHTML = `<strong>✓ BENAR!</strong> ${activeQuestion.p}`;
+                } else {
+                    feedbackBox.className = 'explanation-box wrong';
+                    feedbackBox.innerHTML = `<strong>✕ SALAH!</strong> Jawaban: <strong>${activeQuestion.o[activeQuestion.a]}</strong>. (${activeQuestion.p})`;
+                }
+                
+                actionBtn.disabled = false;
+                if (currentIdx === totalQuestions - 1) {
+                    actionBtn.textContent = 'Selesai & Lihat Skor';
+                } else {
+                    actionBtn.textContent = 'Lanjut';
+                }
+            } else {
+                feedbackBox.style.display = 'none';
+                actionBtn.textContent = 'Cek Jawaban';
+                actionBtn.disabled = (tempSelectedIdx === null);
+            }
+
+            document.getElementById('backBtn').disabled = (currentIdx === 0);
+        }
+
+        function handleTempSelection(optIdx) {
+            tempSelectedIdx = optIdx;
+            renderQuestion();
+        }
+
+        function handlePrimaryAction() {
+            const confirmedAnswer = answersState[currentIdx];
+
+            if (confirmedAnswer === null) {
+                if (tempSelectedIdx !== null) {
+                    answersState[currentIdx] = tempSelectedIdx;
+                    renderQuestion();
+                }
+            } else {
+                if (currentIdx < quizQuestions.length - 1) {
+                    currentIdx++;
+                    tempSelectedIdx = (answersState[currentIdx] !== null) ? answersState[currentIdx] : null;
+                    renderQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }
+        }
+
+        function navigatePrev() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                tempSelectedIdx = answersState[currentIdx];
+                renderQuestion();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (answersState[idx] === q.a) correctCount++;
+            });
+
+            const total = quizQuestions.length;
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            document.getElementById('scoreValue').textContent = finalScore;
+            document.getElementById('statScore').textContent = `${finalScore}/100`;
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = total - correctCount;
+        }
+    </script>
+</body>
+</html>

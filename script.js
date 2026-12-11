@@ -54,7 +54,7 @@ const subjects = [
         name: 'MTK (Matematika)', 
         icon: `<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`, 
         desc: 'Logika, Aljabar & Geometri', 
-        available: true
+        available: false
     },
     { 
         id: 'opkom', 
@@ -89,7 +89,7 @@ const subjects = [
         name: 'PVS', 
         icon: `<svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`, 
         desc: 'Produksi Audio Visual', 
-        available: false
+        available: true
     },
     { 
         id: 'pwb', 
@@ -98,12 +98,13 @@ const subjects = [
         desc: 'Pemrograman Web & Perangkat Bergerak', 
         available: false
     },
+
     { 
-        id: 'sejarah', 
-        name: 'SEJARAH', 
+        id: 'bk', 
+        name: 'BK', 
         icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`, 
-        desc: 'Sejarah Nasional & Dunia', 
-        available: false
+        desc: 'bimbingan konseling', 
+        available: true
     }
 ];
 
